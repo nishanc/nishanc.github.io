@@ -2453,6 +2453,34 @@ a {
 .cid-tHrWMLAMSn .bg-twitter:hover {
   background: #0c85d0;
 }
+.cid-tHrWMLAMSn .bg-medium {
+  background: #000000;
+  color: #ffffff;
+}
+.cid-tHrWMLAMSn .bg-medium:hover {
+  background: #222222;
+}
+.cid-tHrWMLAMSn .bg-rss {
+  background: #ff6600;
+  color: #ffffff;
+}
+.cid-tHrWMLAMSn .bg-rss:hover {
+  background: #e65c00;
+}
+.cid-tHrWMLAMSn .bg-stackoverflow {
+  background: #f48024;
+  color: #ffffff;
+}
+.cid-tHrWMLAMSn .bg-stackoverflow:hover {
+  background: #db6f20;
+}
+.cid-tHrWMLAMSn .bg-github {
+  background: #24292f;
+  color: #ffffff;
+}
+.cid-tHrWMLAMSn .bg-github:hover {
+  background: #1b1f23;
+}
 .cid-tHrWMLAMSn .bg-pinterest {
   background: #e60023;
   color: #ffffff;
