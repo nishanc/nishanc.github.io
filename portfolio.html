@@ -1436,8 +1436,7 @@
             if (!autoplay || intervalSeconds <= 0 || intervalId) return;
             intervalId = window.setInterval(function () {
               if (document.hidden) return;
-              if (embla.canScrollNext()) embla.scrollNext();
-              else embla.scrollTo(0);
+              embla.scrollNext();
             }, intervalSeconds * 1000);
           }
 
