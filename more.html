@@ -156,6 +156,89 @@
       .mbr-gallery .icon-wrapper {
         display: none !important;
       }
+
+      .portfolio-embla {
+        position: relative;
+        width: 100%;
+      }
+
+      .portfolio-embla .embla__viewport {
+        overflow: hidden;
+        width: 100%;
+        touch-action: pan-y;
+      }
+
+      .portfolio-embla .embla__viewport.is-draggable {
+        cursor: grab;
+      }
+
+      .portfolio-embla .embla__viewport.is-dragging {
+        cursor: grabbing;
+      }
+
+      .portfolio-embla .embla__container {
+        display: flex;
+        user-select: none;
+        -webkit-touch-callout: none;
+        -khtml-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .portfolio-embla .embla__slide {
+        flex: 0 0 100%;
+        min-width: 0;
+      }
+
+      .portfolio-embla .embla__slide img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .portfolio-embla .embla__button {
+        top: 50%;
+        width: 3rem;
+        height: 3rem;
+        margin-top: -1.5rem;
+        font-size: 22px;
+        background-color: rgba(var(--bs-dark-rgb), 0.5);
+        color: var(--bs-white);
+        border: 2px solid var(--bs-white);
+        border-radius: 50%;
+        transition: all 0.3s;
+        position: absolute;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 2;
+      }
+
+      @media (max-width: 768px) {
+        .portfolio-embla .embla__button {
+          width: 2.5rem;
+          height: 2.5rem;
+          margin-top: -1.25rem;
+        }
+      }
+
+      .portfolio-embla .embla__button:disabled {
+        cursor: default;
+        display: none;
+      }
+
+      .portfolio-embla .embla__button:hover {
+        background-color: rgba(var(--bs-dark-rgb), 0.75);
+      }
+
+      .portfolio-embla .embla__button.embla__button--prev {
+        left: 0;
+        margin-left: 1.25rem;
+      }
+
+      .portfolio-embla .embla__button.embla__button--next {
+        right: 0;
+        margin-right: 1.25rem;
+      }
     </style>
 
     <script>
@@ -555,11 +638,58 @@
             <span class="iconBackground"></span>
             <div class="col-12 col-md-6">
               <div class="image-wrapper">
-                <img
-                  src="assets/images/084A4569.webp"
-                  alt="My Xeynergy Team"
-                  title=""
-                />
+                <div
+                  class="embla portfolio-embla"
+                  data-auto-play="true"
+                  data-auto-play-interval="3"
+                >
+                  <div class="embla__viewport">
+                    <div class="embla__container">
+                      <div class="embla__slide">
+                        <img
+                          src="assets/images/084A4569.webp"
+                          loading="lazy"
+                          decoding="async"
+                          alt="My Xeynergy Team"
+                        />
+                      </div>
+                      <div class="embla__slide">
+                        <img
+                          src="assets/images/TCMS.webp"
+                          loading="lazy"
+                          decoding="async"
+                          alt="TCMS logistics platform"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    class="embla__button embla__button--prev"
+                    type="button"
+                    aria-label="Previous"
+                  >
+                    <span
+                      class="mobi-mbri mobi-mbri-arrow-prev mbr-iconfont"
+                      aria-hidden="true"
+                    ></span>
+                    <span class="sr-only visually-hidden visually-hidden"
+                      >Previous</span
+                    >
+                  </button>
+                  <button
+                    class="embla__button embla__button--next"
+                    type="button"
+                    aria-label="Next"
+                  >
+                    <span
+                      class="mobi-mbri mobi-mbri-arrow-next mbr-iconfont"
+                      aria-hidden="true"
+                    ></span>
+                    <span class="sr-only visually-hidden visually-hidden"
+                      >Next</span
+                    >
+                  </button>
+                </div>
               </div>
             </div>
             <div class="col-12 col-md-6">
@@ -567,7 +697,7 @@
                 <h4 class="mbr-timeline-title mbr-fonts-style mb-0 display-5">
                   <strong>Associate Technical Lead | Xeynergy LLC.</strong>
                 </h4>
-                <p class="mbr-text mbr-fonts-style mt-3 mb-0 display-7">
+                <div class="mbr-text mbr-fonts-style mt-3 mb-0 display-7">
                   Empowering Enterprises, Enriching Teams<br /><a
                     href="https://www.xeynergy.com/"
                     class="text-primary"
@@ -580,13 +710,21 @@
                   e-commerce applications with Agile/Scrum project management
                   framework. I was responsible for implementing new features ans
                   the product matures, guide my colleagues to project goals.<br />
+                  I also worked in the logistics domain with
+                  <a
+                    href="https://tcms-global.com/"
+                    class="text-primary"
+                    target="_blank"
+                    >TCMS</a
+                  >, contributing to features for the platform and its operational
+                  workflows.<br />
                   Used
                   <strong
                     >Azure, Angular 15+, .NET 7+, Microsoft SQL Server</strong
                   >
                   as the tech stack and contributed to make the product one of
                   the leading e-commerce platforms in the country.
-                </p>
+                </div>
               </div>
             </div>
           </div>
@@ -2453,6 +2591,47 @@
                   </div>
                 </div>
               </div>
+                <div
+                  class="embla__slide slider-image item"
+                  style="margin-left: 7rem; margin-right: 7rem"
+                >
+                  <div class="user">
+                    <div class="user_image">
+                      <div class="item-wrapper position-relative">
+                        <img
+                          src="assets/images/1782705386710.webp"
+                          alt="Krishantha Udaya Kumara"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                    </div>
+                    <div class="user_text mb-4">
+                      <p class="mbr-fonts-style display-7">
+                        "I had the privilege of being mentored by Nishan during
+                        our second-year software project at the University of
+                        Moratuwa. Throughout the project, he was incredibly
+                        supportive, approachable, and generous with his
+                        knowledge. His expertise in C# and .NET, along with his
+                        ability to guide and encourage us, made a lasting impact
+                        on my learning journey. I'm grateful for his mentorship
+                        and would highly recommend him to anyone looking for a
+                        knowledgeable and inspiring tech lead."
+                      </p>
+                    </div>
+                    <div class="user_name mbr-fonts-style mb-2 display-7">
+                      <a
+                        href="https://www.linkedin.com/in/krishanthaudayakumara/"
+                        class="text-primary"
+                        target="_blank"
+                        ><strong>Krishantha Udaya Kumara</strong></a
+                      >
+                    </div>
+                    <div class="user_desk mbr-fonts-style display-7">
+                      Software Engineer | BSc. (Hons) IT, University of Moratuwa
+                    </div>
+                  </div>
+                </div>
               <div
                 class="embla__slide slider-image item"
                 style="margin-left: 7rem; margin-right: 7rem"
@@ -2803,6 +2982,79 @@
           }
         }
       }
+    </script>
+    <script>
+      (function () {
+        function initPortfolioEmbla(root) {
+          if (!root || typeof EmblaCarousel === "undefined") return;
+
+          var viewport = root.querySelector(".embla__viewport");
+          if (!viewport) return;
+
+          var embla = EmblaCarousel(viewport, {
+            align: "start",
+            loop: true,
+            draggable: true,
+            skipSnaps: false,
+          });
+
+          var prevBtn = root.querySelector(".embla__button--prev");
+          var nextBtn = root.querySelector(".embla__button--next");
+
+          if (prevBtn) prevBtn.addEventListener("click", embla.scrollPrev, false);
+          if (nextBtn) nextBtn.addEventListener("click", embla.scrollNext, false);
+
+          function updateButtons() {
+            if (prevBtn) prevBtn.disabled = !embla.canScrollPrev();
+            if (nextBtn) nextBtn.disabled = !embla.canScrollNext();
+          }
+
+          embla.on("select", updateButtons);
+          embla.on("init", updateButtons);
+
+          var autoplay = root.getAttribute("data-auto-play") === "true";
+          var intervalSeconds = parseFloat(
+            root.getAttribute("data-auto-play-interval") || "3"
+          );
+
+          var intervalId = null;
+
+          function startAutoplay() {
+            if (!autoplay || intervalSeconds <= 0 || intervalId) return;
+            intervalId = window.setInterval(function () {
+              if (document.hidden) return;
+              embla.scrollNext();
+            }, intervalSeconds * 1000);
+          }
+
+          function stopAutoplay() {
+            if (!intervalId) return;
+            window.clearInterval(intervalId);
+            intervalId = null;
+          }
+
+          root.addEventListener("mouseenter", stopAutoplay);
+          root.addEventListener("mouseleave", startAutoplay);
+          root.addEventListener("focusin", stopAutoplay);
+          root.addEventListener("focusout", startAutoplay);
+          root.addEventListener("pointerdown", stopAutoplay);
+          root.addEventListener("pointerup", startAutoplay);
+          document.addEventListener("visibilitychange", function () {
+            if (document.hidden) stopAutoplay();
+            else startAutoplay();
+          });
+
+          startAutoplay();
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+          document
+            .querySelectorAll(".portfolio-embla")
+            .forEach(function (carousel) {
+              initPortfolioEmbla(carousel);
+            });
+        });
+      })();
     </script>
     <div id="scrollToTop" class="scrollToTop mbr-arrow-up">
       <a style="text-align: center"
