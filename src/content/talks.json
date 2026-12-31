@@ -1,0 +1,265 @@
+{
+  "lead": "Building a channel to share knowledge about trending topics to Sri Lankan community",
+  "shown": 8,
+  "talks": [
+    {
+      "id": "secure-coding",
+      "when": "August 2026",
+      "title": "Secure Coding 101: Practical Security Habits for Developers Everyone",
+      "where": "For interns in business analysis, QA, project coordination and software engineering",
+      "slides": "https://speakerdeck.com/nishanc/secure-coding-101-practical-security-habits-for-developers-everyone"
+    },
+    {
+      "id": "rules-engines",
+      "when": "July 2026",
+      "title": "Scaling Business Logic with Rules Engines",
+      "where": "Business rules, expert systems and NRules, with a shipment exception demo",
+      "slides": "https://speakerdeck.com/nishanc/scaling-business-logic-with-rules-engines",
+      "code": "https://github.com/nishanc/ShipmentException.NRules"
+    },
+    {
+      "id": "knowledge",
+      "when": "January 2026",
+      "title": "When Knowledge is not Enough",
+      "where": "Orientation program of batch 25, Faculty of Information Technology, University of Moratuwa",
+      "slides": "https://speakerdeck.com/nishanc/when-knowledge-is-not-enough"
+    },
+    {
+      "id": "ml-net",
+      "when": "May 2025",
+      "title": "Building Intelligent Applications with ML.NET",
+      "where": "Hands-on session with a live product recommendation demo",
+      "slides": "https://speakerdeck.com/nishanc/building-intelligent-applications-with-ml-dot-net",
+      "code": "https://github.com/nishanc/ML.NET-ProductRecommendation"
+    },
+    {
+      "id": "patterns-series",
+      "when": "March 2025",
+      "title": "Mastering Design Patterns",
+      "where": "Video series in 8 parts",
+      "code": "https://github.com/nishanc/DesignPatternsDemo",
+      "videos": [
+        {
+          "id": "mjaJ4OKuSR8",
+          "title": "Introduction",
+          "seconds": 734
+        },
+        {
+          "id": "5j8Yr4VBwS4",
+          "title": "Using the Source Code",
+          "seconds": 268
+        },
+        {
+          "id": "s6S_qXVMSyY",
+          "title": "Singleton",
+          "seconds": 644
+        },
+        {
+          "id": "RkRrQq6HbL8",
+          "title": "Factory",
+          "seconds": 760
+        },
+        {
+          "id": "Mn3JbQmTbMw",
+          "title": "Dependency Injection",
+          "seconds": 1181
+        },
+        {
+          "id": "g8EZcQHBrso",
+          "title": "Builder",
+          "seconds": 770
+        },
+        {
+          "id": "2_9eNEK7qHI",
+          "title": "Adaptor",
+          "seconds": 1295
+        },
+        {
+          "id": "9KaeK6yM9CI",
+          "title": "Proxy",
+          "seconds": 496
+        }
+      ]
+    },
+    {
+      "id": "principles",
+      "when": "March 2025",
+      "title": "The Principles Behind Design Patterns",
+      "where": "Faculty of Information Technology, University of Moratuwa",
+      "slides": "https://speakerdeck.com/nishanc/the-principles-behind-design-patterns",
+      "code": "https://github.com/nishanc/DesignPatternsDemo"
+    },
+    {
+      "id": "spa-angular",
+      "when": "May 2024",
+      "title": "Single Page Applications (SPA) using Angular",
+      "where": "Faculty of Information Technology, University of Moratuwa",
+      "slides": "https://speakerdeck.com/nishanc/single-page-applications-spa-using-angular",
+      "code": "https://github.com/nishanc/Angular-SPA-Web-Modal",
+      "videos": [
+        {
+          "id": "uOzgRCpMfHg",
+          "title": "Single Page Applications (SPA) using Angular",
+          "seconds": 6777
+        }
+      ]
+    },
+    {
+      "id": "design-patterns",
+      "when": "October 2023",
+      "title": "Design Patterns For Developers",
+      "where": "Faculty of Information Technology, University of Moratuwa",
+      "slides": "https://speakerdeck.com/nishanc/design-patterns-for-developers",
+      "code": "https://github.com/nishanc/DesignPatternsDemo"
+    },
+    {
+      "id": "interview-clinic-2",
+      "when": "January 2023",
+      "title": "\"Interview Clinic 2\" - Interview & CV Tips for Faculty of IT, UoM",
+      "where": "Faculty of Information Technology, University of Moratuwa",
+      "slides": "https://speakerdeck.com/nishanc/interview-clinic-interview-preparation-tips-for-fresh-graduates",
+      "videos": [
+        {
+          "id": "4nbT8IWanVA",
+          "title": "\"Interview Clinic 2\" - Interview & CV Tips for Faculty of IT, UoM",
+          "seconds": 4920
+        }
+      ]
+    },
+    {
+      "id": "interview-clinic",
+      "when": "August 2022",
+      "title": "\"Interview Clinic\" - Interview & CV Tips for Faculty of IT, UoM",
+      "where": "Faculty of Information Technology, University of Moratuwa",
+      "slides": "https://speakerdeck.com/nishanc/interview-clinic-interview-and-cv-tips",
+      "videos": [
+        {
+          "id": "6-lBbUvbZ9c",
+          "title": "\"Interview Clinic\" - Interview & CV Tips for Faculty of IT, UoM",
+          "seconds": 5206
+        }
+      ]
+    },
+    {
+      "id": "code-optimization",
+      "when": "August 2022",
+      "title": "Code Optimization and Best Practices",
+      "where": "University of Sabaragamuwa",
+      "slides": "https://speakerdeck.com/nishanc/code-optimization-and-best-practices",
+      "code": "https://github.com/nishanc/PerformanceAndBestPractices"
+    },
+    {
+      "id": "git-basics",
+      "when": "September 2021",
+      "title": "GIT Basics for Software Projects",
+      "where": "Faculty of Information Technology, University of Moratuwa. In English and Sinhala",
+      "slides": "https://speakerdeck.com/nishanc/git-basics-for-software-projects",
+      "videos": [
+        {
+          "id": "CAYfe9msLuI",
+          "title": "GIT Basics for Software Projects",
+          "seconds": 5950
+        }
+      ]
+    },
+    {
+      "id": "stackoverflow-101",
+      "when": "June 2021",
+      "title": "StackOverflow 101",
+      "where": "Faculty of Information Technology, University of Moratuwa",
+      "slides": "https://speakerdeck.com/nishanc/stackoverflow-101",
+      "videos": [
+        {
+          "id": "Zw7lsBHr6PU",
+          "title": "StackOverflow 101",
+          "seconds": 4200
+        }
+      ]
+    },
+    {
+      "id": "ml-beginners",
+      "when": "June 2021",
+      "title": "ML For Complete Beginners",
+      "where": "Faculty of Information Technology, University of Moratuwa",
+      "slides": "https://speakerdeck.com/nishanc/machine-learning-for-complete-beginners",
+      "code": "https://github.com/nishanc/MLforBeginners",
+      "videos": [
+        {
+          "id": "VKjOKxbcTFA",
+          "title": "ML For Complete Beginners",
+          "seconds": 6461
+        }
+      ]
+    },
+    {
+      "id": "azure",
+      "when": "February 2021",
+      "title": "Walk-Through - Azure App Services",
+      "where": "",
+      "slides": "https://speakerdeck.com/nishanc/walk-through-azure-app-services"
+    },
+    {
+      "id": "mvc",
+      "when": "February 2021",
+      "title": "MVC Architecture In Software Development",
+      "where": "Faculty of Information Technology, University of Moratuwa",
+      "slides": "https://speakerdeck.com/nishanc/mvc-architecture-in-software-development",
+      "code": "https://github.com/nishanc/MVCDemo",
+      "videos": [
+        {
+          "id": "p8_JO5UWlhg",
+          "title": "MVC Architecture In Software Development",
+          "seconds": 5019
+        }
+      ]
+    },
+    {
+      "id": "outlook",
+      "when": "January 2021",
+      "title": "Microsoft Office Outlook for Beginners",
+      "where": "Yahamaga 2, organized by the Rotaract Club of National School of Business Management",
+      "slides": "https://speakerdeck.com/nishanc/microsoft-office-outlook-for-beginners"
+    },
+    {
+      "id": "excel",
+      "when": "January 2021",
+      "title": "Microsoft Office Excel for Beginners",
+      "where": "Yahamaga 2, organized by the Rotaract Club of National School of Business Management",
+      "slides": "https://speakerdeck.com/nishanc/microsoft-office-excel-for-beginners"
+    },
+    {
+      "id": "angular-dataviz",
+      "when": "November 2020",
+      "title": "Angular Basics for Data Visualization - Introduction",
+      "where": "",
+      "slides": "https://speakerdeck.com/nishanc/angular-basics-for-data-visualization-introduction"
+    },
+    {
+      "id": "git-sinhala",
+      "when": "October 2020",
+      "title": "GIT for University Students, in Sinhala",
+      "where": "Online session",
+      "videos": [
+        {
+          "id": "dj7kFVOL6iw",
+          "title": "GIT for University Students, in Sinhala",
+          "seconds": 4338
+        }
+      ]
+    },
+    {
+      "id": "web-api",
+      "when": "October 2020",
+      "title": "Building a simple Web API with .NET Core 3.1",
+      "where": "Online session for undergraduates, in Sinhala",
+      "code": "https://github.com/nishanc/WebApiCore31",
+      "videos": [
+        {
+          "id": "NgkXLSeYRHQ",
+          "title": "Building a simple Web API with .NET Core 3.1",
+          "seconds": 5264
+        }
+      ]
+    }
+  ]
+}

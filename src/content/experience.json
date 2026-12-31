@@ -1,6 +1,10 @@
 [
   {
-    "id": "xeynergy", "when": "October 2023 to present", "door": "2023", "title": "Associate Technical Lead", "org": "Xeynergy LLC.",
+    "id": "xeynergy",
+    "when": "October 2023 to present",
+    "door": "2023",
+    "title": "Associate Technical Lead",
+    "org": "Xeynergy LLC.",
     "lead": "Mainly worked on e-commerce applications, and also in the logistics domain with TCMS.",
     "body": [
       "Empowering Enterprises, Enriching Teams. At Xeynergy, our purpose is to redefine the landscape of staff augmentation, product engineering, and service delivery. We envision a future where businesses thrive through our seamlessly integrated solutions!",
@@ -8,38 +12,114 @@
       "I also worked in the logistics domain with TCMS, contributing to features for the platform and its operational workflows.",
       "Used Azure, Angular 15+, .NET 7+, Microsoft SQL Server as the tech stack and contributed to make the product one of the leading e-commerce platforms in the country."
     ],
-    "images": [{ "src": "xeynergy-team", "alt": "The Xeynergy team at the 2023 anniversary day out" }, { "src": "tcms-team", "alt": "The TCMS team on a video call" }],
-    "links": [{ "label": "www.xeynergy.com", "url": "https://www.xeynergy.com/" }, { "label": "TCMS", "url": "https://tcms-global.com/" }]
+    "images": [
+      {
+        "src": "xeynergy-team",
+        "alt": "The Xeynergy team at the 2023 anniversary day out"
+      },
+      {
+        "src": "tcms-team",
+        "alt": "The TCMS team on a video call"
+      }
+    ],
+    "links": [
+      {
+        "label": "www.xeynergy.com",
+        "url": "https://www.xeynergy.com/"
+      },
+      {
+        "label": "TCMS",
+        "url": "https://tcms-global.com/"
+      }
+    ]
   },
   {
-    "id": "99x-senior", "when": "March 2022 to September 2023", "door": "2022", "title": "Senior Software Engineer", "org": "99X (Pvt.) Ltd.",
+    "id": "99x-senior",
+    "when": "February 2022 to September 2023",
+    "door": "2022",
+    "title": "Senior Software Engineer",
+    "org": "99X (Pvt.) Ltd.",
     "lead": "Mainly worked on financial domain to deliver user friendly experience to Scandinavian/US based customers.",
     "body": [
       "Together with you, we co-create Market Winning Products. A global software company with offices in Europe, we are on a constant search for winning ideas to build unique products. Tell us your idea - together, we can co-create a great product out of it!",
       "Mainly worked on financial domain with Agile/Scrum project management framework to deliver user friendly experience to Scandinavian/US based customers. I was responsible for technology stack migration, query optimizations, introducing new features, unit testing and test automation. Developed with TypeScript, .NET 7, Microsoft Azure, Azure DevOps and UI test automation (Selenium).",
       "Also worked as the Scrum Master while handling product quality as the Product Health Architect and making decisions on application architecture."
     ],
-    "images": [{ "src": "99x-team", "alt": "My 99x team at Kick off 2023" }],
-    "links": [{ "label": "www.99x.io", "url": "https://99x.io" }]
+    "images": [
+      {
+        "src": "99x-team",
+        "alt": "My 99x team at Kick off 2023"
+      }
+    ],
+    "links": [
+      {
+        "label": "www.99x.io",
+        "url": "https://99x.io"
+      }
+    ]
   },
   {
-    "id": "99x-engineer", "when": "30 March 2020 to March 2022", "door": "2020", "title": "Software Engineer", "org": "99X (Pvt.) Ltd.",
+    "id": "99x-engineer",
+    "when": "30 March 2020 to February 2022",
+    "door": "2020",
+    "title": "Software Engineer",
+    "org": "99X (Pvt.) Ltd.",
     "lead": "After finishing university I joined 99x again, where I learned to translate customer requirements into solutions.",
-    "body": ["After finishing university I joined 99x again, where I met wonderful people and where I learned to translate customer requirements into solutions, practiced architectural patterns, learned to use Microsoft Azure to manage the applications."],
-    "images": [{ "src": "99x-remote", "alt": "99x team members on a video call" }],
-    "links": [{ "label": "www.99x.io", "url": "https://99x.io" }]
+    "body": [
+      "After finishing university I joined 99x again, where I met wonderful people and where I learned to translate customer requirements into solutions, practiced architectural patterns, learned to use Microsoft Azure to manage the applications."
+    ],
+    "images": [
+      {
+        "src": "99x-remote",
+        "alt": "99x team members on a video call"
+      }
+    ],
+    "links": [
+      {
+        "label": "www.99x.io",
+        "url": "https://99x.io"
+      }
+    ]
   },
   {
-    "id": "99x-intern", "when": "15 September 2018 to 20 February 2019", "door": "2018", "title": "Intern Software Engineer", "org": "99X (Pvt.) Ltd.",
+    "id": "99x-intern",
+    "when": "15 September 2018 to 20 February 2019",
+    "door": "2018",
+    "title": "Intern Software Engineer",
+    "org": "99X (Pvt.) Ltd.",
     "lead": "“Best Place to Work” they say, I’d say “Best Place you’ll ever be”.",
-    "body": ["“Best Place to Work” they say, I’d say “Best Place you’ll ever be”. With the experience I had working as an intern will help me in numerous ways in the time to come. Realizing that I can be someone more than I was, surrounded by brilliant minds around me."],
-    "images": [{ "src": "99x-compello", "alt": "Compello team members at 99x, 2018" }],
-    "links": [{ "label": "www.99x.io", "url": "https://99x.io" }]
+    "body": [
+      "“Best Place to Work” they say, I’d say “Best Place you’ll ever be”. With the experience I had working as an intern will help me in numerous ways in the time to come. Realizing that I can be someone more than I was, surrounded by brilliant minds around me."
+    ],
+    "images": [
+      {
+        "src": "99x-compello",
+        "alt": "Compello team members at 99x, 2018"
+      }
+    ],
+    "links": [
+      {
+        "label": "www.99x.io",
+        "url": "https://99x.io"
+      }
+    ]
   },
   {
-    "id": "esoft-tutor", "when": "15 December 2014 to 15 December 2015", "door": "2014", "title": "Tutor", "org": "ESOFT Metro Campus",
+    "id": "esoft-tutor",
+    "when": "15 December 2014 to 15 December 2015",
+    "door": "2014",
+    "title": "Tutor",
+    "org": "ESOFT Metro Campus",
     "lead": "I taught Diploma in Information Technology and English Diploma classes for all ages.",
-    "body": ["A private sector educational institute / college located in Colombo, Sri Lanka. It offers academic and professional qualifications in Computing, Business & Management, Engineering, Hospitality and English.", "I taught Diploma in Information Technology and English Diploma classes for all ages."],
-    "images": [{ "src": "esoft-staff", "alt": "Esoft staff and students" }]
+    "body": [
+      "A private sector educational institute / college located in Colombo, Sri Lanka. It offers academic and professional qualifications in Computing, Business & Management, Engineering, Hospitality and English.",
+      "I taught Diploma in Information Technology and English Diploma classes for all ages."
+    ],
+    "images": [
+      {
+        "src": "esoft-staff",
+        "alt": "Esoft staff and students"
+      }
+    ]
   }
 ]

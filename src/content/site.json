@@ -73,5 +73,9 @@
   ],
   "contactLead": "Please send me your ideas, suggestions, comments.",
   "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pugoda%2010660%2C%20Sri%20Lanka",
-  "copyright": "Copyright Nishan Wickramarathna - All Rights Reserved"
+  "copyright": "Copyright Nishan Wickramarathna - All Rights Reserved",
+  "photo": {
+    "src": "nishan",
+    "alt": "Nishan Wickramarathna, smiling, in glasses and a navy coat"
+  }
 }

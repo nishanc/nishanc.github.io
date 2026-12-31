@@ -1,9 +1,12 @@
-@font-face{font-family:Archivo;src:url(./fonts/archivo.woff2) format("woff2");font-weight:400 760;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Geist;src:url(./fonts/geist.woff2) format("woff2");font-weight:400 700;font-display:swap}
+/* stands in for the big name until Geist arrives, scaled to the same width so it never runs off a small screen */
+@font-face{font-family:Standin;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold");size-adjust:102.6%}
 /* colours come from theme.ts as --ground --shade --panel --stone --bright --highlight --glow --text --heading --muted */
 *{box-sizing:border-box;min-width:0}
 html{background:var(--ground);scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+html.light body{color-scheme:light}
 html:has(dialog[open]){overflow:hidden}
-body{margin:0;background:var(--ground);color:var(--text);color-scheme:dark;font:400 17px/1.55 Archivo,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--ground);color:var(--text);color-scheme:dark;font:400 17px/1.55 Geist,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--muted);text-decoration-thickness:1px}
 a:hover{text-decoration-color:var(--glow)}
 :focus-visible{outline:2px solid var(--glow);outline-offset:4px}
@@ -13,28 +16,27 @@ img,video{max-width:100%;height:auto;display:block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ---------- text ---------- */
-h2,h3{color:var(--heading);font-size:clamp(34px,3.1vw,48px);line-height:1.04;font-weight:640;font-stretch:88%;letter-spacing:-.012em;text-wrap:balance}
+h2,h3{color:var(--heading);font-size:clamp(30px,2.75vw,42px);line-height:1.08;font-weight:600;letter-spacing:-.032em;text-wrap:balance}
 .when{color:var(--muted);font-size:16px}
 .org{color:var(--heading);font-size:19px}
 .stack{color:var(--muted);font-size:15px;line-height:1.5}
-.name{container-type:inline-size;width:100%;color:var(--heading);font-weight:760;line-height:.86;letter-spacing:-.02em}
-.name span{display:block;white-space:nowrap}
-.n1{font-stretch:125%;font-size:23.4cqw;margin-left:-.05em}
-.n2{font-stretch:62%;font-size:17.6cqw;margin-top:.1em}
+.name{container-type:inline-size;width:100%;color:var(--heading);font-family:Geist,Standin,sans-serif;font-weight:650;line-height:.98}
+.name span{display:block;white-space:nowrap;font-size:min(13.5cqw,84px);letter-spacing:-.045em}
+.n1{margin-left:-.03em}
 .role{font-size:21px;color:var(--heading);line-height:1.35}
-.say{color:var(--heading);font-size:clamp(25px,2.25vw,35px);line-height:1.2;font-weight:560;font-stretch:88%;letter-spacing:-.008em;text-wrap:pretty}
+.say{color:var(--heading);font-size:clamp(25px,2.25vw,35px);line-height:1.25;font-weight:500;letter-spacing:-.022em;text-wrap:pretty}
 .row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
-.btn{font:560 16px/1.2 Archivo,"Segoe UI",sans-serif;min-height:48px;padding:0 22px;display:inline-flex;align-items:center;border-radius:3px;border:0;cursor:pointer;text-decoration:none;background:var(--heading);color:var(--ground);transition:background .2s}
+.btn{font:560 16px/1.2 Geist,"Segoe UI",sans-serif;min-height:48px;padding:0 22px;display:inline-flex;align-items:center;border-radius:3px;border:0;cursor:pointer;text-decoration:none;background:var(--heading);color:var(--ground);transition:background .2s}
 .btn:hover{background:var(--glow)}
 .btn.ghost{background:none;color:var(--heading);box-shadow:inset 0 0 0 1px var(--muted)}
 .btn.ghost:hover{box-shadow:inset 0 0 0 2px var(--glow)}
 .list{display:grid;gap:14px;font-size:16px;line-height:1.45}
 .list dt{color:var(--heading);font-weight:600;font-size:17px}
 .list .when{font-size:15px}
-.big{font-size:clamp(30px,3.3vw,52px);line-height:1.16;font-weight:640;font-stretch:74%;color:var(--heading);letter-spacing:-.012em}
+.big{font-size:clamp(27px,2.65vw,42px);line-height:1.24;font-weight:600;color:var(--heading);letter-spacing:-.035em}
 .links{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:16px}
 .links a{display:inline-flex;align-items:center;min-height:44px}
-.mail{font-size:clamp(22px,2.1vw,30px);color:var(--heading);font-stretch:88%;overflow-wrap:anywhere}
+.mail{font-size:clamp(22px,2.1vw,30px);color:var(--heading);overflow-wrap:anywhere}
 
 /* ---------- plain page: work, education and everything after ---------- */
 #scene,#tag{display:none}
@@ -42,8 +44,8 @@ main>section,.page>section{background:var(--ground);color:var(--text)}
 .page{position:relative;z-index:1;background:var(--ground)}
 .page>section{padding:clamp(72px,8.5vw,128px) max(24px,5vw) 0 max(168px,12.5vw)}
 .page>section>*{max-width:1240px}
-.page h2{font-size:clamp(42px,5vw,76px);font-weight:760;font-stretch:118%;line-height:1;letter-spacing:-.02em;margin-bottom:clamp(28px,3.6vw,52px)}
-.page h3{font-size:clamp(27px,2.3vw,34px);line-height:1.1}
+.page h2{font-size:clamp(42px,5vw,76px);font-weight:650;line-height:1;letter-spacing:-.045em;margin-bottom:clamp(28px,3.6vw,52px)}
+.page h3{font-size:clamp(25px,2.1vw,31px);line-height:1.1}
 .page img{border-radius:4px;background:var(--shade)}
 .intro{max-width:760px;margin-bottom:clamp(36px,4vw,60px)}
 .timeline{--date:clamp(140px,13vw,190px);--gap:clamp(44px,4.4vw,68px);list-style:none;margin:0;padding:0}
@@ -53,7 +55,7 @@ main>section,.page>section{background:var(--ground);color:var(--text)}
 .timeline>li:last-child::before{bottom:0;background:linear-gradient(var(--shade),transparent)}
 .timeline>li::after{content:"";position:absolute;left:calc(var(--date) + var(--gap)/2 - 7px);top:7px;width:14px;height:14px;border-radius:2px;background:var(--glow)}
 .date{text-align:right}
-.date b{display:block;font-weight:600;font-size:20px;line-height:1.3;color:var(--heading);font-stretch:92%}
+.date b{display:block;font-weight:600;font-size:20px;line-height:1.3;color:var(--heading);}
 .date .when{font-size:15px;line-height:1.4;margin-top:4px}
 .dated{line-height:1.4}
 .dated b{font-weight:600;color:var(--heading);font-size:18px}
@@ -70,14 +72,14 @@ ol{list-style:none;margin:0;padding:0}
 .byyear>li>ol{display:grid;gap:clamp(56px,6vw,88px);padding:0 0 clamp(56px,6vw,88px) var(--gap);border-left:2px solid var(--shade)}
 .byyear>li:last-child>ol{padding-bottom:0}
 .year{padding-bottom:clamp(56px,6vw,88px)}
-.year b{position:sticky;top:36px;display:block;font-size:clamp(46px,5vw,76px);font-weight:760;font-stretch:88%;line-height:.9;letter-spacing:-.02em;color:var(--bright);font-variant-numeric:tabular-nums}
+.year b{position:sticky;top:36px;display:block;font-size:clamp(46px,5vw,76px);font-weight:650;line-height:.9;letter-spacing:-.045em;color:var(--bright);font-variant-numeric:tabular-nums}
 .project::before{content:"";position:absolute;left:calc(-1px - var(--gap) - 7px);top:4px;width:14px;height:14px;border-radius:2px;background:var(--glow)}
 
 /* the other projects: one line each */
 .rows{border-top:1px solid var(--shade)}
 .rows a{display:grid;grid-template-columns:clamp(150px,18vw,240px) minmax(0,1fr) 112px 22px;gap:clamp(20px,2.6vw,38px);align-items:center;padding:16px 0;border-bottom:1px solid var(--shade);text-decoration:none}
 .rows .dated b{font-size:17px}
-.what b{display:block;color:var(--heading);font-size:21px;line-height:1.25;font-weight:640;font-stretch:92%;margin-bottom:3px}
+.what b{display:block;color:var(--heading);font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.018em;margin-bottom:3px}
 .rows img{width:112px;aspect-ratio:8/5;object-fit:cover;object-position:center top}
 .rows i{width:14px;height:14px;border-radius:2px;background:var(--muted);scale:.5;transition:scale .2s,background .2s;justify-self:center}
 .rows a:hover i,.rows a:focus-visible i{scale:1;background:var(--glow)}
@@ -90,11 +92,12 @@ ol{list-style:none;margin:0;padding:0}
 .two .when{font-size:15px;margin-top:14px}
 .figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .figures div{display:grid;align-content:start}
-.figures dd{order:-1;color:var(--heading);font-size:clamp(34px,3.1vw,46px);line-height:1.05;font-weight:700;font-stretch:88%;letter-spacing:-.015em}
+.figures dd{order:-1;color:var(--heading);font-size:clamp(34px,3.1vw,46px);line-height:1.05;font-weight:620;letter-spacing:-.04em}
 .figures dt{font-size:15px;line-height:1.35;margin-top:4px;min-height:2.7em}
 path{fill:none;stroke:var(--bright);stroke-width:.8;stroke-dasharray:.8 .2}
-.columns{display:flex;align-items:flex-end;gap:clamp(4px,.8vw,12px)}
-.columns li{flex:1;display:grid;gap:5px;text-align:center;font-size:14px;line-height:1.2;font-stretch:84%;color:var(--muted)}
+.columns{container-type:inline-size;display:flex;align-items:flex-end;gap:clamp(4px,.8vw,12px)}
+@container (max-width:520px){.yr::before{content:"\2019"/""}.yr span{position:absolute;clip-path:inset(50%)}} /* a narrow chart shows ’26; screen readers still get 2026 */
+.columns li{flex:1;display:grid;gap:5px;text-align:center;font-size:14px;line-height:1.2;color:var(--muted)}
 .bars{display:grid;gap:7px;font-size:16px;line-height:1.3;min-height:168px;align-content:space-between}
 .bars li{display:grid;grid-template-columns:132px minmax(0,1fr) 24px;gap:12px;align-items:center}
 .columns b,.bars b{font-weight:600;color:var(--text)}
@@ -102,6 +105,34 @@ path{fill:none;stroke:var(--bright);stroke-width:.8;stroke-dasharray:.8 .2}
 .best{display:grid;gap:8px;font-size:16px;line-height:1.4}
 .best li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px}
 .best b{font-weight:600;color:var(--heading)}
+
+/* skills: a table of where each one can be seen */
+.proof{width:100%;border-collapse:collapse;font-size:16px;line-height:1.4;table-layout:fixed}
+.proof th,.proof td{text-align:left;vertical-align:top;padding:22px clamp(14px,1.8vw,28px) 24px 0;border-bottom:1px solid var(--shade)}
+.proof thead th{padding-top:0;padding-bottom:12px;font-weight:400;font-size:15px;color:var(--muted)}
+.proof tbody th{color:var(--heading);font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.018em}
+.proof ul{display:grid;gap:9px}
+.proof tbody th{position:relative;transition:color .2s}
+.proof tbody th::before{content:"";position:absolute;left:-30px;top:28px;width:14px;height:14px;border-radius:2px;background:var(--glow);scale:0;transition:scale .2s}
+.proof tbody tr:hover th::before,.proof tbody tr:focus-within th::before{scale:1}
+
+/* talks: date, talk, picture */
+.talks{border-top:1px solid var(--shade)}
+.talks li{display:grid;grid-template-columns:clamp(130px,14vw,190px) minmax(0,1fr) clamp(140px,15vw,190px);gap:clamp(20px,2.6vw,38px);align-items:center;padding:18px 0;border-bottom:1px solid var(--shade)}
+.talks .dated{font-size:17px;align-self:start}
+.talks .what{align-self:start}
+.talks .what p{font-size:16px;line-height:1.45}
+.talks .row{margin-top:8px;gap:4px 22px}
+.talks .row a{display:inline-block;padding:6px 0;color:var(--heading)}
+.talks .when{font-size:15px}
+.thumb{display:block;overflow:hidden}
+.thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:opacity .2s}
+.thumb:hover img{opacity:.82}
+summary{list-style:none;width:max-content}
+summary::-webkit-details-marker{display:none}
+details[open] summary{margin-bottom:26px}
+details[open] summary span:first-child,details:not([open]) summary span+span{display:none}
+details[open] .talks{border-top:0;animation:show .3s}
 
 /* education: a line drawn to scale */
 .line{display:grid;grid-template-columns:repeat(var(--years),minmax(0,1fr));grid-template-rows:auto 14px auto;row-gap:24px}
@@ -140,7 +171,7 @@ path{fill:none;stroke:var(--bright);stroke-width:.8;stroke-dasharray:.8 .2}
 .entry.pic>div{display:grid;gap:8px;max-width:680px}
 .entry.pic img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 25%}
 .entry .org{font-size:17px}
-h4{margin:0;color:var(--heading);font-size:21px;line-height:1.25;font-weight:640;font-stretch:92%}
+h4{margin:0;color:var(--heading);font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.018em;}
 .banner img{width:100%;aspect-ratio:3/1;object-fit:cover;object-position:center 30%}
 .shot img{width:100%;aspect-ratio:1918/866;object-fit:cover;object-position:left top}
 .shot{overflow:hidden;display:block}
@@ -166,10 +197,14 @@ h2+.part{margin-top:0}
 .quotes figcaption{display:flex;gap:14px;align-items:center;line-height:1.35;color:var(--text)}
 .quotes figcaption a{color:var(--heading);font-weight:600;font-size:17px}
 .quotes figcaption img{width:56px;height:56px;object-fit:cover;flex:none}
-#contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;padding-top:clamp(72px,8vw,120px)}
+#contact{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;padding-top:clamp(72px,8vw,120px)}
 .hi{display:grid;gap:18px;justify-items:start;padding-bottom:clamp(48px,7vw,104px)}
 .page .hi h2{margin:0}
+#contact .me{width:min(560px,60svh,38vw);max-width:none;margin-bottom:clamp(48px,7vw,104px)}
+.me img{width:100%;transition:opacity .35s}
+.live .me:not(.there) img{opacity:0}
 .still{aspect-ratio:74/69;width:100%;max-width:600px;background:linear-gradient(105deg,var(--bright),var(--highlight) 70%,var(--glow));mask:url(/img/portrait-still.webp) center bottom/contain no-repeat}
+.light .still{mask-image:url(/img/portrait-ink.webp)}
 
 /* the first three chapters without 3D */
 html:not(.scenic) .fly{padding:clamp(56px,8vw,120px) max(24px,5vw) 0 max(168px,12.5vw)}
@@ -186,13 +221,13 @@ html:not(.scenic) #intro .stage{grid-template-columns:minmax(0,1.1fr) minmax(0,1
 .scenic .fly article{position:absolute;top:50%;translate:0 -50%;max-width:none;width:min(560px,40vw);right:max(40px,5vw);opacity:0}
 .scenic #intro article{opacity:1;width:min(590px,42vw)}
 .scenic #experience article{right:auto;left:21vw;width:min(380px,26.5vw);top:45%}
-.scenic .page::before{content:"";position:absolute;inset:auto 0 100%;height:16vh;background:linear-gradient(transparent,var(--ground));pointer-events:none}
+.scenic .page,.scenic .page>section{background:none} /* the landscape shows through */
 .scenic #tag{display:block;position:fixed;left:0;top:0;opacity:0;pointer-events:none;font-size:15px;line-height:1.25;color:var(--heading);white-space:nowrap;text-align:center;text-shadow:0 0 12px var(--ground)}
-#tag b{display:block;font-weight:640}
+#tag b{display:block;font-weight:600}
 .years{display:none}
 .scenic .years{position:absolute;left:21vw;right:21vw;bottom:18.5vh;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));visibility:hidden}
 .years li{position:relative;border-top:2px solid var(--shade)}
-.years button{width:100%;min-height:56px;padding:12px 22px 0 0;border:0;background:none;font:400 14px/1.3 Archivo,sans-serif;color:var(--muted);text-align:left;cursor:pointer;display:grid;align-content:start}
+.years button{width:100%;min-height:56px;padding:12px 22px 0 0;border:0;background:none;font:400 14px/1.3 Geist,sans-serif;color:var(--muted);text-align:left;cursor:pointer;display:grid;align-content:start}
 .years b{color:var(--text);font-size:16px;font-weight:600}
 .years button::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:2px;background:var(--muted);scale:.5;transition:scale .2s}
 .years button:hover b,.years [aria-current] b{color:var(--heading)}
@@ -200,7 +235,7 @@ html:not(.scenic) #intro .stage{grid-template-columns:minmax(0,1.1fr) minmax(0,1
 .years [aria-current]::before{background:var(--glow)}
 
 /* ---------- side nav ---------- */
-nav{position:fixed;z-index:3;left:28px;top:50%;translate:0 -50%}
+nav{position:fixed;z-index:3;left:28px;top:max(50%,311px);translate:0 calc(-50% - 29px)} /* 29px: half of the light and dark switch above it */
 nav ol{list-style:none;margin:0;padding:0}
 nav a{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;color:var(--text);font-size:15px}
 nav i,nav u{width:22px;height:22px;display:grid;place-items:center;flex:none}
@@ -209,13 +244,19 @@ nav [aria-current] i::before,nav u.on::before{background:var(--glow)}
 nav span{opacity:0;translate:-6px 0;transition:opacity .2s,translate .2s;background:var(--ground);padding:4px 9px;margin-left:-6px;border-radius:3px}
 nav:hover span,nav:focus-within span,nav [aria-current] span{opacity:1;translate:0 0}
 nav [aria-current] span{color:var(--heading)}
-nav button{display:none}
+#side{position:absolute;left:0;bottom:100%;display:none;align-items:center;gap:12px;min-height:44px;margin-bottom:14px;padding:0;white-space:nowrap;border:0;background:none;color:var(--text);font:400 15px/1.55 Geist,sans-serif;cursor:pointer}
+.js #side{display:flex}
+#side i::before{scale:.73;border-radius:2px;background:linear-gradient(135deg,var(--muted) 50%,transparent 50%);box-shadow:inset 0 0 0 2px var(--muted)}
+#side:hover i::before{scale:1}
+#menu{display:none}
 
 /* ---------- side panels ---------- */
 dialog{border:0;padding:0;margin:0 0 0 auto;width:min(640px,100vw);height:100dvh;max-height:none;max-width:none;background:var(--panel);color:var(--text);overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:color-mix(in srgb,var(--ground) 45%,rgb(0 0 0/.75))}
+.light dialog::backdrop{background:rgb(30 22 14/.55)}
 dialog:target:not([open]){display:block;position:fixed;inset:0 0 0 auto;z-index:9}
 dialog>img{width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--shade)}
+dialog>.person{object-position:center 22%}
 dialog .in{padding:32px clamp(20px,5vw,44px) 64px;display:grid;gap:18px}
 dialog .close{position:sticky;top:14px;margin:14px 14px -62px auto;width:max-content;display:flex;z-index:1}
 dialog h2,dialog .in>.when{padding-right:96px}
@@ -239,6 +280,14 @@ dialog[open]{animation:in .32s cubic-bezier(.2,.7,.2,1)}
   .four{grid-template-columns:repeat(2,minmax(0,1fr))}
   .figures dt{min-height:4.05em}
   .out{grid-template-columns:360px minmax(0,1fr)}
+  .proof thead{position:absolute;clip-path:inset(50%)}
+  .proof,.proof tbody{display:block}
+  .proof tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 28px;padding:26px 0;border-bottom:1px solid var(--shade)}
+  .proof th,.proof td{padding:0;border:0}
+  .proof tbody th{grid-column:1/-1;font-size:22px}
+  .proof tbody th::before{display:none}
+  .proof td:empty{display:none}
+  .proof td::before{content:attr(data-in);display:block;color:var(--muted);font-size:15px;margin-bottom:6px}
   /* education stands up: the same line, newest first */
   .line{display:block;border-left:2px solid var(--shade);margin-left:6px;padding-left:28px}
   .line::before{display:none}
@@ -254,13 +303,14 @@ dialog[open]{animation:in .32s cubic-bezier(.2,.7,.2,1)}
 /* ---------- phones and upright tablets: in 3D the shape is on top and the text at the bottom ---------- */
 @media (max-width:759px),(max-aspect-ratio:17/20){
   body{font-size:16px;padding-bottom:58px}
-  h2,h3{font-size:31px}
-  .page h2{font-size:min(8.6vw,52px);font-stretch:110%}
-  .page h3{font-size:26px}
+  h2,h3{font-size:28px}
+  .btn{padding:0 18px}
+  .row{gap:12px 16px}
+  .page h2{font-size:min(10vw,54px)}
+  .page h3{font-size:24px}
   .say{font-size:23px}
-  .big{font-size:31px}
+  .big{font-size:27px}
   .role{font-size:18px}
-  .name{max-width:440px}
   .list{gap:9px;font-size:15px;line-height:1.35}
   .list dt{font-size:16px}
   .scenic .stage article{left:0!important;right:0!important;width:100%!important;top:auto!important;bottom:0;translate:none;padding:72px 20px 84px;gap:12px;background:linear-gradient(transparent,color-mix(in srgb,var(--ground) 82%,transparent) 64px,var(--ground) 150px)}
@@ -269,8 +319,10 @@ dialog[open]{animation:in .32s cubic-bezier(.2,.7,.2,1)}
   .years button{min-height:44px}
   .page>section,html:not(.scenic) .fly{padding-left:max(20px,5vw);padding-right:max(20px,5vw)}
   nav{left:0;right:0;top:auto;bottom:0;translate:none;background:var(--ground);border-top:1px solid var(--shade);padding-bottom:env(safe-area-inset-bottom)}
-  nav button{display:flex;width:100%;height:58px;align-items:center;gap:14px;padding:0 20px;background:none;border:0;color:var(--heading);font:560 16px Archivo,sans-serif;cursor:pointer}
-  nav button span,nav.open span{opacity:1;translate:none}
+  #side{left:auto;right:8px;bottom:env(safe-area-inset-bottom);margin:0;width:48px;height:58px;justify-content:center}
+  #side span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #menu{display:flex;width:100%;height:58px;align-items:center;gap:14px;padding:0 64px 0 20px;background:none;border:0;color:var(--heading);font:560 16px Geist,sans-serif;cursor:pointer}
+  #menu span,nav.open span{opacity:1;translate:none}
   nav span{padding:0;margin:0}
   nav em{margin-left:auto;display:flex;gap:2px;align-items:center}
   nav u{width:14px;height:14px;text-decoration:none}
@@ -290,16 +342,24 @@ dialog[open]{animation:in .32s cubic-bezier(.2,.7,.2,1)}
   .byyear{--gap:24px}
   .byyear>li{grid-template-columns:minmax(0,1fr)}
   .byyear>li>ol{margin-left:6px}
-  .year{position:sticky;top:0;z-index:1;background:var(--ground);padding:14px 0 12px;margin-bottom:6px}
+  .year{position:sticky;top:0;z-index:1;background:linear-gradient(90deg,var(--ground) 45%,transparent 85%);padding:14px 0 12px;margin-bottom:6px}
   .year b{position:static;font-size:40px}
   .rows a{grid-template-columns:minmax(0,1fr) 84px;gap:4px 16px}
   .rows .dated,.what{grid-column:1}
   .rows img{width:84px;grid-area:1/2/3/3}
   .rows i{display:none}
+  .talks li{grid-template-columns:minmax(0,1fr) 112px;gap:6px 16px;align-items:start}
+  .talks .dated,.talks .what{grid-column:1}
+  .talks .dated{font-size:15px;font-weight:400;color:var(--muted)}
+  .talks .thumb{grid-area:1/2/3/3}
+  .proof{font-size:15px}
+  .proof tr{gap:18px 20px}
+  .proof ul{gap:5px}
+  .proof li a{display:inline-block;padding:3px 0}
   .bars,.figures dt{min-height:0}
   .bars li{grid-template-columns:118px minmax(0,1fr) 24px}
   .columns{gap:4px}
-  .columns li{font-size:13px;font-stretch:72%}
+  .columns li{font-size:13px}
   .banner img{aspect-ratio:2/1}
   .three,.four,#contact,html:not(.scenic) #intro .stage{grid-template-columns:minmax(0,1fr)}
   .grid{gap:34px}
@@ -308,6 +368,7 @@ dialog[open]{animation:in .32s cubic-bezier(.2,.7,.2,1)}
   .quotes{columns:1}
   .still{max-width:420px}
   #contact .hi{order:-1;padding-bottom:0}
+  #contact .me{width:100%;margin-bottom:36px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{#scene,nav,#tag{display:none!important}}

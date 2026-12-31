@@ -5,7 +5,13 @@
       "title": "A Framework to Detect Twitter Platform Manipulation and Computational Propaganda",
       "text": "Published at ICTER 2020 - International Conference on Advances in ICT for Emerging Regions.",
       "url": "https://ieeexplore.ieee.org/document/9325499",
-      "image": "paper-icter"
+      "image": "paper-icter",
+      "video": {
+        "id": "9EvfMPYQjBo",
+        "title": "Research - A Framework to Detect Twitter Platform Manipulation and Computational Propaganda",
+        "seconds": 1191,
+        "label": "Watch the presentation"
+      }
     },
     {
       "when": "2019",
@@ -36,7 +42,13 @@
       "event": "Mora Ventures 3.0",
       "text": "Mora Ventures is a long term program for entrepreneurs with a continuous follow up mechanism that makes it more than just a pitching event.",
       "image": "mora-ventures",
-      "top": true
+      "top": true,
+      "video": {
+        "id": "-E63e0-EMjs",
+        "title": "Qtie, Universal Smart Adaptor: runners-up pitch at MoraVentures 3.0 by Team MoraSquad",
+        "seconds": 799,
+        "label": "Watch our pitch"
+      }
     },
     {
       "title": "Batch Top and Best Project",

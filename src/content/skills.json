@@ -1,0 +1,240 @@
+{
+  "lead": "Each skill, with the places you can see it for yourself.",
+  "skills": [
+    {
+      "name": ".NET and C#",
+      "used": [
+        "navigator",
+        "yardmaster",
+        "wrapme",
+        "adra",
+        "packsend"
+      ],
+      "written": [
+        {
+          "label": "Scaling Business Logic with Rules Engines",
+          "url": "https://blog.nishanc.com/2026/08/scaling-business-logic-with-rules-engines.html"
+        },
+        {
+          "label": "Understanding CQRS Pattern using .NET Core & MediatR",
+          "url": "https://nishanc.medium.com/understanding-cqrs-pattern-using-net-core-mediatr-3658263cfb16"
+        }
+      ],
+      "taught": [
+        "web-api",
+        "code-optimization",
+        "rules-engines"
+      ],
+      "answers": [
+        "c#",
+        "asp.net-core"
+      ],
+      "code": [
+        {
+          "label": "CleanArchitectureDemo",
+          "url": "https://github.com/nishanc/CleanArchitectureDemo"
+        }
+      ]
+    },
+    {
+      "name": "Databases and Entity Framework",
+      "used": [
+        {
+          "role": "99x-senior",
+          "label": "Query optimizations at 99x"
+        }
+      ],
+      "written": [
+        {
+          "label": "Writing Better Performing Queries with LINQ on EF Core",
+          "url": "https://nishanc.medium.com/writing-better-performant-queries-with-linq-on-ef-core-6-0-%EF%B8%8F-85a1a406879"
+        },
+        {
+          "label": "Redis as a Distributed Cache on .NET 6.0+",
+          "url": "https://nishanc.medium.com/redis-as-a-distributed-cache-on-net-6-0-949ef5b795ee"
+        }
+      ],
+      "taught": [],
+      "answers": [
+        "entity-framework"
+      ],
+      "code": [
+        {
+          "label": "EFCore6LINQBenchmarks",
+          "url": "https://github.com/nishanc/EFCore6LINQBenchmarks"
+        },
+        {
+          "label": "EFCore-Inheritance-Demo",
+          "url": "https://github.com/nishanc/EFCore-Inheritance-Demo"
+        }
+      ]
+    },
+    {
+      "name": "Angular and TypeScript",
+      "used": [
+        "navigator",
+        "yardmaster",
+        "adra",
+        "covid",
+        "strainer"
+      ],
+      "written": [
+        {
+          "label": "Signal Based Reactivity in Angular",
+          "url": "https://blog.nishanc.com/2023/12/signal-based-reactivity-in-angular.html"
+        }
+      ],
+      "taught": [
+        "spa-angular",
+        "angular-dataviz"
+      ],
+      "answers": [
+        "angular"
+      ],
+      "code": [
+        {
+          "label": "angular-signals",
+          "url": "https://github.com/nishanc/angular-signals"
+        }
+      ]
+    },
+    {
+      "name": "Architecture and design patterns",
+      "used": [
+        {
+          "role": "99x-senior",
+          "label": "Product Health Architect at 99x"
+        }
+      ],
+      "written": [
+        {
+          "label": "Understanding CQRS Pattern using .NET Core & MediatR",
+          "url": "https://nishanc.medium.com/understanding-cqrs-pattern-using-net-core-mediatr-3658263cfb16"
+        }
+      ],
+      "taught": [
+        "principles",
+        "patterns-series",
+        "mvc"
+      ],
+      "answers": [],
+      "code": [
+        {
+          "label": "DesignPatternsDemo",
+          "url": "https://github.com/nishanc/DesignPatternsDemo"
+        },
+        {
+          "label": "CQRSDemoDotNet",
+          "url": "https://github.com/nishanc/CQRSDemoDotNet"
+        }
+      ]
+    },
+    {
+      "name": "Azure and containers",
+      "used": [
+        "navigator",
+        "yardmaster",
+        "wrapme",
+        "adra",
+        "packsend"
+      ],
+      "written": [],
+      "taught": [
+        "azure"
+      ],
+      "answers": [],
+      "code": [
+        {
+          "label": "docker-k8s-demo",
+          "url": "https://github.com/nishanc/docker-k8s-demo"
+        }
+      ]
+    },
+    {
+      "name": "AI and machine learning",
+      "used": [
+        "strainer"
+      ],
+      "written": [
+        {
+          "label": "Three published papers",
+          "url": "#recognition"
+        },
+        {
+          "label": "Building Intelligent Applications with ML.NET",
+          "url": "https://blog.xeynergy.com/building-intelligent-applications-with-ml-net-8a95d46c1684"
+        },
+        {
+          "label": "AI-Native Applications: Building Intelligence from the Ground Up",
+          "url": "https://blog.nishanc.com/2025/07/in-todays-rapidly-evolving-technology.html"
+        }
+      ],
+      "taught": [
+        "ml-net",
+        "ml-beginners"
+      ],
+      "answers": [
+        "python"
+      ],
+      "code": [
+        {
+          "label": "ML.NET-ProductRecommendation",
+          "url": "https://github.com/nishanc/ML.NET-ProductRecommendation"
+        },
+        {
+          "label": "Explainable-Customer-Analytics",
+          "url": "https://github.com/nishanc/Explainable-Customer-Analytics"
+        }
+      ]
+    },
+    {
+      "name": "Secure development",
+      "used": [],
+      "written": [
+        {
+          "label": "OWASP Top 10 for Agentic Applications 2026: A Security Guide for Building AI Agents",
+          "url": "https://blog.nishanc.com/2026/02/owasp-top-10-for-agentic-applications.html"
+        }
+      ],
+      "taught": [
+        "secure-coding"
+      ],
+      "answers": [],
+      "code": [
+        {
+          "label": "JWTAuthNETCore3",
+          "url": "https://github.com/nishanc/JWTAuthNETCore3"
+        },
+        {
+          "label": "DotnetIdentityDemo",
+          "url": "https://github.com/nishanc/DotnetIdentityDemo"
+        }
+      ]
+    },
+    {
+      "name": "Leading and mentoring",
+      "used": [
+        {
+          "role": "xeynergy",
+          "label": "Associate Technical Lead at Xeynergy"
+        },
+        {
+          "role": "99x-senior",
+          "label": "Scrum Master at 99x"
+        },
+        {
+          "role": "esoft-tutor",
+          "label": "Tutor at ESOFT Metro Campus"
+        }
+      ],
+      "written": [],
+      "taught": [
+        "interview-clinic-2",
+        "interview-clinic",
+        "knowledge"
+      ],
+      "answers": [],
+      "code": []
+    }
+  ]
+}

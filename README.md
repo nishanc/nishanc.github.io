@@ -1,6 +1,6 @@
 # nishanc.com
 
-My portfolio. The first three chapters are a 3D scene built from 2,400 small photo tiles; the rest is a plain page.
+My portfolio. The first three chapters are a 3D scene built from 5,700 small photo tiles. After that the page is plain to read, with the same tiles as a faint landscape behind it, and at the end they come together as my photo.
 
 Built with Vite, TypeScript and WebGL2, with no runtime libraries. GitHub Actions publishes every push to `master`.
 
@@ -17,7 +17,9 @@ npm run check    # colours readable, no missing files, page still small
 
 ## Change the colours
 
-Edit [src/theme.ts](src/theme.ts). Each palette is seven hex codes, and `journey` says which chapter uses which palette. Everything else, including the 3D tiles, is worked out from those. Then run `npm run build` and `npm run check`, which warns if any text would be hard to read.
+Edit [src/theme.ts](src/theme.ts). Each palette has a dark and a light side of seven hex codes each, and `journey` says which chapter uses which palette. Everything else, including the 3D tiles, is worked out from those. Then run `npm run build` and `npm run check`, which warns if any text would be hard to read.
+
+`startWith` in the same file sets what new visitors see: dark, light, or whatever their device uses. The switch at the bottom of the side nav is remembered.
 
 Two files keep their own copy of the colours: `public/404.html` and the social preview picture `public/og.jpg`.
 
@@ -27,8 +29,17 @@ All text is in [src/content](src/content), one JSON file per chapter.
 
 - **New job:** add it at the top of `experience.json`, then set `ROLES` in [src/scene/shapes.ts](src/scene/shapes.ts) to the new number of roles.
 - **New project:** add it to `projects.json`, newest first. With a `client` it gets a large screenshot under its year; without one it goes in the short list and needs a one-line `short`.
+- **New talk:** add it at the top of `talks.json`. With `videos` it gets a "Watch" link and needs a picture called `media/video-<YouTube id>`; with only slides it needs `media/talk-<id>`. `shown` is how many talks stay visible before "Show earlier talks".
+- **Skills:** each row in `skills.json` points to projects, roles and talks by their `id`, so the build stops if one doesn't exist. The Stack Overflow counts come from `stats.json`.
 - **New place on the map:** add it to `places` in `community.json` with its latitude and longitude, top to bottom as the names should appear.
-- **New picture:** put a `.webp` file in `media/` and use its name without the ending. The build makes the smaller versions.
+- **New picture:** put a `.webp`, `.jpg` or `.png` file in `media/` and use its name without the ending. The build makes the smaller versions.
+
+## Change the portrait
+
+There are two photos:
+
+- **Opening portrait:** the tiles are made from `media/portrait.webp`, a photo with its background removed. To use another one, replace the file and set `BOX` in [scripts/build-assets.mjs](scripts/build-assets.mjs) to the part with the face.
+- **Photo at the end and in the About panel:** `media/nishan.jpeg`. If a new one has another shape, also set `PHOTO_COLS` and `PHOTO_ROWS` in [src/scene/shapes.ts](src/scene/shapes.ts) to match it.
 
 ## Articles, GitHub and Stack Overflow
 

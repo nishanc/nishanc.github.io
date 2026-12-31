@@ -100,22 +100,7 @@
       "alt": "#IWD2019 #DigiGirlz"
     }
   ],
-  "youtubeLead": "Building a channel to share knowledge about trending topics to Sri Lankan community",
   "channel": "https://www.youtube.com/@NishanCW",
-  "videos": [
-    {
-      "id": "uOzgRCpMfHg",
-      "title": "Single Page Applications (SPA) using Angular"
-    },
-    {
-      "id": "4nbT8IWanVA",
-      "title": "\"Interview Clinic 2\" - Interview & CV Tips for Faculty of IT, UoM"
-    },
-    {
-      "id": "VKjOKxbcTFA",
-      "title": "ML For Complete Beginners"
-    }
-  ],
   "writingLead": "As a Blogger, I enjoy simplifying complex concepts by digging deep, understanding them thoroughly, and sharing my insights with others who struggle. It brings me immense joy to provide clarity and help others grasp challenging topics.",
   "articles": [
     {
@@ -147,11 +132,6 @@
       "name": "Speaker Deck",
       "text": "I conduct tech talks and other helpful sessions for undergraduates, school children for their betterment.",
       "url": "https://speakerdeck.com/nishanc"
-    },
-    {
-      "name": "RateEvent",
-      "text": "You can find the feedback given to me by those who came to my talks.",
-      "url": "https://www.rateevent.com/speakers/nishanchathuranga"
     },
     {
       "name": "Fiverr Marketplace",

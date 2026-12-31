@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { chapterShades, contrast } from '../src/colour.ts';
+import { FAINT, chapterShades, contrast, mix } from '../src/colour.ts';
 import { journey } from '../src/theme.ts';
 
 const dist = path.resolve(import.meta.dirname, '../dist'), problems = [];
@@ -11,9 +11,9 @@ if (!fs.existsSync(path.join(dist, 'index.html'))) { console.error('No build fou
 const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
 /* colours: 4.5 to 1 is the accessibility minimum for normal text */
-for (const chapter of Object.keys(journey)) for (const t of [0, 0.25, 0.5, 0.75, 1]) {
-  const c = chapterShades(chapter, t);
-  for (const [name, a, b] of [['body text', c.text, c.ground], ['headings', c.heading, c.ground], ['small print', c.muted, c.ground], ['panel text', c.text, c.panel], ['panel small print', c.muted, c.panel], ['button text', c.ground, c.heading], ['button text on hover', c.ground, c.glow]]) {
+for (const side of ['dark', 'light']) for (const id of Object.keys(journey)) for (const t of [0, 0.25, 0.5, 0.75, 1]) {
+  const c = chapterShades(id, t, side), chapter = `${id}, ${side} side`, tile = mix(c.ground, c.bright, FAINT);
+  for (const [name, a, b] of [['body text', c.text, c.ground], ['headings', c.heading, c.ground], ['small print', c.muted, c.ground], ['body text over the landscape', c.text, tile], ['small print over the landscape', c.muted, tile], ['panel text', c.text, c.panel], ['panel small print', c.muted, c.panel], ['button text', c.ground, c.heading], ['button text on hover', c.ground, c.glow]]) {
     const ratio = contrast(a, b);
     if (ratio < 4.5) problems.push(`${chapter}: ${name} is hard to read (${ratio.toFixed(1)} to 1, needs 4.5). Make the palette's light and ground colours differ more.`);
   }
@@ -26,7 +26,7 @@ const files = new Set([...text.matchAll(/(?:src|href|poster)="(\/[^"#]*)"/g)].ma
 for (const f of files) if (!fs.existsSync(path.join(dist, decodeURI(f)))) problems.push(`Missing file: ${f}`);
 for (const [, id] of html.matchAll(/href="#([^"]*)"/g)) if (!ids.has(id)) problems.push(`A link points to #${id}, which is not on the page`);
 if (ids.size !== [...html.matchAll(/ id="/g)].length) problems.push('Two parts of the page share the same id');
-for (const keep of ['CNAME', 'robots.txt', 'sitemap.xml', '404.html', 'portfolio.html', 'more.html', 'contact.html', 'og.jpg', 'assets/files/Nishan_Chathuranga_Public.pdf']) if (!fs.existsSync(path.join(dist, keep))) problems.push(`Missing file: /${keep}`);
+for (const keep of ['CNAME', 'img/portrait-still.webp', 'img/portrait-ink.webp', 'robots.txt', 'sitemap.xml', '404.html', 'portfolio.html', 'more.html', 'contact.html', 'og.jpg', 'assets/files/Nishan_Chathuranga_Public.pdf']) if (!fs.existsSync(path.join(dist, keep))) problems.push(`Missing file: /${keep}`);
 for (const taken of ['covid19-dashboard-lk', 'snake-game-js', 'hand-controlled-pdf-reader']) if (fs.existsSync(path.join(dist, taken))) problems.push(`/${taken} belongs to another project on nishanc.com`);
 
 /* the corridor has one doorway per role */

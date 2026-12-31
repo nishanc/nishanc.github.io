@@ -35,11 +35,8 @@
       "during": "While working at Xeynergy LLC (Associate Technical Lead)",
       "title": "WrapMe",
       "client": "WrapMe.lk",
-      "clientUrl": "https://wrapme.lk/",
       "stack": ".NET (C#), Angular, Azure, SQL Server",
       "text": "E-commerce gifting platform for curated hampers and build-your-own gift boxes, with support for corporate/bulk gifting.",
-      "url": "https://wrapme.lk/",
-      "visit": "wrapme.lk",
       "screens": 3,
       "cover": "wrapme-1"
     },
@@ -170,10 +167,6 @@
         {
           "label": "Code on GitHub",
           "url": "https://github.com/nishanc/ConstructionLK"
-        },
-        {
-          "label": "constructionlk.azurewebsites.net",
-          "url": "https://constructionlk.azurewebsites.net/"
         }
       ],
       "cover": "constructionlk",

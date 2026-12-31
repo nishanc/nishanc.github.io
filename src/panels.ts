@@ -22,6 +22,7 @@ export function setupPanels() {
       e.preventDefault();
       history.pushState({ panel: opener.hash.slice(1) }, '');
       show(opener.hash.slice(1));
+      if ('play' in opener.dataset) document.querySelector<HTMLElement>('dialog[open] [data-youtube]')?.click(); // "Watch" was the press on play
     }
     if (closer || target instanceof HTMLDialogElement) { e.preventDefault(); history.back(); }
     if (video) { // YouTube is only contacted once the visitor presses play
