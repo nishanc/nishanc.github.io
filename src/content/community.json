@@ -1,6 +1,85 @@
 {
   "volunteering": [
     {
+      "id": "icc-2026",
+      "when": "October 2026",
+      "title": "Industrial Consultative Committee Meeting 2026",
+      "org": "Department of ICT, Faculty of Technology, University of Ruhuna",
+      "text": "I represented Xeynergy at ICC 2026, our second time participating in the committee. It was an opportunity to exchange perspectives on evolving industry needs and how academic programmes can equip graduates to meet them.",
+      "body": [
+        "I had the pleasure of representing Xeynergy at the Industrial Consultative Committee Meeting 2026 (ICC 2026), organized by the Department of ICT, Faculty of Technology, University of Ruhuna. This marked our second time participating in the committee.",
+        "It was an opportunity to exchange perspectives on evolving industry needs and how academic programmes can equip graduates with the knowledge, skills, and mindset to meet them.",
+        "More universities should create opportunities for this kind of dialogue. Bringing educators and industry practitioners together can help connect classroom learning with practical challenges, inform curriculum development, and open doors to student projects, mentoring, and research collaboration.",
+        "These conversations also give industry a chance to understand the academic perspective and take a more active role in preparing the next generation of professionals.",
+        "Thank you to the University of Ruhuna for bringing us together and continuing this collaboration."
+      ],
+      "photos": [
+        {
+          "src": "ruhuna-2026-1",
+          "alt": "Participants at ICC 2026"
+        },
+        {
+          "src": "ruhuna-2026-2",
+          "alt": "Group discussion at ICC 2026"
+        },
+        {
+          "src": "ruhuna-2026-3",
+          "alt": "An address to the committee"
+        },
+        {
+          "src": "ruhuna-2026-4",
+          "alt": "Certificate presentation at ICC 2026"
+        },
+        {
+          "src": "ruhuna-2026-5",
+          "alt": "ICC 2026 for the Bachelor of ICT Honours Degree, 30 October 2026"
+        }
+      ]
+    },
+    {
+      "id": "ruhuna-curriculum",
+      "when": "July 2025",
+      "title": "Curriculum Review, Bachelor of ICT (Honours)",
+      "org": "Faculty of Technology, University of Ruhuna",
+      "text": "A productive and forward-thinking discussion on reviewing and enhancing the Bachelor of ICT (Honours) curriculum, so that graduates are ready for a software industry increasingly shaped by AI, automation, cloud technologies, and digital product innovation.",
+      "body": [
+        "We held a productive and forward-thinking discussion at the Faculty of Technology, University of Ruhuna, focused on reviewing and enhancing the Bachelor of ICT (Honours) curriculum.",
+        "The goal was to ensure graduates are ready for the rapidly evolving software industry, one increasingly shaped by AI, automation, cloud technologies, and digital product innovation.",
+        "It was truly inspiring to bring together academics, industry professionals, and tech leaders to exchange ideas and share insights on:",
+        [
+          "AI-augmented software development",
+          "Cloud readiness and DevOps",
+          "Real-world projects and industry exposure",
+          "Communication and emotional intelligence",
+          "Software design, patterns and automation",
+          "Startup culture and innovation mindset"
+        ],
+        "A big thank you to everyone who participated in this important conversation. Together, we’re building a future-ready ICT education ecosystem in Sri Lanka."
+      ],
+      "photos": [
+        {
+          "src": "ruhuna-2025-1",
+          "alt": "Academics, industry professionals and tech leaders at the meeting"
+        },
+        {
+          "src": "ruhuna-2025-2",
+          "alt": "Reviewing the curriculum"
+        },
+        {
+          "src": "ruhuna-2025-3",
+          "alt": "Exchanging ideas in groups"
+        },
+        {
+          "src": "ruhuna-2025-4",
+          "alt": "Group discussion with academics and industry professionals"
+        },
+        {
+          "src": "ruhuna-2025-5",
+          "alt": "Participants during the meeting"
+        }
+      ]
+    },
+    {
       "when": "July 2017 to March 2020",
       "title": "Peer Mentor",
       "org": "STEMUp Educational Foundation",

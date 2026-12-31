@@ -11,26 +11,80 @@
     },
     {
       "id": "rules-engines",
-      "when": "July 2026",
+      "when": "August 2026",
       "title": "Scaling Business Logic with Rules Engines",
-      "where": "Business rules, expert systems and NRules, with a shipment exception demo",
+      "where": "Tech Talk at Xeynergy. Business rules, expert systems and NRules, with a shipment exception demo",
       "slides": "https://speakerdeck.com/nishanc/scaling-business-logic-with-rules-engines",
-      "code": "https://github.com/nishanc/ShipmentException.NRules"
+      "code": "https://github.com/nishanc/ShipmentException.NRules",
+      "blog": "https://blog.nishanc.com/2026/08/scaling-business-logic-with-rules-engines.html",
+      "body": [
+        "Xeynergy wrote about this session:",
+        "“Our recent Tech Talk, ‘Scaling Business Logic with Rules Engines,’ brought together valuable insights into how rules engines can help simplify, manage, and scale complex business logic in modern software systems. A big thank you to Nishan Wickramarathna, Associate Technical Lead, for sharing his knowledge and practical perspectives with the team. Sessions like these continue to encourage collaboration, learning, and the sharing of expertise across Xeynergy.”"
+      ],
+      "photos": [
+        {
+          "src": "session-rules-engines-1",
+          "alt": "Explaining business rules to the team at Xeynergy"
+        },
+        {
+          "src": "session-rules-engines-2",
+          "alt": "What a business rule states: constraint, derivation and action"
+        },
+        {
+          "src": "session-rules-engines-3",
+          "alt": "Defining the business problem behind the shipment exception demo"
+        }
+      ]
     },
     {
       "id": "knowledge",
       "when": "January 2026",
-      "title": "When Knowledge is not Enough",
+      "title": "When Knowledge Is Not Enough – From Classroom to Industry",
       "where": "Orientation program of batch 25, Faculty of Information Technology, University of Moratuwa",
-      "slides": "https://speakerdeck.com/nishanc/when-knowledge-is-not-enough"
+      "slides": "https://speakerdeck.com/nishanc/when-knowledge-is-not-enough",
+      "body": [
+        "In January 2026 I had the privilege of conducting a session for the 25th batch of undergraduates at the Faculty of Information Technology, University of Moratuwa. Technical knowledge alone doesn’t make an engineer ready for the real world, so we spoke about:",
+        [
+          "Thinking in systems, not just steps",
+          "Why problem-solving, communication, and ownership matter as much as coding",
+          "The difference between finishing your part and making the whole thing work",
+          "Career paths beyond titles, and how mindset shapes them",
+          "Why skills, consistency, and curiosity outlive grades"
+        ],
+        "What impressed me most was the curiosity and honesty of the students. The questions they asked showed they’re already thinking beyond exams and syllabi.",
+        "To the Batch 25 students: use these years to explore, fail early, build things, and learn how things actually work. Knowledge is everywhere today, but judgment, adaptability, and responsibility are what set you apart.",
+        "Grateful to give back to the place where my own journey started."
+      ],
+      "photos": [
+        {
+          "src": "session-knowledge",
+          "alt": "Token of gratitude from the Faculty of Information Technology for the session at the Orientation Program of Batch 25"
+        }
+      ]
     },
     {
       "id": "ml-net",
       "when": "May 2025",
       "title": "Building Intelligent Applications with ML.NET",
-      "where": "Hands-on session with a live product recommendation demo",
+      "where": "Tech Talk at Xeynergy. Hands-on session with a live product recommendation demo",
       "slides": "https://speakerdeck.com/nishanc/building-intelligent-applications-with-ml-dot-net",
-      "code": "https://github.com/nishanc/ML.NET-ProductRecommendation"
+      "code": "https://github.com/nishanc/ML.NET-ProductRecommendation",
+      "blog": "https://blog.xeynergy.com/building-intelligent-applications-with-ml-net-8a95d46c1684",
+      "body": [
+        "An ML.NET Tech Talk at Xeynergy, where we explored:",
+        [
+          "Core ML concepts for .NET developers",
+          "Product recommendation using Matrix Factorization",
+          "Real-world use case with a co-purchase scenario",
+          "Tools like AutoML and Model Builder to speed up ML adoption"
+        ]
+      ],
+      "photos": [
+        {
+          "src": "session-ml-net",
+          "alt": "Moments from the ML.NET Tech Talk at Xeynergy"
+        }
+      ]
     },
     {
       "id": "patterns-series",
@@ -85,9 +139,27 @@
       "id": "principles",
       "when": "March 2025",
       "title": "The Principles Behind Design Patterns",
-      "where": "Faculty of Information Technology, University of Moratuwa",
+      "where": "For Level 2 undergraduates of Information Technology and Management, Faculty of Information Technology, University of Moratuwa",
       "slides": "https://speakerdeck.com/nishanc/the-principles-behind-design-patterns",
-      "code": "https://github.com/nishanc/DesignPatternsDemo"
+      "code": "https://github.com/nishanc/DesignPatternsDemo",
+      "body": [
+        "I had a fantastic time delivering a session on Design Patterns to the Level 2 undergraduates of Information Technology and Management at University of Moratuwa.",
+        "It was truly inspiring to see the enthusiasm of the students as we explored how design patterns help us achieve key software design principles like SOLID and Separation of Concerns. Rather than just learning patterns in isolation, we discussed why they exist and how they solve real-world software challenges."
+      ],
+      "photos": [
+        {
+          "src": "session-principles-1",
+          "alt": "With the students in the lecture hall"
+        },
+        {
+          "src": "session-principles-2",
+          "alt": "The session at the Faculty of Information Technology"
+        },
+        {
+          "src": "session-principles-3",
+          "alt": "Why design patterns: problem-solving, reusability, maintainability and flexibility"
+        }
+      ]
     },
     {
       "id": "spa-angular",

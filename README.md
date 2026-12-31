@@ -29,7 +29,9 @@ All text is in [src/content](src/content), one JSON file per chapter.
 
 - **New job:** add it at the top of `experience.json`, then set `ROLES` in [src/scene/shapes.ts](src/scene/shapes.ts) to the new number of roles.
 - **New project:** add it to `projects.json`, newest first. With a `client` it gets a large screenshot under its year; without one it goes in the short list and needs a one-line `short`.
-- **New talk:** add it at the top of `talks.json`. With `videos` it gets a "Watch" link and needs a picture called `media/video-<YouTube id>`; with only slides it needs `media/talk-<id>`. `shown` is how many talks stay visible before "Show earlier talks".
+- **New talk:** add it at the top of `talks.json`. With `videos` it gets a "Watch" link and needs a picture called `media/video-<YouTube id>`; with only slides it needs `media/talk-<id>`. With `photos` (and a `body` text) it also gets a "Photos and details" panel. `shown` is how many talks stay visible before "Show earlier talks".
+- **New volunteering entry:** add it at the top of `volunteering` in `community.json`, either with a `url` and `image`, or with `photos` and a `body` text for a panel of its own.
+- **Social links:** the list is in `site.json`. `icon` is the name of a shape in `icons.json`; leave it out for a link without an icon. Shapes for other services are at simpleicons.org.
 - **Skills:** each row in `skills.json` points to projects, roles and talks by their `id`, so the build stops if one doesn't exist. The Stack Overflow counts come from `stats.json`.
 - **New place on the map:** add it to `places` in `community.json` with its latitude and longitude, top to bottom as the names should appear.
 - **New picture:** put a `.webp`, `.jpg` or `.png` file in `media/` and use its name without the ending. The build makes the smaller versions.

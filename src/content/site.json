@@ -20,55 +20,68 @@
   "social": [
     {
       "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/nishancw/"
+      "url": "https://www.linkedin.com/in/nishancw/",
+      "icon": "linkedin"
     },
     {
       "label": "GitHub",
-      "url": "https://github.com/nishanc"
+      "url": "https://github.com/nishanc",
+      "icon": "github"
     },
     {
       "label": "Stack Overflow",
-      "url": "https://stackoverflow.com/users/5260872/nishan"
+      "url": "https://stackoverflow.com/users/5260872/nishan",
+      "icon": "stackoverflow"
     },
     {
       "label": "Blog",
-      "url": "https://blog.nishanc.com"
+      "url": "https://blog.nishanc.com",
+      "icon": "blog"
     },
     {
       "label": "Medium",
-      "url": "https://nishanc.medium.com"
+      "url": "https://nishanc.medium.com",
+      "icon": "medium"
     },
     {
       "label": "YouTube",
-      "url": "https://www.youtube.com/@NishanCW/videos"
+      "url": "https://www.youtube.com/@NishanCW/videos",
+      "icon": "youtube"
     },
     {
       "label": "Speaker Deck",
-      "url": "https://speakerdeck.com/nishanc"
+      "url": "https://speakerdeck.com/nishanc",
+      "icon": "speakerdeck"
     },
     {
       "label": "VS Marketplace",
-      "url": "https://marketplace.visualstudio.com/publishers/nishanc"
+      "url": "https://marketplace.visualstudio.com/publishers/nishanc",
+      "icon": "vscode"
     },
     {
       "label": "Behance",
-      "url": "https://www.behance.net/nishanc"
+      "url": "https://www.behance.net/nishanc",
+      "icon": "behance"
     },
     {
       "label": "X",
-      "url": "https://x.com/nishan_cw"
+      "url": "https://x.com/nishan_cw",
+      "icon": "x"
     },
     {
       "label": "Instagram",
-      "url": "https://www.instagram.com/nishancw/"
+      "url": "https://www.instagram.com/nishancw/",
+      "icon": "instagram"
     },
     {
       "label": "Facebook",
-      "url": "https://www.facebook.com/Nishan.C.Wickramarathna"
+      "url": "https://www.facebook.com/Nishan.C.Wickramarathna",
+      "icon": "facebook"
     },
     {
       "label": "Fiverr",
-      "url": "https://www.fiverr.com/nishan_cw"
+      "url": "https://www.fiverr.com/nishan_cw",
+      "icon": "fiverr"
     }
   ],
   "contactLead": "Please send me your ideas, suggestions, comments.",

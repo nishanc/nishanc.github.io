@@ -9,13 +9,13 @@ const read = (file: string) => JSON.parse(readFileSync(new URL(file, import.meta
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 type Pic = { src: string; alt: string };
-type Link = { label: string; url: string };
+type Link = { label: string; url: string; icon?: string };
 type Video = { id: string; title: string; seconds: number; label?: string };
 type Any = any; // the content files are plain JSON; `npm run check` looks for missing pieces
 
 export function render() {
-  const [site, about, roles, work, education, recognition, community, people, stats, island, articles, talks, skills] =
-    ['site', 'about', 'experience', 'projects', 'education', 'recognition', 'community', 'recommendations', 'stats', 'island', 'articles', 'talks', 'skills'].map(n => read(`./content/${n}.json`));
+  const [site, about, roles, work, education, recognition, community, people, stats, island, articles, talks, skills, icons] =
+    ['site', 'about', 'experience', 'projects', 'education', 'recognition', 'community', 'recommendations', 'stats', 'island', 'articles', 'talks', 'skills', 'icons'].map(n => read(`./content/${n}.json`));
   const sizes: Record<string, [number, number]> = read('./generated/images.json');
 
   /* ---------- small pieces ---------- */
@@ -23,7 +23,8 @@ export function render() {
   const years = now.getFullYear() - start.getFullYear() - (now < new Date(now.getFullYear(), start.getMonth(), start.getDate()) ? 1 : 0);
   const text = (s: string) => esc(s).replace('{years}', `<span data-since="${site.careerStart}">${years}</span>`);
   const p = (s: string, cls = '') => `<p${cls && ` class="${cls}"`}>${text(s)}</p>`;
-  const link = (l: Link, cls = '') => `<a${cls && ` class="${cls}"`} href="${esc(l.url)}">${esc(l.label)}</a>`;
+  const icon = (name?: string) => { if (!name) return ''; if (!icons[name]) throw new Error(`icons.json has no icon called ${name}`); return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${icons[name]}"/></svg>`; };
+  const link = (l: Link, cls = '') => `<a${cls && ` class="${cls}"`} href="${esc(l.url)}">${icon(l.icon)}${esc(l.label)}</a>`;
   const links = (l?: Link[]) => l ? `<p class="row">${l.map(x => link(x)).join('')}</p>` : '';
   const open = (id: string, label: string, cls = 'btn ghost') => `<a${cls && ` class="${cls}"`} href="#d-${id}" data-open>${label}</a>`;
   /** `wide` is how much of the window the picture fills on large screens, so the browser can pick the smaller file. */
@@ -42,6 +43,14 @@ export function render() {
   const panels: string[] = [];
   const panel = (id: string, back: ChapterId, title: string, body: string, opts: { when?: string; org?: string; top?: string } = {}) => {
     panels.push(`<dialog id="d-${id}" aria-labelledby="t-${id}"><a class="btn close" href="#${back}" data-close>Close</a>${opts.top ?? ''}<div class="in">${opts.when ? p(opts.when, 'when') : ''}<h2 id="t-${id}">${esc(title)}</h2>${opts.org ? p(opts.org, 'org') : ''}${body}</div></dialog>`);
+  };
+
+  /** Paragraphs, and lists where the content file has a list inside the list. */
+  const prose = (body: (string | string[])[]) => body.map(b => typeof b === 'string' ? p(b) : `<ul class="points">${b.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`).join('');
+  /** The story and photos of a session. The first photo goes on top when it is wide. */
+  const session = (id: string, title: string, s: Any, pages: Link[] = []) => {
+    const photos: Pic[] = s.photos ?? [], wide = photos[0] && sizes[photos[0].src]?.[0] > sizes[photos[0].src]?.[1];
+    panel(id, 'community', title, prose(s.body ?? []) + (s.videos ?? []).map(youtube).join('') + links(pages.length ? pages : undefined) + photos.slice(wide ? 1 : 0).map(i => figure(i)).join(''), { when: s.when, org: s.where ?? s.org, top: wide ? img(photos[0], '640px') : '' });
   };
 
   /* ---------- the 3D chapters: a stage that stays put while its steps change ---------- */
@@ -108,14 +117,15 @@ export function render() {
 
   const workHtml = section('work', 'Work', `${p(work.lead, 'intro')}<ol class="byyear">${byYear}</ol>${part('More projects', `<ol class="rows">${work.projects.filter((r: Any) => !r.client).map(project).join('')}</ol>`)}`);
 
-  /* talks: a line each; the ones with a recording open a panel that plays it */
+  /* talks: a line each; the ones with a recording or photos open a panel */
   const everyTalk: Any[] = talks.talks;
+  const details = (id: string, about: string) => open(id, `Photos and details<span class="sr">: ${esc(about)}</span>`, '');
   const talk = (t: Any) => {
-    const pages = [t.slides && { label: 'Slides', url: t.slides }, t.code && { label: 'Code', url: t.code }].filter(Boolean) as Link[], id = `talk-${t.id}`;
-    if (t.videos) panel(id, 'community', t.title, t.videos.map(youtube).join('') + links(pages), { when: t.when, org: t.where });
+    const pages = [t.slides && { label: 'Slides', url: t.slides }, t.code && { label: 'Code', url: t.code }, t.blog && { label: 'Article', url: t.blog }].filter(Boolean) as Link[], id = `talk-${t.id}`;
+    if (t.videos || t.photos) session(id, t.title, t, pages);
     const picture = img({ src: t.videos ? `video-${t.videos[0].id}` : id, alt: '' }, '190px');
-    return `<li><b class="dated">${esc(t.when)}</b><div class="what"><b>${esc(t.title)}</b>${t.where ? p(t.where) : ''}<p class="row">${t.videos ? `<span>${watch(id, 'Watch', t.videos, t.title)}</span>` : ''}${pages.map(l => `<a href="${esc(l.url)}">${l.label}<span class="sr">: ${esc(t.title)}</span></a>`).join('')}</p></div>
-      <a class="thumb" href="${t.videos ? `#d-${id}" data-open data-play` : `${t.slides}"`} tabindex="-1" aria-hidden="true">${picture}</a></li>`;
+    return `<li><b class="dated">${esc(t.when)}</b><div class="what"><b>${esc(t.title)}</b>${t.where ? p(t.where) : ''}<p class="row">${t.videos ? `<span>${watch(id, 'Watch', t.videos, t.title)}</span>` : t.photos ? details(id, t.title) : ''}${pages.map(l => `<a href="${esc(l.url)}">${l.label}<span class="sr">: ${esc(t.title)}</span></a>`).join('')}</p></div>
+      <a class="thumb" href="${t.videos ? `#d-${id}" data-open data-play` : t.photos ? `#d-${id}" data-open` : `${t.slides}"`} tabindex="-1" aria-hidden="true">${picture}</a></li>`;
   };
   const earlier = everyTalk.slice(talks.shown), yearOf = (t: Any) => t.when.match(/\d{4}/)[0];
   const talksHtml = `<ol class="talks">${everyTalk.slice(0, talks.shown).map(talk).join('')}</ol><details><summary class="btn ghost"><span>Show ${earlier.length} earlier talks, ${yearOf(earlier.at(-1))} to ${yearOf(earlier[0])}</span><span>Hide earlier talks</span></summary><ol class="talks">${earlier.map(talk).join('')}</ol></details>
@@ -125,7 +135,7 @@ export function render() {
   const find = (list: Any[], id: string, what: string) => list.find(x => x.id === id) ?? (() => { throw new Error(`skills.json mentions ${what} "${id}", which does not exist`); })();
   const list = (items: string[]) => items.length ? `<ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>` : '';
   const used = (u: Any) => typeof u === 'string' ? open(u, esc(find(work.projects, u, 'project').title), '') : open(find(roles, u.role, 'role').id, esc(u.label), '');
-  const taught = (id: string) => { const t = find(everyTalk, id, 'talk'), name = esc(t.title.replace(/^"(.+?)".*/, '$1').replace(/:.*/, '')); return t.videos ? open(`talk-${id}`, name, '') : `<a href="${t.slides}">${name}</a>`; };
+  const taught = (id: string) => { const t = find(everyTalk, id, 'talk'), name = esc(t.title.replace(/^"(.+?)".*/, '$1').replace(/:.*/, '')); return t.videos || t.photos ? open(`talk-${id}`, name, '') : `<a href="${t.slides}">${name}</a>`; };
   const answers = (tag: string) => { const n = stackoverflow.tags.find((t: Any) => t[0] === tag)?.[1]; return n ? [`<a href="https://stackoverflow.com/search?q=${encodeURIComponent(`user:5260872 [${tag}]`)}">${n} answers about ${esc(tag)}</a>`] : []; };
   const columns: [string, (k: Any) => string[]][] = [['Used in', k => k.used.map(used)], ['Written about', k => k.written.map((l: Link) => link(l))], ['Taught', k => k.taught.map(taught)], ['Answers and code', k => [...k.answers.flatMap(answers), ...k.code.map((l: Link) => link(l))]]];
   const skillsHtml = section('skills', 'Skills', `${p(skills.lead, 'intro')}<table class="proof"><thead><tr><th scope="col">Skill</th>${columns.map(([name]) => `<th scope="col">${name}</th>`).join('')}</tr></thead><tbody>${skills.skills.map((k: Any) => `<tr><th scope="row">${esc(k.name)}</th>${columns.map(([name, of]) => { const items = of(k); return `<td${items.length ? ` data-in="${name}"` : ''}>${list(items)}</td>`; }).join('')}</tr>`).join('')}</tbody></table>${part('Code and answers', numbers)}`);
@@ -162,8 +172,9 @@ export function render() {
   const others = picks.filter(x => !articles.latest.some((a: Any) => mark(a.url) === mark(x.url)));
   const writing = newest('blog', 'Latest on my blog', 'Blog') + newest('medium', 'Latest on Medium', 'Medium') + (others.length ? `<h4>More articles</h4><ul class="grid three">${others.map(article).join('')}</ul>` : '');
 
+  for (const v of community.volunteering) if (v.photos) session(v.id, v.title, v);
   const communityHtml = section('community', 'Community',
-    part('Volunteering', timeline(community.volunteering.map((v: Any) => ({ when: v.when, body: withPicture({ src: v.image, alt: v.alt }, `<h4>${esc(v.title)}</h4>${p(v.org, 'org')}${p(v.text)}<p>${link({ label: `Read more at ${new URL(v.url).hostname.replace('www.', '')}`, url: v.url })}</p>`) }))), community.volunteeringLead)
+    part('Volunteering', timeline(community.volunteering.map((v: Any) => ({ when: v.when, body: withPicture(v.photos?.[0] ?? { src: v.image, alt: v.alt }, `<h4>${esc(v.title)}</h4>${p(v.org, 'org')}${p(v.text)}<p>${v.photos ? details(v.id, v.title) : link({ label: `Read more at ${new URL(v.url).hostname.replace('www.', '')}`, url: v.url })}</p>`) }))), community.volunteeringLead)
     + part('Outreach', banner(community.banner) + outreach, community.outreachLead)
     + part('Talks', talksHtml, talks.lead)
     + part('Writing', writing, community.writingLead)
