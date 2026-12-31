@@ -1,0 +1,125 @@
+{
+  "github": {
+    "updated": "2026-12-31",
+    "url": "https://github.com/nishanc",
+    "repositories": 123,
+    "followers": 89,
+    "stars": 159,
+    "years": [
+      [
+        2016,
+        8
+      ],
+      [
+        2017,
+        70
+      ],
+      [
+        2018,
+        191
+      ],
+      [
+        2019,
+        135
+      ],
+      [
+        2020,
+        193
+      ],
+      [
+        2021,
+        134
+      ],
+      [
+        2022,
+        38
+      ],
+      [
+        2023,
+        137
+      ],
+      [
+        2024,
+        58
+      ],
+      [
+        2025,
+        131
+      ],
+      [
+        2026,
+        261
+      ]
+    ],
+    "top": [
+      {
+        "name": "CleanArchitectureDemo",
+        "url": "https://github.com/nishanc/CleanArchitectureDemo",
+        "stars": 36,
+        "language": "C#"
+      },
+      {
+        "name": "csharp-screenshot-winforms",
+        "url": "https://github.com/nishanc/csharp-screenshot-winforms",
+        "stars": 26,
+        "language": "C#"
+      },
+      {
+        "name": "JWTAuthNETCore3",
+        "url": "https://github.com/nishanc/JWTAuthNETCore3",
+        "stars": 15,
+        "language": "C#"
+      }
+    ]
+  },
+  "stackoverflow": {
+    "updated": "2026-12-31",
+    "url": "https://stackoverflow.com/users/5260872/nishan",
+    "reputation": 4599,
+    "answers": 141,
+    "badges": {
+      "gold": 1,
+      "silver": 38,
+      "bronze": 50
+    },
+    "tags": [
+      [
+        "c#",
+        44
+      ],
+      [
+        "entity-framework",
+        20
+      ],
+      [
+        "python",
+        18
+      ],
+      [
+        "asp.net-core",
+        16
+      ],
+      [
+        "angular",
+        13
+      ]
+    ],
+    "top": [
+      {
+        "title": "angular-cli different versions in the same computer",
+        "url": "https://stackoverflow.com/a/54016132",
+        "votes": 39
+      },
+      {
+        "title": "Determining the most contributing features for SVM classifier in sklearn",
+        "url": "https://stackoverflow.com/a/67910281",
+        "votes": 28
+      },
+      {
+        "title": "EF Core Tools not working on dotnet core 3 preview 4",
+        "url": "https://stackoverflow.com/a/55977949",
+        "votes": 18
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "oscar",
+    "name": "Oscar Elgquist",
+    "role": "Senior Solution Owner at Adra",
+    "url": "https://www.linkedin.com/in/oscar-elgquist-b4403a29",
+    "short": "I was consistently impressed by his technical skills and dedication to his work.",
+    "full": "I had the pleasure of working with Nishan at 99x for the last couple of years, and I was consistently impressed by his technical skills and dedication to his work. He is a highly skilled developer. He is also a quick learner and is always eager to take on new challenges. Nishan is also a valuable asset to any team because of his positive attitude and willingness to help others. He is always willing to share his knowledge with others and is always eager to learn from others. He is also a great team player and is always willing to go the extra mile to help his team succeed. I highly recommend Nishan for any developer position. He is a valuable asset to any team and would be a great addition to any company.",
+    "at": {
+      "name": "Adra",
+      "url": "https://www.trintech.com/adra/"
+    }
+  },
+  {
+    "id": "krishantha",
+    "name": "Krishantha Udaya Kumara",
+    "role": "Software Engineer, BSc. (Hons) IT, University of Moratuwa",
+    "url": "https://www.linkedin.com/in/krishanthaudayakumara/",
+    "short": "His expertise in C# and .NET, along with his ability to guide and encourage us, made a lasting impact on my learning journey.",
+    "full": "I had the privilege of being mentored by Nishan during our second-year software project at the University of Moratuwa. Throughout the project, he was incredibly supportive, approachable, and generous with his knowledge. His expertise in C# and .NET, along with his ability to guide and encourage us, made a lasting impact on my learning journey. I'm grateful for his mentorship and would highly recommend him to anyone looking for a knowledgeable and inspiring tech lead."
+  },
+  {
+    "id": "manoj",
+    "name": "Manoj Fernando",
+    "role": "Co-Founder at Enlear",
+    "url": "https://www.linkedin.com/in/manoj-fernando-b7351935",
+    "short": "I admire his quality of \"following up\" until the job is done.",
+    "full": "I mentored Nishan during his internship at 99X Technology. Nishan is a reliable and dedicated person in whatever the assignment given to him. I admire his quality of \"following up\" until the job is done. Apart from performing well at his main project, he also contributed a lot to the University Relationship initiative in 99XT. He did a tremendous job in coordinating a very successful session at UOM-IT faculty with the participation of 250+ students. I wish him all the very best in future endeavors.",
+    "at": {
+      "name": "Enlear",
+      "url": "https://enlear.academy/"
+    }
+  },
+  {
+    "id": "tharindra",
+    "name": "Tharindra Jayamaha",
+    "role": "Director - Quality Engineering at 99x",
+    "url": "https://www.linkedin.com/in/tharindraj/",
+    "short": "Instead of just doing what he is asked to do, he went an extra mile and thought from each aspect while developing the system.",
+    "full": "I have worked closely with Nishan during his internship period and his contribution to the project during that time is so valuable. He could easily learn the domain / technologies and processes and worked efficiently and effectively. Instead of just doing what he is asked to do, he went an extra mile and thought from each aspect while developing the system. This helped me a lot to find issues in the design and the functionality in advance. He is a person who never says No for any opportunity he gets. Works with a smile and he has good team work skills.",
+    "at": {
+      "name": "99x",
+      "url": "https://99x.io/"
+    }
+  },
+  {
+    "id": "ashika",
+    "name": "Ashika Fernando",
+    "role": "Training Engineer at University of Moratuwa, Sri Lanka",
+    "url": "https://www.linkedin.com/in/ashika/",
+    "short": "He is always willing to share his knowledge and experience with his junior brothers and sisters.",
+    "full": "I had the privilege to work with Nishan when he was an undergraduate at the Faculty of IT, University of Moratuwa. He supported me a lot when I managed their internship program. He is a very friendly and supportive person with good attitudes. He is always willing to share his knowledge and experience with his junior brothers and sisters. I wish him all the best in all his future endeavors.",
+    "at": {
+      "name": "University of Moratuwa",
+      "url": "https://uom.lk/"
+    }
+  }
+]

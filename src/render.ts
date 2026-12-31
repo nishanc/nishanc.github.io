@@ -1,0 +1,171 @@
+// Turns the files in src/content into the page's HTML while the site is being built, so the
+// text is there before any script runs, for search engines and for visitors without JavaScript.
+import { readFileSync } from 'node:fs';
+import { CHAPTERS } from './chapters.ts';
+import { chapterShades, cssVars, toHex } from './colour.ts';
+import type { ChapterId } from './theme.ts';
+
+const read = (file: string) => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'));
+const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+type Pic = { src: string; alt: string };
+type Link = { label: string; url: string };
+type Video = { id: string; title: string };
+type Any = any; // the content files are plain JSON; `npm run check` looks for missing pieces
+
+export function render() {
+  const [site, about, roles, work, education, recognition, community, people, stats, island, articles] =
+    ['site', 'about', 'experience', 'projects', 'education', 'recognition', 'community', 'recommendations', 'stats', 'island', 'articles'].map(n => read(`./content/${n}.json`));
+  const sizes: Record<string, [number, number]> = read('./generated/images.json');
+
+  /* ---------- small pieces ---------- */
+  const start = new Date(site.careerStart), now = new Date();
+  const years = now.getFullYear() - start.getFullYear() - (now < new Date(now.getFullYear(), start.getMonth(), start.getDate()) ? 1 : 0);
+  const text = (s: string) => esc(s).replace('{years}', `<span data-since="${site.careerStart}">${years}</span>`);
+  const p = (s: string, cls = '') => `<p${cls && ` class="${cls}"`}>${text(s)}</p>`;
+  const link = (l: Link, cls = '') => `<a${cls && ` class="${cls}"`} href="${esc(l.url)}">${esc(l.label)}</a>`;
+  const links = (l?: Link[]) => l ? `<p class="row">${l.map(x => link(x)).join('')}</p>` : '';
+  const open = (id: string, label: string, cls = 'btn ghost') => `<a${cls && ` class="${cls}"`} href="#d-${id}" data-open>${label}</a>`;
+  /** `wide` is how much of the window the picture fills on large screens, so the browser can pick the smaller file. */
+  const img = (i: Pic, wide = '600px', cls = '') => {
+    const s = sizes[i.src]; if (!s) throw new Error(`No picture called ${i.src} in media/`);
+    const set = s[0] > 640 ? ` srcset="/img/${i.src}-640.webp 640w, /img/${i.src}.webp ${s[0]}w" sizes="(max-width: 759px) 100vw, ${wide}"` : '';
+    return `<img${cls && ` class="${cls}"`} src="/img/${i.src}.webp"${set} width="${s[0]}" height="${s[1]}" alt="${esc(i.alt)}" loading="lazy" decoding="async">`;
+  };
+  const figure = (i: Pic, wide?: string) => `<figure>${img(i, wide)}<figcaption>${esc(i.alt)}</figcaption></figure>`;
+  const clip = (v: Pic) => `<figure><video src="/video/${v.src}.mp4" poster="/video/${v.src}.webp" aria-label="${esc(v.alt)}" muted loop playsinline controls preload="none" data-clip></video><figcaption>${esc(v.alt)}</figcaption></figure>`;
+  const youtube = (v: Video) => `<div class="yt"><a href="https://www.youtube.com/watch?v=${v.id}" data-youtube="${v.id}">${img({ src: `video-${v.id}`, alt: '' }, '30vw')}<span>Play: ${esc(v.title)}</span></a></div>`;
+
+  const panels: string[] = [];
+  const panel = (id: string, back: ChapterId, title: string, body: string, opts: { when?: string; org?: string; top?: string } = {}) => {
+    panels.push(`<dialog id="d-${id}" aria-labelledby="t-${id}"><a class="btn close" href="#${back}" data-close>Close</a>${opts.top ?? ''}<div class="in">${opts.when ? p(opts.when, 'when') : ''}<h2 id="t-${id}">${esc(title)}</h2>${opts.org ? p(opts.org, 'org') : ''}${body}</div></dialog>`);
+  };
+
+  /* ---------- the 3D chapters: a stage that stays put while its steps change ---------- */
+  const step = (body: string, attrs = '') => `<article${attrs}>${body}</article>`;
+  const stage = (id: ChapterId, steps: string[], heading = '', extra = '') =>
+    `<section id="${id}" class="fly" style="--n:${steps.filter(s => s.startsWith('<article')).length}"${heading ? ` aria-labelledby="h-${id}"` : ''}><div class="stage">${heading ? `<h2 class="sr" id="h-${id}">${heading}</h2>` : ''}${steps.join('')}${extra}</div></section>`;
+
+  const intro = stage('intro', [step(`<h1 class="name"><span class="n1">${site.name[0]}</span> <span class="n2">${site.name[1]}</span></h1>
+    <p class="role">${site.role.map(esc).join('<br>')}</p>${p(site.intro)}
+    <div class="row"><a class="btn" href="#experience">See my experience</a><a class="btn ghost" href="${site.cv}">Download CV</a></div>`), '<div class="still" aria-hidden="true"></div>']);
+
+  panel(about.panel.id, 'about', about.panel.title, about.panel.body.map((s: string) => p(s)).join('') + about.panel.videos.map(youtube).join(''));
+  const aboutHtml = stage('about', [
+    step(`<p class="say">${text(about.lead)}</p>${open(about.panel.id, 'More about me')}`),
+    step(`<h3>Services</h3>${p(about.servicesLead)}<dl class="list">${about.services.map((s: Any) => `<div><dt>${esc(s.name)}</dt><dd>${esc(s.text)}</dd></div>`).join('')}</dl>`),
+    step(`<h3 class="sr">Skills</h3><ul class="big">${about.skills.map((s: string) => `<li>${esc(s)}</li>`).join('')}</ul>`),
+  ], 'About');
+
+  const experience = stage('experience', roles.map((r: Any) => {
+    panel(r.id, 'experience', r.title, r.body.map((s: string) => p(s)).join('') + links(r.links) + r.images.slice(1).map((i: Pic) => figure(i)).join(''), { when: r.when, org: r.org, top: img(r.images[0], '640px') });
+    return step(`${p(r.when, 'when')}<h3>${esc(r.title)}</h3>${p(r.org, 'org')}${p(r.lead)}${open(r.id, `Read about this role<span class="sr">: ${esc(r.title)}, ${esc(r.org)}</span>`)}`, ` data-door="${esc(r.door)}" data-name="${esc(r.title)}"`);
+  }), 'Experience', `<ol class="years" aria-label="Roles by year">${roles.map((r: Any, i: number) => `<li><button type="button" data-step="${i}"><b>${esc(r.door)}</b><span>${esc(r.title)}</span></button></li>`).join('')}</ol>`);
+
+  /* ---------- the plain chapters: an ordinary page to browse ---------- */
+  const section = (id: ChapterId, heading: string, body: string) => `<section id="${id}" aria-labelledby="h-${id}"><h2 id="h-${id}">${heading}</h2>${body}</section>`;
+  const part = (heading: string, body: string, lead = '') => `<div class="part"><div class="lead"><h3>${heading}</h3>${lead && p(lead)}</div>${body}</div>`;
+
+  // date on the left, a line down the middle, the story on the right
+  const timeline = (entries: { when: string; during?: string; body: string }[]) => `<ol class="timeline">${entries.map(e => `<li><div class="date"><b>${esc(e.when)}</b>${e.during ? p(e.during, 'when') : ''}</div>${e.body}</li>`).join('')}</ol>`;
+  const banner = (i: Pic) => `<div class="banner">${img(i, '80vw')}</div>`;
+
+  /** Rows of square tiles drawn as dashed lines, which keeps hundreds of tiles down to a few characters. */
+  const tiles = (rows: [x: number, y: number, count: number][]) => `<path d="${rows.map(([x, y, n]) => `M${x} ${y + 0.5}h${n}`).join('')}"/>`;
+
+  const project = (r: Any) => {
+    const screens: Pic[] = Array.from({ length: r.screens ?? 0 }, (_, i) => ({ src: `${r.id}-${i + 1}`, alt: `${r.title}, screen ${i + 1}` })), visit = r.url && { label: `Visit ${r.visit}`, url: r.url };
+    const client = r.client ? `<p class="org">Client: ${link({ label: r.client, url: r.clientUrl })}</p>` : '', stack = r.stack ? p(`Tech stack: ${r.stack}`, 'stack') : '', role = r.role ? p(r.role) : '';
+    const media = screens.map(i => `<figure>${img(i)}</figure>`).join('') + (r.videos ?? []).map(clip).join('') + (r.images ?? []).map((i: Pic) => figure(i)).join('');
+    panel(r.id, 'work', r.title, `${client}${stack}${p(r.text)}${role}${links(r.links ?? (visit && [visit]))}${media}`, { when: `${r.when}${r.during ? `. ${r.during}` : ''}` });
+    const date = `<span class="dated"><b>${esc(r.when)}</b>${r.during ? ` <span class="when">${esc(r.during)}</span>` : ''}</span>`;
+    if (!r.client) return `<li><a href="#d-${r.id}" data-open>${date}<span class="what"><b>${esc(r.title)}</b> <span>${esc(r.short)}</span></span>${img({ src: r.cover, alt: '' }, '180px')}<i></i></a></li>`;
+    return `<li class="project"><a class="shot" href="#d-${r.id}" data-open tabindex="-1" aria-hidden="true">${img({ src: r.cover, alt: '' }, '64vw')}</a><div>${date}<h3>${esc(r.title)}</h3>${client}</div>
+      <div>${p(r.text)}${role}${stack}<div class="row">${open(r.id, `See ${screens.length} screens<span class="sr">: ${esc(r.title)}</span>`)}${visit ? link(visit) : ''}</div></div></li>`;
+  };
+  // client projects: grouped by the year they ended, and the year stays in view while its projects scroll past
+  const lastYear = (r: Any): string => r.when.match(/\d{4}/g).at(-1), clients = work.projects.filter((r: Any) => r.client);
+  const byYear = [...new Set<string>(clients.map(lastYear))].map(y => `<li><div class="year"><b>${y}</b></div><ol>${clients.filter((r: Any) => lastYear(r) === y).map(project).join('')}</ol></li>`).join('');
+
+  /* GitHub and Stack Overflow numbers: saved by scripts/refresh.mjs, so visitors never contact either service */
+  const { github, stackoverflow } = stats, num = (n: number) => n.toLocaleString('en-US'), PER = 5, WIDE = 4;
+  const day = (s: string) => new Date(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const figures = (list: [string, string][]) => `<dl class="figures">${list.map(([n, what]) => `<div><dt>${what}</dt><dd>${n}</dd></div>`).join('')}</dl>`;
+  const column = ([year, n]: [number, number]) => { // tiles fill up from the bottom, four to a row
+    const count = Math.max(1, Math.round(n / PER)), rows = Math.ceil(count / WIDE);
+    return `<li><b>${num(n)}<span class="sr"> in</span></b> <svg viewBox="0 0 ${WIDE} ${rows}" aria-hidden="true"><path d="${[0, 1, 2, 3].slice(0, count).map(x => `M${x + 0.5} ${rows}v-${Math.ceil((count - x) / WIDE)}`).join('')}"/></svg><span>${year}</span></li>`;
+  };
+  const most = Math.max(...stackoverflow.tags.map((t: Any) => t[1])), bar = ([tag, n]: [string, number]) => `<li><span>${esc(tag)}</span><svg viewBox="0 0 ${most} 1" aria-hidden="true">${tiles([[0, 0, n]])}</svg><b>${num(n)}</b></li>`;
+  const best = (list: Any[], name: string, count: string) => `<ul class="best">${list.map(x => `<li><b>${num(x[count])}<span class="sr"> ${count}</span></b><a href="${esc(x.url)}">${esc(x[name])}</a></li>`).join('')}</ul>`;
+  const { gold, silver, bronze } = stackoverflow.badges;
+  const numbers = `<div class="two"><div><h4>${link({ label: 'GitHub', url: github.url })}</h4>${figures([[num(github.stars), 'stars'], [num(github.repositories), 'public repositories'], [num(github.followers), 'followers']])}
+    <p class="when">Contributions per year. One tile is ${PER}.</p><ol class="columns" aria-label="Contributions per year">${github.years.map(column).join('')}</ol><p class="when">Repositories with the most stars</p>${best(github.top, 'name', 'stars')}</div>
+    <div><h4>${link({ label: 'Stack Overflow', url: stackoverflow.url })}</h4>${figures([[num(stackoverflow.reputation), 'reputation'], [num(stackoverflow.answers), 'answers'], [num(gold + silver + bronze), `badges: ${gold} gold, ${silver} silver, ${bronze} bronze`]])}
+    <p class="when">Answers by topic. One tile is one answer.</p><ol class="bars" aria-label="Answers by topic">${stackoverflow.tags.map(bar).join('')}</ol><p class="when">Answers with the most votes</p>${best(stackoverflow.top, 'title', 'votes')}</div></div><p class="when">Updated ${day(github.updated < stackoverflow.updated ? github.updated : stackoverflow.updated)}</p>`;
+
+  const workHtml = section('work', 'Work', `${p(work.lead, 'intro')}<ol class="byyear">${byYear}</ol>${part('More projects', `<ol class="rows">${work.projects.filter((r: Any) => !r.client).map(project).join('')}</ol>`)}${part('Code and answers', numbers)}`);
+
+  /* education: one line drawn to scale, a tile for every year; schools take turns below and above it */
+  const span = education.schools.map((e: Any) => { const y = e.when.match(/\d{4}/g).map(Number); return [y[0], y.at(-1)] as [number, number]; });
+  const from = Math.min(...span.map((s: Any) => s[0])), to = Math.max(...span.map((s: Any) => s[1]));
+  const educationHtml = section('education', 'Education', `${p(education.lead, 'intro')}<ol class="line" style="--years:${to - from}">${education.schools.map((e: Any, i: number) => {
+    const [a, b] = span[i];
+    return `<li class="${i % 2 ? 'up' : 'down'}" style="--a:${a - from + 1};--n:${b - a}"><div class="entry"><p class="when">${esc(e.when)}</p><h3>${esc(e.title)}<br>${esc(e.subject)}</h3>${p(e.org, 'org')}${p(e.note)}</div></li>`;
+  }).join('')}</ol>`);
+
+  const award = (a: Any) => `<li>${img({ src: a.image, alt: `${a.title}, ${a.event}` }, a.top ? '26vw' : '20vw')}<b>${esc(a.title)}</b><span class="when">${esc(a.event)}</span>${a.text ? p(a.text) : ''}</li>`;
+  const withPicture = (picture: Pic, body: string) => `<div class="entry pic">${img(picture, '20vw')}<div>${body}</div></div>`;
+  const recognitionHtml = section('recognition', 'Recognition',
+    part('Publications', timeline(recognition.papers.map((r: Any) => ({ when: r.when, body: withPicture({ src: r.image, alt: '' }, `<h4>${esc(r.title)}</h4>${p(r.text)}<p>${link({ label: 'Read the paper', url: r.url })}</p>`) }))))
+    + part('Awards', `${banner(recognition.banner)}<ul class="grid three">${recognition.awards.filter((a: Any) => a.top).map(award).join('')}</ul><ul class="grid four">${recognition.awards.filter((a: Any) => !a.top).map(award).join('')}</ul>`, recognition.awardsLead));
+
+  /* outreach: a flat map; choosing a place shows its photos. Works without JavaScript: the places are radio buttons */
+  const SEA = 24, places = community.places.map((l: Any) => ({ ...l, x: (l.lon - island.west) * island.squash / island.tile, y: (island.north - l.lat) / island.tile })), labels: number[] = places.map((l: Any) => l.y);
+  for (let k = 0; k < 200; k++) for (let i = 1; i < labels.length; i++) { const near = 8.4 - (labels[i] - labels[i - 1]); if (near > 0) { labels[i] += near / 2; labels[i - 1] -= near / 2; } } // spread the names so each is easy to tap
+  const f1 = (n: number) => +n.toFixed(1);
+  const map = `<div class="map"><svg viewBox="${-SEA} 0 ${SEA + island.cols} ${island.rows}" aria-hidden="true">${tiles(island.land.flatMap((runs: [number, number][], y: number) => runs.map(([x, n]) => [x, y, n])))}
+    ${places.map((l: Any, i: number) => `<g class="p${i}"><polyline points="-1,${f1(labels[i])} ${f1(l.x - 1.5)},${f1(labels[i])} ${f1(l.x)},${f1(l.y)}"/><rect x="${f1(l.x - 0.9)}" y="${f1(l.y - 0.9)}" width="1.8" height="1.8"/></g>`).join('')}</svg>
+    <fieldset><legend class="sr">Choose a place to see its photos</legend>${places.map((l: Any, i: number) => `<label style="top:${(labels[i] / island.rows * 100).toFixed(1)}%"><input type="radio" name="place" id="at-${i}"${i ? '' : ' checked'}><span>${esc(l.name)}</span></label>`).join('')}</fieldset></div>`;
+  const outreach = `<div class="out">${map}<div class="album">${places.map((l: Any, i: number) => `<div class="shots p${i}">${l.photos.map((x: Pic) => figure(x, '40vw')).join('')}</div>`).join('')}<div class="also">${community.gallery.map((x: Pic) => figure(x, '24vw')).join('')}</div></div></div>`;
+  const chosen = `${places.map((_: Any, i: number) => `.out:has(#at-${i}:checked) .p${i}`).join()}{--on:1;display:grid}`;
+
+  /* writing: the newest articles, collected by scripts/refresh.mjs. An article that is also in community.json keeps the words and picture from there */
+  const mark = (url: string) => url.match(/[0-9a-f]{8,12}$/)?.[0] ?? url, picks: Any[] = community.articles;
+  const article = (a: Any) => `<li>${a.image ? img({ src: a.image, alt: '' }, '26vw', 'wide') : '<div class="wide"></div>'}<a class="title" href="${esc(a.url)}">${esc(a.title)}</a>${a.date ? p(day(a.date), 'when') : ''}${a.text ? p(a.text) : ''}${a.also ? `<p>${link({ label: 'Also on Medium', url: a.also })}</p>` : ''}</li>`;
+  const newest = (from: string, name: string, profile: string) => `<h4>${link({ label: name, url: site.social.find((l: Link) => l.label === profile).url })}</h4><ul class="grid three">${articles.latest.filter((a: Any) => a.from === from).map((a: Any) => article({ ...a, ...picks.find(x => mark(x.url) === mark(a.url)) })).join('')}</ul>`;
+  const others = picks.filter(x => !articles.latest.some((a: Any) => mark(a.url) === mark(x.url)));
+  const writing = newest('blog', 'Latest on my blog', 'Blog') + newest('medium', 'Latest on Medium', 'Medium') + (others.length ? `<h4>More articles</h4><ul class="grid three">${others.map(article).join('')}</ul>` : '');
+
+  const communityHtml = section('community', 'Community',
+    part('Volunteering', timeline(community.volunteering.map((v: Any) => ({ when: v.when, body: withPicture({ src: v.image, alt: v.alt }, `<h4>${esc(v.title)}</h4>${p(v.org, 'org')}${p(v.text)}<p>${link({ label: `Read more at ${new URL(v.url).hostname.replace('www.', '')}`, url: v.url })}</p>`) }))), community.volunteeringLead)
+    + part('Outreach', banner(community.banner) + outreach, community.outreachLead)
+    + part('Videos', `<div class="grid three">${community.videos.map(youtube).join('')}</div><p>${link({ label: 'Visit my YouTube channel', url: community.channel })}</p>`, community.youtubeLead)
+    + part('Writing', writing, community.writingLead)
+    + part('Quality time', `<dl class="grid four">${community.elsewhere.map((e: Any) => `<div><dt>${link({ label: e.name, url: e.url })}</dt><dd>${esc(e.text)}</dd></div>`).join('')}</dl>`));
+
+  const words = section('words', 'Recommendations', `<div class="quotes">${people.map((r: Any) => {
+    if (!r.full.includes(r.short)) throw new Error(`The highlighted sentence is not part of ${r.name}'s recommendation`);
+    return `<figure><blockquote>${text(r.full).replace(text(r.short), s => `<strong>${s}</strong>`)}</blockquote><figcaption>${img({ src: `person-${r.id}`, alt: '' })}<p><a href="${r.url}">${esc(r.name)}</a><br><span class="when">${r.at ? esc(r.role).replace(esc(r.at.name), n => link({ label: r.at.name, url: r.at.url }) || n) : esc(r.role)}</span></p></figcaption></figure>`;
+  }).join('')}</div>`);
+
+  const contact = `<section id="contact" aria-labelledby="h-contact"><div class="still" aria-hidden="true"></div><div class="hi"><h2 id="h-contact">Say hi</h2>${p(site.contactLead)}<a class="mail" href="mailto:${site.email}">${site.email}</a>
+    <div class="row"><button class="btn" type="button" data-copy="${site.email}">Copy email</button>${link(site.social[0], 'btn ghost')}${link({ label: 'Download CV', url: site.cv }, 'btn ghost')}</div>
+    <ul class="links">${site.social.slice(1).map((l: Link) => `<li>${link(l)}</li>`).join('')}</ul><p>${link({ label: site.address, url: site.mapUrl })}</p><p class="when">© ${esc(site.copyright)}</p></div></section>`;
+
+  const nav = `<nav id="nav" aria-label="Chapters"><ol>${CHAPTERS.map(([id, name]) => `<li><a href="#${id}"><i></i><span>${name}</span></a></li>`).join('')}</ol><button id="menu" type="button" aria-expanded="false"><span>Intro</span><em aria-hidden="true">${CHAPTERS.map(() => '<u></u>').join('')}</em></button></nav>`;
+  const body = `${nav}<main>${intro}${aboutHtml}${experience}<div class="page">${workHtml}${educationHtml}${recognitionHtml}${communityHtml}${words}${contact}</div></main>${panels.join('')}`;
+
+  /* ---------- colours and head ---------- */
+  const first = chapterShades('intro', 0);
+  const css = `:root{${cssVars(first)}}` + CHAPTERS.map(([id]) => `html:not(.js) #${id}{${cssVars(chapterShades(id, 1))}}`).join('') + chosen;
+  const person = { '@context': 'https://schema.org', '@type': 'Person', name: site.name.join(' '), alternateName: 'Nishan Chathuranga', url: site.url, jobTitle: roles[0].title, worksFor: { '@type': 'Organization', name: 'Xeynergy' }, alumniOf: 'University of Moratuwa', sameAs: site.social.map((l: Link) => l.url) };
+  const meta = (k: string, v: string) => `<meta ${k.startsWith('og:') ? 'property' : 'name'}="${k}" content="${esc(v)}">`;
+  const head = `<title>${esc(site.title)}</title>
+${meta('description', site.description)}${meta('keywords', site.keywords)}${meta('author', site.name.join(' '))}${meta('theme-color', toHex(first.ground))}
+<link rel="canonical" href="${site.url}">
+${meta('og:type', 'website')}${meta('og:url', site.url)}${meta('og:site_name', site.name.join(' '))}${meta('og:title', site.title)}${meta('og:description', site.socialDescription)}${meta('og:image', `${site.url}og.jpg`)}${meta('og:image:width', '1200')}${meta('og:image:height', '630')}
+${meta('twitter:card', 'summary_large_image')}${meta('twitter:title', site.title)}${meta('twitter:description', site.socialDescription)}${meta('twitter:image', `${site.url}og.jpg`)}
+<script type="application/ld+json">${JSON.stringify(person).replace(/</g, '\\u003c')}</script>
+<style>${css}</style>`;
+  return { head, body, ground: toHex(first.ground), name: site.name.join(' ') };
+}

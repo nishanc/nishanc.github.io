@@ -1,0 +1,26 @@
+{
+  "lead": "Education gives us a knowledge of the world around us and changes it into something better. It develops in us a perspective of looking at life. It helps us build opinions and have points of view on things in life.",
+  "schools": [
+    {
+      "when": "2016 to 2020",
+      "title": "Bachelor of Science (Hons)",
+      "subject": "Information Technology",
+      "org": "University of Moratuwa, Faculty of Information Technology",
+      "note": "Activities and societies: AIESEC Colombo South."
+    },
+    {
+      "when": "2013",
+      "title": "International Diploma",
+      "subject": "in Information Technology",
+      "org": "ESOFT Metro Campus, Gampaha",
+      "note": "Batch top and best project."
+    },
+    {
+      "when": "2004 to 2013",
+      "title": "Advanced Level",
+      "subject": "Biology, Chemistry, Physics",
+      "org": "D. S. Senanayake College, Colombo 07, LK",
+      "note": "Activities and societies: Editor of Astronomy and Space Science Association and GLOBE Society."
+    }
+  ]
+}

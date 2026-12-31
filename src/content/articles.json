@@ -1,0 +1,151 @@
+{
+  "latest": [
+    {
+      "from": "blog",
+      "title": "Scaling Business Logic with Rules Engines (.NET / NRules)",
+      "url": "https://blog.nishanc.com/2026/08/scaling-business-logic-with-rules-engines.html",
+      "date": "2026-08-07",
+      "text": "A logistics system may need to determine whether a shipment has missed its terminal appointment. A banking application may decide whether a transaction requires additional approval.",
+      "also": "https://blog.xeynergy.com/scaling-business-logic-with-rules-engines-c4eabf86f2a6",
+      "image": "article-scaling-business-logic-with-rules-engines"
+    },
+    {
+      "from": "blog",
+      "title": "OWASP Top 10 for Agentic Applications 2026: A Security Guide for Building AI Agents",
+      "url": "https://blog.nishanc.com/2026/02/owasp-top-10-for-agentic-applications.html",
+      "date": "2026-02-09",
+      "text": "This article breaks down the OWASP Top 10 for Agentic Applications 2026 into practical engineering guidance: what each risk means in real systems, how it shows up, and what you can implement today.",
+      "also": "https://blog.xeynergy.com/owasp-top-10-for-agentic-applications-2026-a-security-guide-for-building-ai-agents-122cccbf2acd",
+      "image": "article-owasp-top-10-for-agentic-applications"
+    },
+    {
+      "from": "blog",
+      "title": "AI-Native Applications: Building Intelligence from the Ground Up",
+      "url": "https://blog.nishanc.com/2025/07/in-todays-rapidly-evolving-technology.html",
+      "date": "2025-07-15",
+      "text": "An AI-native application is software that has artificial intelligence woven into its very fabric rather than simply integrated as a supplementary feature.",
+      "image": "article-in-todays-rapidly-evolving-technology"
+    },
+    {
+      "from": "medium",
+      "title": "Building Intelligent Applications with ML.NET",
+      "url": "https://blog.xeynergy.com/building-intelligent-applications-with-ml-net-8a95d46c1684",
+      "date": "2025-05-25",
+      "text": "In today’s data-driven world, personalized recommendations are everywhere — from what you watch on Netflix to what you buy on Amazon.",
+      "image": "article-building-intelligent-applications-with-ml-net"
+    },
+    {
+      "from": "medium",
+      "title": "Configuring WSL2 for .NET Development",
+      "url": "https://nishanc.medium.com/configuring-wsl2-for-net-development-515e8160bae6",
+      "date": "2023-01-05",
+      "text": "Developers can access the power of both Windows and Linux at the same time on a Windows machine.",
+      "image": "article-configuring-wsl2-for-net-development"
+    },
+    {
+      "from": "medium",
+      "title": "Redis as a Distributed Cache on .NET 6.0",
+      "url": "https://nishanc.medium.com/redis-as-a-distributed-cache-on-net-6-0-949ef5b795ee",
+      "date": "2022-04-16",
+      "text": "Redis is an open source (BSD licensed), in-memory data structure store, used as a database, cache, and message broker.",
+      "image": "article-redis-as-a-distributed-cache-on-net-6-0"
+    }
+  ],
+  "feeds": {
+    "blog": [
+      {
+        "title": "Scaling Business Logic with Rules Engines (.NET / NRules)",
+        "url": "https://blog.nishanc.com/2026/08/scaling-business-logic-with-rules-engines.html",
+        "date": "2026-08-07",
+        "text": "A logistics system may need to determine whether a shipment has missed its terminal appointment. A banking application may decide whether a transaction requires additional approval.",
+        "picture": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg4zzVPwWripLE6qimvEVVaQ1MNoBBKey3wmS8StZqaiwkdREE9I5W8UOiaEKoziBaUkhkn7mUKItJnpPaZRol-isuRDULTMbIOFQHkFIlOnrJeKWpAVpBXJluzyZarsInHdSYcoS2oY3cwFJ-KJeHsDJMcFjnaL-kXOJWJxA2oAST5KRrmSrMnSiZ8mKwP/s1240/44_Header.jpg"
+      },
+      {
+        "title": "OWASP Top 10 for Agentic Applications 2026: A Security Guide for Building AI Agents",
+        "url": "https://blog.nishanc.com/2026/02/owasp-top-10-for-agentic-applications.html",
+        "date": "2026-02-09",
+        "text": "This article breaks down the OWASP Top 10 for Agentic Applications 2026 into practical engineering guidance: what each risk means in real systems, how it shows up, and what you can implement today.",
+        "picture": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgQUAhrNxBdNxzxrRc-3970H9hHfdgDdFpOb9dTWNjEp0sirQbIe9_uceW8I7JU4Pj_nSaCtAvW8RN1WMcmIqduK6cA7cdli4iScpjXdiwEq7zhsVhpX_ZX9P1k7JEU_heIMzLcrRebkzTIOIcv4mWkOyWOLIILTEQO-oFPp3-VSLGKZHw9SJ5QuGn0P1XA/s1240/43_Header%20copy.jpg"
+      },
+      {
+        "title": "AI-Native Applications: Building Intelligence from the Ground Up",
+        "url": "https://blog.nishanc.com/2025/07/in-todays-rapidly-evolving-technology.html",
+        "date": "2025-07-15",
+        "text": "An AI-native application is software that has artificial intelligence woven into its very fabric rather than simply integrated as a supplementary feature.",
+        "picture": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiZKCUfkDxEwjeY71IsNPswpNyYJY9d4X-HSgxfGHzYgbDclANq6KoNTL0tM-veZ4WcclHJ26UmOhgg7PgUXqV5U_mHOnEZNfpXTXerzgkdo41SfrWp7PfD1PfHt4RG9oBhtCOrkrbeJbtDegWpGXjF6PZLZqrcBlTIBVXE5PYBSHpMgUUg_E1Ac8DboM7m/s1240/42_Header%20copy%202.jpg"
+      }
+    ],
+    "medium": [
+      {
+        "title": "Scaling Business Logic with Rules Engines",
+        "url": "https://blog.xeynergy.com/scaling-business-logic-with-rules-engines-c4eabf86f2a6",
+        "date": "2026-08-07",
+        "text": "A logistics system may need to determine whether a shipment has missed its terminal appointment. A banking application may decide whether a transaction requires additional approval.",
+        "picture": "https://cdn-images-1.medium.com/max/1024/1*aXFn_1hF5leHBLi5Dk377A.jpeg"
+      },
+      {
+        "title": "OWASP Top 10 for Agentic Applications 2026: A Security Guide for Building AI Agents",
+        "url": "https://blog.xeynergy.com/owasp-top-10-for-agentic-applications-2026-a-security-guide-for-building-ai-agents-122cccbf2acd",
+        "date": "2026-02-09",
+        "text": "",
+        "picture": ""
+      },
+      {
+        "title": "Building Intelligent Applications with ML.NET",
+        "url": "https://blog.xeynergy.com/building-intelligent-applications-with-ml-net-8a95d46c1684",
+        "date": "2025-05-25",
+        "text": "In today’s data-driven world, personalized recommendations are everywhere — from what you watch on Netflix to what you buy on Amazon.",
+        "picture": "https://cdn-images-1.medium.com/max/1024/1*izvLCoGtXPA7pLjq6HRumg.jpeg"
+      },
+      {
+        "title": "Configuring WSL2 for .NET Development",
+        "url": "https://nishanc.medium.com/configuring-wsl2-for-net-development-515e8160bae6",
+        "date": "2023-01-05",
+        "text": "Developers can access the power of both Windows and Linux at the same time on a Windows machine.",
+        "picture": "https://cdn-images-1.medium.com/max/1024/1*pcPBQGLfm0X94KFojbZ5IQ.jpeg"
+      },
+      {
+        "title": "Redis as a Distributed Cache on .NET 6.0",
+        "url": "https://nishanc.medium.com/redis-as-a-distributed-cache-on-net-6-0-949ef5b795ee",
+        "date": "2022-04-16",
+        "text": "Redis is an open source (BSD licensed), in-memory data structure store, used as a database, cache, and message broker.",
+        "picture": "https://cdn-images-1.medium.com/max/1024/1*mC3jxTZ4bMab3jZbpJRr8w.jpeg"
+      },
+      {
+        "title": "In Memory Caching on .NET 6.0",
+        "url": "https://nishanc.medium.com/in-memory-caching-on-net-6-0-a38f25698c93",
+        "date": "2022-03-26",
+        "text": "ASP.NET provides two types of caching that you can use to create high-performance Web applications.",
+        "picture": "https://cdn-images-1.medium.com/max/1024/1*Eki2StLqaDaYg4ylm7CDQA.jpeg"
+      },
+      {
+        "title": "Writing Better Performing Queries with LINQ on EF Core 6.0",
+        "url": "https://nishanc.medium.com/writing-better-performant-queries-with-linq-on-ef-core-6-0-%EF%B8%8F-85a1a406879",
+        "date": "2021-12-19",
+        "text": "This one was in the drafts folder for a long time; I wanted to include my personal experiences as well before giving away any suggestions to the reader, which will eventually be a bad decision.",
+        "picture": "https://cdn-images-1.medium.com/max/1024/1*wNrwumzfEGMA5MOBAXr5kw.jpeg"
+      },
+      {
+        "title": "An Introduction to Writing High-Performance C# Using Span<T> Struct",
+        "url": "https://nishanc.medium.com/an-introduction-to-writing-high-performance-c-using-span-t-struct-b859862a84e4",
+        "date": "2021-12-12",
+        "text": "Let’s talk about Span<T> today, which has been talked about couple of years for now because it has been introduced with C#7.2 and supported in the .NET Core 2.1 and later runtimes.",
+        "picture": "https://cdn-images-1.medium.com/max/1024/1*4QGC3DkIBwqTOS6S8LXGQA.jpeg"
+      },
+      {
+        "title": "Understanding CQRS Pattern using .NET Core & MediatR",
+        "url": "https://nishanc.medium.com/understanding-cqrs-pattern-using-net-core-mediatr-3658263cfb16",
+        "date": "2021-09-03",
+        "text": "Today, we’re goinng to talk about CQRS pattern and how you can implement it using .net core for a Web API.",
+        "picture": "https://cdn-images-1.medium.com/max/1024/1*sCfKOW1HcWS-9M3662SppQ.jpeg"
+      },
+      {
+        "title": "What I Learned About ESP32-CAM and Everything You Need to Know",
+        "url": "https://nishanc.medium.com/what-i-learned-about-esp32-cam-and-everything-you-need-to-know-12a9e520a0da",
+        "date": "2021-05-15",
+        "text": "I know that IoT is not my usual expertise, but as Alan Kay once said “ People who are really serious about software should make their own hardware .” This little Wi-Fi enabled camera module (ESP32-CAM AI-THINKER ) can…",
+        "picture": "https://cdn-images-1.medium.com/max/1024/1*1KDCRLhqZ7FoY9qSKJSKaQ.jpeg"
+      }
+    ]
+  }
+}
