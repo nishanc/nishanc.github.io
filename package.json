@@ -7,7 +7,7 @@
     "build": "npm run assets && vite build",
     "preview": "vite preview",
     "check": "node scripts/check.mjs",
-    "types": "tsc",
+    "types": "npm run assets && tsc",
     "refresh": "node scripts/refresh.mjs",
     "assets": "node scripts/build-assets.mjs"
   },
