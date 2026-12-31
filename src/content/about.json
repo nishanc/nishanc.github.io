@@ -1,0 +1,46 @@
+{
+  "lead": "I bring a unique blend of creativity and analytical thinking to my interactions and problem-solving approach.",
+  "panel": {
+    "id": "about-me",
+    "title": "Hello! I’m Nishan",
+    "body": [
+      "A dedicated professional with {years} years of experience in the Information Technology field. Proficient in fostering cohesive team dynamics while focusing on continuous self-improvement, having a track record of incorporating user & business requirements into effective, secure, user-friendly solutions.",
+      "I am a skilled and dedicated Software Engineer with over {years} years of professional experience in designing and developing robust software solutions. Proven expertise in full-stack development, with a strong focus on creating efficient and scalable applications. Possesses a solid understanding of software development life cycle (SDLC) and agile methodologies. My focus lies more on aligning with my ideals rather than solely monetary considerations. I hold a deep appreciation for art, music, and beauty in all its forms. Motivated by idealistic concepts, I find fulfillment in sharing my innovative ideas and concepts with others.",
+      "Furthermore, I bring a unique blend of creativity and analytical thinking to my interactions and problem-solving approach. I possess a natural curiosity that drives me to explore unconventional solutions and think outside the box. This allows me to contribute fresh perspectives and innovative ideas to projects and discussions. I am skilled at bridging the gap between technical complexities and user-friendly experiences, ensuring that the solutions I develop not only meet functional requirements but also resonate with the end-users on an intuitive level.",
+      "My passion for combining technical expertise with creative problem-solving, coupled with my ability to connect with others on both personal and professional levels, allows me to make meaningful contributions to projects and teams."
+    ],
+    "videos": [
+      {
+        "id": "uOzgRCpMfHg",
+        "title": "Single Page Applications (SPA) using Angular"
+      }
+    ]
+  },
+  "servicesLead": "I offer a wide variety of services for your business including web development, content management systems etc. with high standard and quality.",
+  "services": [
+    {
+      "name": "Software development",
+      "text": "For all your software needs including standalone or distributed systems for managing your needs."
+    },
+    {
+      "name": "Web development",
+      "text": "High quality development solutions for all your website needs and web applications to your enterprise."
+    },
+    {
+      "name": "AI / ML solutions",
+      "text": "Effective and reliable Artificial Intelligence and Machine Learning solutions for predicting, forecasting and related consulting."
+    },
+    {
+      "name": "UI",
+      "text": "User interfaces can be designed as per your need for web, desktop or mobile and user friendly and elegant solutions for UX needs."
+    }
+  ],
+  "skills": [
+    ".NET",
+    "Azure / Docker / AWS",
+    "C# / Java / Python",
+    "AI / ML",
+    "Angular / React",
+    "Scrum"
+  ]
+}

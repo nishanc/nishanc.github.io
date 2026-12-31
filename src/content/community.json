@@ -1,0 +1,167 @@
+{
+  "volunteering": [
+    {
+      "when": "July 2017 to March 2020",
+      "title": "Peer Mentor",
+      "org": "STEMUp Educational Foundation",
+      "text": "The mission of the STEMUp Foundation is to encourage students to find their passion for STEM and spark their interest in scientific, technological, engineering or mathematical degrees and careers.",
+      "url": "https://stemup.lk/",
+      "image": "stemup",
+      "alt": "Helping students at a STEMUp session"
+    },
+    {
+      "when": "March 2018 to March 2020",
+      "title": "Research, Founder and Architect",
+      "org": "AsyncWave Systems",
+      "text": "ASYNCWAVE SYSTEMS offer a full range of IT related outsourced services, with knowledge and expertise in numerous areas. We are a non profitable university based startup founded in 2018 with one purpose in mind: to deliver affordable and innovative software solutions for every business need.",
+      "url": "https://asyncwave.github.io/",
+      "image": "asyncwave",
+      "alt": "My team at the University of Moratuwa"
+    },
+    {
+      "when": "January 2017 to March 2020",
+      "title": "Senior Game Designer & Web Developer",
+      "org": "MoraSquad Solutions",
+      "text": "Information Technology Company Based on University of Moratuwa.",
+      "url": "https://www.facebook.com/morasquad/",
+      "image": "morasquad",
+      "alt": "Presenting innovations with MoraSquad"
+    }
+  ],
+  "outreachLead": "I like to offer vital help to people in need, worthwhile causes, and the community, which in turn makes me happy.",
+  "places": [
+    {
+      "name": "Anuradhapura",
+      "lat": 8.31,
+      "lon": 80.41,
+      "photos": [
+        {
+          "src": "anuradhapura-1",
+          "alt": "Outreach at Anuradhapura Central College"
+        },
+        {
+          "src": "anuradhapura-2",
+          "alt": "Outreach at Anuradhapura Central College, with students"
+        }
+      ]
+    },
+    {
+      "name": "Eppawala",
+      "lat": 8.15,
+      "lon": 80.41,
+      "photos": [
+        {
+          "src": "eppawala",
+          "alt": "Introducing micro:bit to A/Sri Siddartha Central College, Eppawala, Sri Lanka"
+        }
+      ]
+    },
+    {
+      "name": "Colombo",
+      "lat": 6.93,
+      "lon": 79.87,
+      "photos": [
+        {
+          "src": "gothami",
+          "alt": "Exhibition at Gothami Balika Vidyalaya, Colombo"
+        }
+      ]
+    },
+    {
+      "name": "Moratuwa",
+      "lat": 6.8,
+      "lon": 79.9,
+      "photos": [
+        {
+          "src": "uom-session",
+          "alt": "Industry Session for Faculty of IT, UOM"
+        }
+      ]
+    },
+    {
+      "name": "Hanwella",
+      "lat": 6.9,
+      "lon": 80.08,
+      "photos": [
+        {
+          "src": "hanwella",
+          "alt": "\"Physical Computing with Micro:bit\" 2019 at Hanwella Rajasinghe MV"
+        }
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "src": "microbit-hackathon",
+      "alt": "Micro:bit Hackathon 2018"
+    },
+    {
+      "src": "digigirlz",
+      "alt": "#IWD2019 #DigiGirlz"
+    }
+  ],
+  "youtubeLead": "Building a channel to share knowledge about trending topics to Sri Lankan community",
+  "channel": "https://www.youtube.com/@NishanCW",
+  "videos": [
+    {
+      "id": "uOzgRCpMfHg",
+      "title": "Single Page Applications (SPA) using Angular"
+    },
+    {
+      "id": "4nbT8IWanVA",
+      "title": "\"Interview Clinic 2\" - Interview & CV Tips for Faculty of IT, UoM"
+    },
+    {
+      "id": "VKjOKxbcTFA",
+      "title": "ML For Complete Beginners"
+    }
+  ],
+  "writingLead": "As a Blogger, I enjoy simplifying complex concepts by digging deep, understanding them thoroughly, and sharing my insights with others who struggle. It brings me immense joy to provide clarity and help others grasp challenging topics.",
+  "articles": [
+    {
+      "title": "Redis as a Distributed Cache on .NET 6.0+",
+      "url": "https://nishanc.medium.com/redis-as-a-distributed-cache-on-net-6-0-949ef5b795ee",
+      "image": "blog-redis",
+      "text": "Redis is an open source (BSD licensed), in-memory data structure store, used as a database, cache, and message broker. Well-known as a “data structure server”, with support for strings, hashes, lists, sets, sorted sets, streams, and more. Not only those, but also properties like Programmability, Extensibility, Persistence, Clustering, High availability makes Redis the most popular caching data store."
+    },
+    {
+      "title": "Understanding CQRS Pattern using .NET Core & MediatR",
+      "url": "https://nishanc.medium.com/understanding-cqrs-pattern-using-net-core-mediatr-3658263cfb16",
+      "image": "blog-cqrs",
+      "text": "Today, we’re going to talk about CQRS pattern and how you can implement it using .net core for a Web API. To the people who don’t know what that is, CQRS means Command and Query Responsibility Segregation, big name I know, but at a glance you can understand that it has something to do with segregating responsibility, ish! right? Well let me explain."
+    },
+    {
+      "title": "Writing Better Performing Queries with LINQ on EF Core",
+      "url": "https://nishanc.medium.com/writing-better-performant-queries-with-linq-on-ef-core-6-0-%EF%B8%8F-85a1a406879",
+      "image": "blog-linq",
+      "text": "This one was in the drafts folder for a long time; I wanted to include my personal experiences as well before giving away any suggestions to the reader, which will eventually be a bad decision. With the release of .NET 6.0, I thought it’s time."
+    }
+  ],
+  "elsewhere": [
+    {
+      "name": "Visual Studio Marketplace",
+      "text": "I like to make useful VSCode extensions.",
+      "url": "https://marketplace.visualstudio.com/publishers/nishanc"
+    },
+    {
+      "name": "Speaker Deck",
+      "text": "I conduct tech talks and other helpful sessions for undergraduates, school children for their betterment.",
+      "url": "https://speakerdeck.com/nishanc"
+    },
+    {
+      "name": "RateEvent",
+      "text": "You can find the feedback given to me by those who came to my talks.",
+      "url": "https://www.rateevent.com/speakers/nishanchathuranga"
+    },
+    {
+      "name": "Fiverr Marketplace",
+      "text": "In my own time I am working as a freelancer by utilizing my non technical skills.",
+      "url": "https://www.fiverr.com/nishan_cw"
+    }
+  ],
+  "volunteeringLead": "Where I translated my skills in coding, design, operations, and community management into roles.",
+  "banner": {
+    "src": "banner-community",
+    "alt": "The volunteer team on stage at DigiGirlz, International Women’s Day 2019"
+  }
+}

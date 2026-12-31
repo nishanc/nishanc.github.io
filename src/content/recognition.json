@@ -1,0 +1,73 @@
+{
+  "papers": [
+    {
+      "when": "2020",
+      "title": "A Framework to Detect Twitter Platform Manipulation and Computational Propaganda",
+      "text": "Published at ICTER 2020 - International Conference on Advances in ICT for Emerging Regions.",
+      "url": "https://ieeexplore.ieee.org/document/9325499",
+      "image": "paper-icter"
+    },
+    {
+      "when": "2019",
+      "title": "Detecting Automatically Generated Tweets Using Lexical Analysis and Profile Credibility",
+      "text": "Published at ICITR 2019 - 4th International Conference on Information Technology Research, University of Moratuwa.",
+      "url": "https://ieeexplore.ieee.org/document/9407800",
+      "image": "paper-icitr"
+    },
+    {
+      "when": "2018",
+      "title": "Invoke Artificial Intelligence and Machine Learning for Strategic-Level Games and Interactive Simulations",
+      "text": "Published at the International Conference of the Sri Lanka Association for Artificial Intelligence.",
+      "url": "https://doi.org/10.1007/978-981-13-9129-3_10",
+      "image": "paper-slaai"
+    }
+  ],
+  "awardsLead": "Challenges + Teamwork = Success Story",
+  "awards": [
+    {
+      "title": "Champions",
+      "event": "IESL YMS Hackathon 2017",
+      "text": "IESL-YMS Hackathon is an event for undergraduates to introduce a solution for an existing problem in the world using their abilities in software field.",
+      "image": "iesl-hackathon",
+      "top": true
+    },
+    {
+      "title": "1st Runner Up",
+      "event": "Mora Ventures 3.0",
+      "text": "Mora Ventures is a long term program for entrepreneurs with a continuous follow up mechanism that makes it more than just a pitching event.",
+      "image": "mora-ventures",
+      "top": true
+    },
+    {
+      "title": "Batch Top and Best Project",
+      "event": "Esoft Metro Campus",
+      "text": "Awarded as the batch top based on assignments and examinations and the best project.",
+      "image": "esoft-medals",
+      "top": true
+    },
+    {
+      "title": "Final 20",
+      "event": "4IR Hackathon 2018",
+      "image": "4ir-hackathon"
+    },
+    {
+      "title": "Final 20",
+      "event": "Hack Stat 2019",
+      "image": "hackstat"
+    },
+    {
+      "title": "Best Volunteer, July",
+      "event": "Volunteer Summit 2019",
+      "image": "best-volunteer"
+    },
+    {
+      "title": "Nominated, Most outstanding intern 2018",
+      "event": "99X (Pvt.) Ltd.",
+      "image": "outstanding-intern"
+    }
+  ],
+  "banner": {
+    "src": "banner-awards",
+    "alt": "The audience at Mora Ventures"
+  }
+}

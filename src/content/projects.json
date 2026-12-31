@@ -1,0 +1,230 @@
+{
+  "lead": "Feel free to explore my projects, which reflect my dedication to delivering high-quality results and my passion for Software Development. I look forward to connecting with you and discussing how I can contribute to your upcoming endeavors.",
+  "projects": [
+    {
+      "id": "navigator",
+      "when": "October 2024",
+      "during": "While working at Xeynergy LLC (Associate Technical Lead)",
+      "title": "TCMS Journey Navigator",
+      "client": "Tank and Container Management Systems (TCMS)",
+      "clientUrl": "https://tcms-global.com/",
+      "stack": ".NET (C#), Angular, Azure, SQL Server",
+      "text": "Intermodal logistics web app to manage trips with segment-level drill-down, precise trip controls, and document handling for equipment and shipments.",
+      "url": "https://tcms-global.com/",
+      "visit": "tcms-global.com",
+      "screens": 4,
+      "cover": "navigator-2"
+    },
+    {
+      "id": "yardmaster",
+      "when": "August 2024",
+      "during": "While working at Xeynergy LLC (Associate Technical Lead)",
+      "title": "Yard Master Truck Portal",
+      "client": "Bourque Logistics, Inc. (USA)",
+      "clientUrl": "https://bourquelogistics.com/yardmaster-truck/",
+      "stack": ".NET (C#), Angular, Azure, SQL Server",
+      "text": "In-plant truck-yard portal to automate check-in/check-out, inspections, weigh scale integration, and shipment processing, including DOT-compliant BOL generation with digital signatures.",
+      "url": "https://bourquelogistics.com/yardmaster-truck/",
+      "visit": "bourquelogistics.com",
+      "screens": 4,
+      "cover": "yardmaster-2"
+    },
+    {
+      "id": "wrapme",
+      "when": "October 2023",
+      "during": "While working at Xeynergy LLC (Associate Technical Lead)",
+      "title": "WrapMe",
+      "client": "WrapMe.lk",
+      "clientUrl": "https://wrapme.lk/",
+      "stack": ".NET (C#), Angular, Azure, SQL Server",
+      "text": "E-commerce gifting platform for curated hampers and build-your-own gift boxes, with support for corporate/bulk gifting.",
+      "url": "https://wrapme.lk/",
+      "visit": "wrapme.lk",
+      "screens": 3,
+      "cover": "wrapme-1"
+    },
+    {
+      "id": "adra",
+      "when": "April 2020 to September 2023",
+      "during": "While working at 99x (Adra / Trintech USA)",
+      "title": "Adra Task Manager",
+      "client": "Adra by Trintech (USA)",
+      "clientUrl": "https://www.trintech.com/adra/",
+      "stack": ".NET (C#), Angular, Azure, SQL Server",
+      "text": "Automated financial-close task management with centralized checklists/task libraries, real-time dashboards, and notifications/alerts to improve visibility and reduce bottlenecks.",
+      "role": "Role: Software Engineer (April 2020 to February 2022) and Senior Software Engineer (February 2022 to September 2023) at 99X PVT. LTD, Colombo, Sri Lanka.",
+      "url": "https://www.trintech.com/adra/task-manager/",
+      "visit": "trintech.com",
+      "screens": 4,
+      "cover": "adra-1"
+    },
+    {
+      "id": "covid",
+      "when": "April 2020",
+      "during": "While working as a Software Engineer at 99x",
+      "title": "COVID-19 Dashboard for Sri Lanka",
+      "short": "The current real time situation of the COVID-19 patients reported in Sri Lanka.",
+      "text": "COVID-19 Dashboard for Sri Lanka provides the current real time situation of the COVID-19 patients reported in Sri Lanka. Built on top of Angular (Front-end) and Python (Back-end). Used the data provided by Health Promotion Bureau of Sri Lanka. They only provide real time data. I used my own MongoDB database to store the real time data, then used this to visualize historical data as well.",
+      "links": [
+        {
+          "label": "Back-end code on GitHub",
+          "url": "https://github.com/nishanc/covid19-api-lk"
+        }
+      ],
+      "cover": "dash",
+      "videos": [
+        {
+          "src": "dash",
+          "alt": "The dashboard updating with case numbers"
+        }
+      ]
+    },
+    {
+      "id": "strainer",
+      "when": "March 2020",
+      "during": "While an undergraduate at UoM",
+      "title": "Strainer",
+      "short": "Fake News and Social Media Platform Manipulation Detection.",
+      "text": "This is the Dashboard for our Level 4 Project at Faculty of Information Technology - University of Moratuwa, Fake News and Social Media Platform Manipulation Detection. This provides a user interface (Angular) to the ML model that we build using Python.",
+      "links": [
+        {
+          "label": "Web app code",
+          "url": "https://github.com/AsyncWave/strainer-webapp"
+        },
+        {
+          "label": "Model code",
+          "url": "https://github.com/AsyncWave/strainer-deception-and-bots"
+        },
+        {
+          "label": "Our research: article",
+          "url": "https://nishanc.medium.com/how-we-tackled-twitter-platform-manipulation-a6a54bd84eda"
+        },
+        {
+          "label": "Our research: IEEE paper",
+          "url": "https://ieeexplore.ieee.org/document/9325499"
+        }
+      ],
+      "cover": "strainer",
+      "images": [
+        {
+          "src": "strainer",
+          "alt": "Strainer dashboard"
+        }
+      ]
+    },
+    {
+      "id": "mobile",
+      "when": "2016 to 2020",
+      "during": "",
+      "title": "Mobile apps",
+      "short": "Small android applications I built for simple tasks, just for fun!",
+      "text": "These are just small android applications I built for simple tasks, such as keeping the screen on, create floating notes, text recognition etc, just for fun! because why not?",
+      "cover": "pinned",
+      "videos": [
+        {
+          "src": "stop",
+          "alt": "Stop sign recognition app"
+        },
+        {
+          "src": "text-detection",
+          "alt": "Text detection app"
+        },
+        {
+          "src": "awake",
+          "alt": "App that keeps the screen on"
+        },
+        {
+          "src": "quiz",
+          "alt": "Quiz app"
+        }
+      ],
+      "images": [
+        {
+          "src": "pinned",
+          "alt": "Pinned, a floating notes app"
+        }
+      ]
+    },
+    {
+      "id": "packsend",
+      "when": "September 2018",
+      "during": "While working as an Intern Software Engineer at 99x",
+      "title": "Pack & Send Australia",
+      "client": "Pack & Send Australia",
+      "clientUrl": "https://www.packsend.com.au/",
+      "stack": ".NET (C#), Angular, Azure, SQL Server",
+      "text": "Shipping and logistics platform supporting courier/freight services, including online quoting/booking and shipment tracking, with eCommerce shipping and fulfilment workflows.",
+      "url": "https://www.packsend.com.au/",
+      "visit": "packsend.com.au",
+      "screens": 2,
+      "cover": "packsend-2"
+    },
+    {
+      "id": "constructionlk",
+      "when": "February 2018",
+      "during": "While an undergraduate at UoM",
+      "title": "Construction LK",
+      "short": "Connects customers, construction firms and freelance contractors.",
+      "text": "Construction LK is a web service with mobile application in order to connect customer, all scale construction firms and freelance contractors which consist of all their details in the construction field under one platform and by the supervision of the government. Used ASP.NET MVC for the web application.",
+      "links": [
+        {
+          "label": "Code on GitHub",
+          "url": "https://github.com/nishanc/ConstructionLK"
+        },
+        {
+          "label": "constructionlk.azurewebsites.net",
+          "url": "https://constructionlk.azurewebsites.net/"
+        }
+      ],
+      "cover": "constructionlk",
+      "images": [
+        {
+          "src": "constructionlk",
+          "alt": "Construction LK web pages"
+        }
+      ]
+    },
+    {
+      "id": "valiant",
+      "when": "February 2018",
+      "during": "While an undergraduate at UoM",
+      "title": "Valiant",
+      "short": "A 2D Platformer game created using Unity Game Engine and C#.",
+      "text": "Valiant is a 2D Platformer game created using Unity Game Engine and C#. It has player navigation, enemies, damage, health, weapons, collectables and all those good stuff. Developing games is what I do when want to create something artistic using code. Learned a lot while doing this.",
+      "links": [
+        {
+          "label": "Code on GitHub",
+          "url": "https://github.com/nishanc/Valiant"
+        }
+      ],
+      "cover": "valiant",
+      "videos": [
+        {
+          "src": "valiant",
+          "alt": "Valiant gameplay"
+        }
+      ],
+      "images": [
+        {
+          "src": "valiant",
+          "alt": "Screens from the Valiant game"
+        }
+      ]
+    },
+    {
+      "id": "assignment",
+      "when": "2014 to 2015",
+      "during": "While working as a Tutor at Esoft Metro Campus",
+      "title": "Assignment Administration System",
+      "short": "A desktop application built using C# to manage student assignments.",
+      "text": "This is a desktop application built using C# and used to manage student assignments. I developed this to migrate old manual recording system to a software, because managing all the students' details and their marks just by using books is not efficient. (Sorry I don't have good quality images of this, It's too old.)",
+      "cover": "assignment-system",
+      "images": [
+        {
+          "src": "assignment-system",
+          "alt": "Assignment Administration System screens"
+        }
+      ]
+    }
+  ]
+}

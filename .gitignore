@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# made from media/ by scripts/build-assets.mjs
+public/img/
+src/generated/
