@@ -120,10 +120,11 @@ export function render() {
   /* talks: a line each; the ones with a recording or photos open a panel */
   const everyTalk: Any[] = talks.talks;
   const details = (id: string, about: string) => open(id, `Photos and details<span class="sr">: ${esc(about)}</span>`, '');
+  const talkPicture = (t: Any) => t.videos ? `video-${t.videos[0].id}` : `talk-${t.id}`;
   const talk = (t: Any) => {
     const pages = [t.slides && { label: 'Slides', url: t.slides }, t.code && { label: 'Code', url: t.code }, t.blog && { label: 'Article', url: t.blog }].filter(Boolean) as Link[], id = `talk-${t.id}`;
     if (t.videos || t.photos) session(id, t.title, t, pages);
-    const picture = img({ src: t.videos ? `video-${t.videos[0].id}` : id, alt: '' }, '190px');
+    const picture = img({ src: talkPicture(t), alt: '' }, '190px');
     return `<li><b class="dated">${esc(t.when)}</b><div class="what"><b>${esc(t.title)}</b>${t.where ? p(t.where) : ''}<p class="row">${t.videos ? `<span>${watch(id, 'Watch', t.videos, t.title)}</span>` : t.photos ? details(id, t.title) : ''}${pages.map(l => `<a href="${esc(l.url)}">${l.label}<span class="sr">: ${esc(t.title)}</span></a>`).join('')}</p></div>
       <a class="thumb" href="${t.videos ? `#d-${id}" data-open data-play` : t.photos ? `#d-${id}" data-open` : `${t.slides}"`} tabindex="-1" aria-hidden="true">${picture}</a></li>`;
   };
@@ -131,14 +132,19 @@ export function render() {
   const talksHtml = `<ol class="talks">${everyTalk.slice(0, talks.shown).map(talk).join('')}</ol><details><summary class="btn ghost"><span>Show ${earlier.length} earlier talks, ${yearOf(earlier.at(-1))} to ${yearOf(earlier[0])}</span><span>Hide earlier talks</span></summary><ol class="talks">${earlier.map(talk).join('')}</ol></details>
     <p class="row">${link({ label: 'Visit my YouTube channel', url: community.channel })}${link({ label: 'All slides on Speaker Deck', url: site.social.find((l: Link) => l.label === 'Speaker Deck').url })}</p>`;
 
-  /* skills: every row says where to see that skill at work */
+  /* skills: choosing one shows where to see it at work. The choices are radio buttons, so it works without JavaScript; skills.ts lets the scroll choose too */
   const find = (list: Any[], id: string, what: string) => list.find(x => x.id === id) ?? (() => { throw new Error(`skills.json mentions ${what} "${id}", which does not exist`); })();
-  const list = (items: string[]) => items.length ? `<ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>` : '';
-  const used = (u: Any) => typeof u === 'string' ? open(u, esc(find(work.projects, u, 'project').title), '') : open(find(roles, u.role, 'role').id, esc(u.label), '');
-  const taught = (id: string) => { const t = find(everyTalk, id, 'talk'), name = esc(t.title.replace(/^"(.+?)".*/, '$1').replace(/:.*/, '')); return t.videos || t.photos ? open(`talk-${id}`, name, '') : `<a href="${t.slides}">${name}</a>`; };
-  const answers = (tag: string) => { const n = stackoverflow.tags.find((t: Any) => t[0] === tag)?.[1]; return n ? [`<a href="https://stackoverflow.com/search?q=${encodeURIComponent(`user:5260872 [${tag}]`)}">${n} answers about ${esc(tag)}</a>`] : []; };
-  const columns: [string, (k: Any) => string[]][] = [['Used in', k => k.used.map(used)], ['Written about', k => k.written.map((l: Link) => link(l))], ['Taught', k => k.taught.map(taught)], ['Answers and code', k => [...k.answers.flatMap(answers), ...k.code.map((l: Link) => link(l))]]];
-  const skillsHtml = section('skills', 'Skills', `${p(skills.lead, 'intro')}<table class="proof"><thead><tr><th scope="col">Skill</th>${columns.map(([name]) => `<th scope="col">${name}</th>`).join('')}</tr></thead><tbody>${skills.skills.map((k: Any) => `<tr><th scope="row">${esc(k.name)}</th>${columns.map(([name, of]) => { const items = of(k); return `<td${items.length ? ` data-in="${name}"` : ''}>${list(items)}</td>`; }).join('')}</tr>`).join('')}</tbody></table>${part('Code and answers', numbers)}`);
+  const thing = (picture: string, name: string) => `${img({ src: picture, alt: '' }, '220px')}<span>${name}</span>`;
+  const used = (u: Any) => { if (typeof u === 'string') { const r = find(work.projects, u, 'project'); return open(u, thing(r.cover, esc(r.title)), ''); } const r = find(roles, u.role, 'role'); return open(r.id, thing(r.images[0].src, esc(u.label)), ''); };
+  const taught = (id: string) => { const t = find(everyTalk, id, 'talk'), body = thing(talkPicture(t), esc(t.title.replace(/^"(.+?)".*/, '$1').replace(/:.*/, ''))); return t.videos || t.photos ? open(`talk-${id}`, body, '') : `<a href="${t.slides}">${body}</a>`; };
+  const written = (l: Any) => `<a href="${esc(l.url)}">${thing(l.image, esc(l.label))}</a>`;
+  const answers = (tag: string): Link[] => { const n = stackoverflow.tags.find((t: Any) => t[0] === tag)?.[1]; return n ? [{ label: `${n} answers about ${tag}`, url: `https://stackoverflow.com/search?q=${encodeURIComponent(`user:5260872 [${tag}]`)}`, icon: 'stackoverflow' }] : []; };
+  const group = (name: string, cls: string, items: string[]) => items.length ? `<div><h4>${name}</h4><ul class="${cls}">${items.map(i => `<li>${i}</li>`).join('')}</ul></div>` : '';
+  const skill = (k: Any, i: number) => {
+    const talked = group('Taught', 'small', k.taught.map(taught)) + group('Written about', 'small', k.written.map(written)), code: Link[] = [...k.answers.flatMap(answers), ...k.code.map((l: Link) => ({ ...l, icon: 'github' }))];
+    return `<input class="sr" type="radio" name="skill" id="skill-${i}"${i ? '' : ' checked'}><label for="skill-${i}"><i></i><span>${esc(k.name)}</span></label><div class="proofs">${group('Used in', k.used.length > 3 ? 'covers many' : 'covers', k.used.map(used))}${talked && `<div class="duo">${talked}</div>`}${group(k.answers.length ? 'Answers and code' : 'Code', 'code', code.map(l => link(l)))}</div>`;
+  };
+  const skillsHtml = section('skills', 'Skills', `${p(skills.lead, 'intro')}<div class="track"><div class="pick" role="radiogroup" aria-label="Choose a skill to see where I used it" style="grid-template-rows:repeat(${skills.skills.length},auto) 1fr">${skills.skills.map(skill).join('')}</div></div>${part('Code and answers', numbers)}`);
 
   /* education: one line drawn to scale, a tile for every year; schools take turns below and above it */
   const span = education.schools.map((e: Any) => { const y = e.when.match(/\d{4}/g).map(Number); return [y[0], y.at(-1)] as [number, number]; });

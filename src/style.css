@@ -108,15 +108,33 @@ path{fill:none;stroke:var(--bright);stroke-width:.8;stroke-dasharray:.8 .2}
 .best li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px}
 .best b{font-weight:600;color:var(--heading)}
 
-/* skills: a table of where each one can be seen */
-.proof{width:100%;border-collapse:collapse;font-size:16px;line-height:1.4;table-layout:fixed}
-.proof th,.proof td{text-align:left;vertical-align:top;padding:22px clamp(14px,1.8vw,28px) 24px 0;border-bottom:1px solid var(--shade)}
-.proof thead th{padding-top:0;padding-bottom:12px;font-weight:400;font-size:15px;color:var(--muted)}
-.proof tbody th{color:var(--heading);font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.018em}
-.proof ul{display:grid;gap:9px}
-.proof tbody th{position:relative;transition:color .2s}
-.proof tbody th::before{content:"";position:absolute;left:-30px;top:28px;width:14px;height:14px;border-radius:2px;background:var(--glow);scale:0;transition:scale .2s}
-.proof tbody tr:hover th::before,.proof tbody tr:focus-within th::before{scale:1}
+/* skills: the names on the left, the work behind the chosen one on the right */
+.pick{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);column-gap:clamp(36px,4.6vw,76px)}
+.holds .pick{position:sticky}
+.pick label{grid-column:1;display:flex;align-items:center;gap:16px;min-height:58px;font-size:clamp(21px,1.75vw,25px);line-height:1.15;font-weight:600;letter-spacing:-.025em;text-wrap:balance;color:var(--muted);cursor:pointer;transition:color .2s}
+.pick label i{width:16px;height:16px;flex:none;border-radius:2px;background:var(--muted);scale:.4;transition:scale .2s,background .2s}
+.pick label:hover{color:var(--text)}
+.pick label:hover i{scale:.7}
+.pick input:checked+label{color:var(--heading)}
+.pick input:checked+label i{scale:1;background:var(--glow)}
+.pick input:focus-visible+label{outline:2px solid var(--glow);outline-offset:-4px;border-radius:4px}
+.proofs{display:none;grid-column:2;grid-row:1/-1;align-content:start;gap:clamp(22px,3.6vh,34px);padding-left:clamp(28px,3vw,48px);border-left:2px solid var(--shade)}
+.pick input:checked+label+.proofs{display:grid;animation:show .3s}
+.pick.all .proofs{display:grid!important;visibility:hidden} /* for a moment, to find the tallest */
+.proofs h4{font-size:15px;font-weight:400;letter-spacing:0;color:var(--muted);margin:0 0 12px}
+.proofs a{color:var(--heading);text-decoration:none}
+.proofs a span,.code a{text-decoration:underline;text-decoration-color:var(--muted);text-decoration-thickness:1px;text-underline-offset:4px}
+.proofs a:hover span,.code a:hover{text-decoration-color:var(--glow);text-decoration-thickness:2px}
+.covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 18px}
+.covers a{display:grid;gap:9px;font-size:16px;line-height:1.35}
+.covers img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center top}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2vw,28px)}
+.small{display:grid;gap:12px}
+.small a{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;font-size:16px;line-height:1.35}
+.small img{width:84px;aspect-ratio:16/10;object-fit:cover}
+.code{display:flex;flex-wrap:wrap;gap:4px 26px;font-size:16px}
+.code a{display:inline-flex;gap:9px;align-items:center;min-height:32px}
+@media (min-width:1101px) and (max-height:880px){.many{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.many a{font-size:15px}}
 
 /* talks: date, talk, picture */
 .talks{border-top:1px solid var(--shade)}
@@ -284,15 +302,8 @@ dialog[open]{animation:in .32s cubic-bezier(.2,.7,.2,1)}
 @media (max-width:1100px){
   .four{grid-template-columns:repeat(2,minmax(0,1fr))}
   .figures dt{min-height:4.05em}
+  .pick{grid-template-columns:minmax(0,250px) minmax(0,1fr);column-gap:28px}
   .out{grid-template-columns:360px minmax(0,1fr)}
-  .proof thead{position:absolute;clip-path:inset(50%)}
-  .proof,.proof tbody{display:block}
-  .proof tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 28px;padding:26px 0;border-bottom:1px solid var(--shade)}
-  .proof th,.proof td{padding:0;border:0}
-  .proof tbody th{grid-column:1/-1;font-size:22px}
-  .proof tbody th::before{display:none}
-  .proof td:empty{display:none}
-  .proof td::before{content:attr(data-in);display:block;color:var(--muted);font-size:15px;margin-bottom:6px}
   /* education stands up: the same line, newest first */
   .line{display:block;border-left:2px solid var(--shade);margin-left:6px;padding-left:28px}
   .line::before{display:none}
@@ -353,14 +364,18 @@ dialog[open]{animation:in .32s cubic-bezier(.2,.7,.2,1)}
   .rows .dated,.what{grid-column:1}
   .rows img{width:84px;grid-area:1/2/3/3}
   .rows i{display:none}
+  .pick{display:block;border-top:1px solid var(--shade);overflow-anchor:none}
+  .pick label{min-height:60px;font-size:21px;color:var(--heading);border-bottom:1px solid var(--shade)}
+  .pick input:checked+label{border-color:transparent}
+  .proofs{border-left:0;padding:4px 0 30px;border-bottom:1px solid var(--shade);gap:26px}
+  .covers{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-right:calc(-1*max(20px,5vw));padding-right:max(20px,5vw)}
+  .covers li{flex:0 0 min(200px,60vw);scroll-snap-align:start}
+  .duo{grid-template-columns:minmax(0,1fr)}
+  .code a{min-height:44px}
   .talks li{grid-template-columns:minmax(0,1fr) 112px;gap:6px 16px;align-items:start}
   .talks .dated,.talks .what{grid-column:1}
   .talks .dated{font-size:15px;font-weight:400;color:var(--muted)}
   .talks .thumb{grid-area:1/2/3/3}
-  .proof{font-size:15px}
-  .proof tr{gap:18px 20px}
-  .proof ul{gap:5px}
-  .proof li a{display:inline-block;padding:3px 0}
   .bars,.figures dt{min-height:0}
   .bars li{grid-template-columns:118px minmax(0,1fr) 24px}
   .columns{gap:4px}
@@ -376,4 +391,4 @@ dialog[open]{animation:in .32s cubic-bezier(.2,.7,.2,1)}
   #contact .me{width:100%;margin-bottom:36px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media print{#scene,nav,#tag{display:none!important}}
+@media print{.track{height:auto!important}#scene,nav,#tag{display:none!important}}

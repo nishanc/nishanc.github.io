@@ -3,6 +3,7 @@
 import { CHAPTERS } from './chapters.ts';
 import { blend, chapterShades, cssVars, toHex, type Shades } from './colour.ts';
 import { setupPanels } from './panels.ts';
+import { setupSkills } from './skills.ts';
 import { FORMS, createScene, type Scene } from './scene/scene.ts';
 import { EXPERIENCE, LAND, PHOTO, ROLES, clamp, smooth, type Spot } from './scene/shapes.ts';
 
@@ -19,6 +20,7 @@ for (const b of all<HTMLButtonElement>('[data-copy]')) b.onclick = async () => {
   setTimeout(() => { b.textContent = 'Copy email'; }, 1800);
 };
 setupPanels();
+setupSkills(calm);
 
 /* ---------- where each chapter is on the page ---------- */
 const sections = CHAPTERS.map(([id]) => ({ id, el: document.getElementById(id)!, top: 0, height: 1 }));

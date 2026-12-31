@@ -3,6 +3,11 @@
 export function setupPanels() {
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const isOpen = () => document.querySelector<HTMLDialogElement>('dialog[open]');
+  let from: { link: HTMLElement; y: number } | null = null; // the link that opened the panel, and where the page was
+  // going back makes the browser jump to the chapter's top; undo that before anything else on the page reacts to the scroll
+  let place = -1;
+  const stay = () => { if (place >= 0 && Math.abs(scrollY - place) > 1) scrollTo({ top: place, behavior: 'instant' }); };
+  addEventListener('scroll', stay);
   const show = (id: string) => {
     const panel = document.getElementById(id);
     if (!(panel instanceof HTMLDialogElement) || panel.open) return;
@@ -20,6 +25,7 @@ export function setupPanels() {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     if (opener) {
       e.preventDefault();
+      from = { link: opener, y: scrollY };
       history.pushState({ panel: opener.hash.slice(1) }, '');
       show(opener.hash.slice(1));
       if ('play' in opener.dataset) document.querySelector<HTMLElement>('dialog[open] [data-youtube]')?.click(); // "Watch" was the press on play
@@ -39,8 +45,10 @@ export function setupPanels() {
     const panel = isOpen(), wanted: string | undefined = history.state?.panel;
     if (panel && panel.id !== wanted) {
       shut(panel);
-      // going back clears the focus once this event is over; then return it to the button that opened the panel
-      setTimeout(() => document.querySelector<HTMLElement>(`[data-open][href="#${panel.id}"]:not([tabindex])`)?.focus({ preventScroll: true }));
+      // it also clears the focus once this event is over; then return it to the link that opened the panel
+      const was = from?.link.getAttribute('href') === `#${panel.id}` ? from : null, opener = was && !was.link.hasAttribute('tabindex') ? was.link : document.querySelector<HTMLElement>(`[data-open][href="#${panel.id}"]:not([tabindex])`);
+      if (was) place = was.y;
+      setTimeout(() => { stay(); opener?.focus({ preventScroll: true }); setTimeout(() => { place = -1; }, 60); });
     }
     if (wanted) show(wanted);
   });

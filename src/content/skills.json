@@ -13,11 +13,13 @@
       "written": [
         {
           "label": "Scaling Business Logic with Rules Engines",
-          "url": "https://blog.nishanc.com/2026/08/scaling-business-logic-with-rules-engines.html"
+          "url": "https://blog.nishanc.com/2026/08/scaling-business-logic-with-rules-engines.html",
+          "image": "blog-rules-engines"
         },
         {
           "label": "Understanding CQRS Pattern using .NET Core & MediatR",
-          "url": "https://nishanc.medium.com/understanding-cqrs-pattern-using-net-core-mediatr-3658263cfb16"
+          "url": "https://nishanc.medium.com/understanding-cqrs-pattern-using-net-core-mediatr-3658263cfb16",
+          "image": "blog-cqrs"
         }
       ],
       "taught": [
@@ -47,11 +49,13 @@
       "written": [
         {
           "label": "Writing Better Performing Queries with LINQ on EF Core",
-          "url": "https://nishanc.medium.com/writing-better-performant-queries-with-linq-on-ef-core-6-0-%EF%B8%8F-85a1a406879"
+          "url": "https://nishanc.medium.com/writing-better-performant-queries-with-linq-on-ef-core-6-0-%EF%B8%8F-85a1a406879",
+          "image": "blog-linq"
         },
         {
           "label": "Redis as a Distributed Cache on .NET 6.0+",
-          "url": "https://nishanc.medium.com/redis-as-a-distributed-cache-on-net-6-0-949ef5b795ee"
+          "url": "https://nishanc.medium.com/redis-as-a-distributed-cache-on-net-6-0-949ef5b795ee",
+          "image": "blog-redis"
         }
       ],
       "taught": [],
@@ -81,7 +85,8 @@
       "written": [
         {
           "label": "Signal Based Reactivity in Angular",
-          "url": "https://blog.nishanc.com/2023/12/signal-based-reactivity-in-angular.html"
+          "url": "https://blog.nishanc.com/2023/12/signal-based-reactivity-in-angular.html",
+          "image": "blog-signals"
         }
       ],
       "taught": [
@@ -109,7 +114,8 @@
       "written": [
         {
           "label": "Understanding CQRS Pattern using .NET Core & MediatR",
-          "url": "https://nishanc.medium.com/understanding-cqrs-pattern-using-net-core-mediatr-3658263cfb16"
+          "url": "https://nishanc.medium.com/understanding-cqrs-pattern-using-net-core-mediatr-3658263cfb16",
+          "image": "blog-cqrs"
         }
       ],
       "taught": [
@@ -158,15 +164,18 @@
       "written": [
         {
           "label": "Three published papers",
-          "url": "#recognition"
+          "url": "#recognition",
+          "image": "paper-icter"
         },
         {
           "label": "Building Intelligent Applications with ML.NET",
-          "url": "https://blog.xeynergy.com/building-intelligent-applications-with-ml-net-8a95d46c1684"
+          "url": "https://blog.xeynergy.com/building-intelligent-applications-with-ml-net-8a95d46c1684",
+          "image": "blog-ml-net"
         },
         {
           "label": "AI-Native Applications: Building Intelligence from the Ground Up",
-          "url": "https://blog.nishanc.com/2025/07/in-todays-rapidly-evolving-technology.html"
+          "url": "https://blog.nishanc.com/2025/07/in-todays-rapidly-evolving-technology.html",
+          "image": "blog-ai-native"
         }
       ],
       "taught": [
@@ -193,7 +202,8 @@
       "written": [
         {
           "label": "OWASP Top 10 for Agentic Applications 2026: A Security Guide for Building AI Agents",
-          "url": "https://blog.nishanc.com/2026/02/owasp-top-10-for-agentic-applications.html"
+          "url": "https://blog.nishanc.com/2026/02/owasp-top-10-for-agentic-applications.html",
+          "image": "blog-owasp"
         }
       ],
       "taught": [
