@@ -15,9 +15,9 @@ ul{padding:0;list-style:none}
 img,video{max-width:100%;height:auto;display:block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* ---------- the logo at the start of a visit: strokes are drawn one after another, then run out the same way ---------- */
+/* ---------- the logo while the page opens: strokes are drawn one after another, then run out the same way ---------- */
 #logo{display:none}
-.first #logo{--out:1.55s;display:grid;place-items:center;position:fixed;z-index:20;inset:0;height:100lvh;background:var(--ground);animation:leave .45s var(--out) ease-out both}
+.opening #logo{--out:1.55s;display:grid;place-items:center;position:fixed;z-index:20;inset:0;height:100lvh;background:var(--ground);animation:leave .45s var(--out) ease-out both}
 #logo svg{width:clamp(150px,15vw,250px);overflow:visible}
 #logo path{fill:var(--heading);stroke:none;animation:draw .48s calc(.06s + var(--i)*.075s) cubic-bezier(.4,.1,.15,1) both,undraw .28s calc(var(--out) - .36s + var(--i)*.02s) cubic-bezier(.6,0,.8,.4) forwards}
 #logo path:nth-child(2n){--in:inset(0 0 100% 0);--off:inset(100% 0 0 0)} /* the long strokes run downwards */

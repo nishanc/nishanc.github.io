@@ -196,7 +196,7 @@ export function render() {
     <ul class="links">${site.social.slice(1).map((l: Link) => `<li>${link(l)}</li>`).join('')}</ul><p>${link({ label: site.address, url: site.mapUrl })}</p><p class="when">© ${esc(site.copyright)}</p></div></section>`;
 
   const nav = `<nav id="nav" aria-label="Chapters"><ol>${CHAPTERS.map(([id, name]) => `<li><a href="#${id}"><i></i><span>${name}</span></a></li>`).join('')}</ol><button id="side" type="button" aria-pressed="false"><i></i><span>Light colours</span></button><button id="menu" type="button" aria-expanded="false"><span>Intro</span><em aria-hidden="true">${CHAPTERS.map(() => '<u></u>').join('')}</em></button></nav>`;
-  const logoHtml = `<div id="logo" aria-hidden="true"><svg viewBox="0 0 ${logo.width} ${logo.height}">${logo.strokes.map((d: string, i: number) => `<path d="${d}" style="--i:${i}"/>`).join('')}</svg></div>`; // shown for a moment when a visit starts
+  const logoHtml = `<div id="logo" aria-hidden="true"><svg viewBox="0 0 ${logo.width} ${logo.height}">${logo.strokes.map((d: string, i: number) => `<path d="${d}" style="--i:${i}"/>`).join('')}</svg></div>`; // shown for a moment when the page opens
   const body = `${logoHtml}${nav}<main>${intro}${aboutHtml}${experience}<div class="page">${workHtml}${skillsHtml}${educationHtml}${recognitionHtml}${communityHtml}${words}${contact}</div></main>${panels.join('')}`;
 
   /* ---------- colours and head ---------- */

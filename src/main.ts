@@ -22,7 +22,7 @@ for (const b of all<HTMLButtonElement>('[data-copy]')) b.onclick = async () => {
 setupPanels();
 setupSkills(calm);
 
-/* ---------- the logo at the start of a visit (index.html decides, style.css moves it): anything the visitor does ends it early ---------- */
+/* ---------- the logo while the page opens (index.html decides, style.css moves it): anything the visitor does ends it early ---------- */
 const logo = $('#logo'), leave = logo.getAnimations()[0], shown = leave ? Number(leave.effect!.getTiming().delay) : 0;
 const logoLeft = new Promise<void>(left => { // the tiles wait for this
   if (!leave) return left();

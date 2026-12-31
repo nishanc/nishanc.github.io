@@ -14,8 +14,8 @@
 <script>
   // Browsers that can draw the 3D scene get the flying intro; everyone else gets the same content as a normal page.
   document.documentElement.classList.add('js');
-  // The logo plays when a visit starts, not again on every reload.
-  try { if (!sessionStorage.getItem('logo') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { sessionStorage.setItem('logo', '1'); document.documentElement.classList.add('first'); } } catch { /* storage is blocked: go straight to the page */ }
+  // The logo plays every time the page loads, except for visitors who turned animations off.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('opening');
   if (window.WebGL2RenderingContext && !(navigator.connection && navigator.connection.saveData)) {
     document.documentElement.classList.add('scenic');
     document.head.insertAdjacentHTML('beforeend', '<link rel="preload" href="/img/tiles.webp" as="image">');

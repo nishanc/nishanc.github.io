@@ -45,7 +45,7 @@ There are two photos:
 
 ## Change the logo
 
-The "NW" logo plays once when a visit starts; reloading the page doesn't repeat it, and a click, key or scroll ends it early. To see it again, open the site in a new tab. Its shapes are in `src/content/logo.json`, one path per stroke in the order they are drawn. The timing is under `#logo` in [src/style.css](src/style.css).
+The "NW" logo plays every time the page loads. A click, key or scroll ends it early, and visitors who turned animations off on their device don't see it. Its shapes are in `src/content/logo.json`, one path per stroke in the order they are drawn. The timing is under `#logo` in [src/style.css](src/style.css).
 
 ## Articles, GitHub and Stack Overflow
 
