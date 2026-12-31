@@ -1,0 +1,23 @@
+{
+  "name": "nishanc.com",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run assets && vite",
+    "build": "npm run assets && vite build",
+    "preview": "vite preview",
+    "check": "node scripts/check.mjs",
+    "types": "tsc",
+    "refresh": "node scripts/refresh.mjs",
+    "assets": "node scripts/build-assets.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

@@ -1,0 +1,53 @@
+# Builds the site and publishes it to GitHub Pages after every push to master, and on the
+# 1st of every month to pick up new articles and the latest GitHub and Stack Overflow numbers.
+name: Deploy
+on:
+  push:
+    branches: [master]
+  schedule:
+    - cron: '23 3 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: write # to save new articles, see below
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run refresh
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: npm run types
+      - run: npm run build
+      - run: npm run check
+      # The saved copy is what later pushes publish and what is used when a site is down. The monthly commit also
+      # keeps the repository active: GitHub stops scheduled runs after 60 days without one.
+      - name: Save new articles and numbers
+        if: github.event_name != 'push'
+        run: |
+          git add src/content/articles.json src/content/stats.json media
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update articles and numbers'
+          git push || echo '::warning::Could not save the new articles to the repository; the site itself is up to date.'
+      - uses: actions/configure-pages@v6.0.0
+      - uses: actions/upload-pages-artifact@v5.0.1
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v5.0.1
