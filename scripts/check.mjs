@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { FAINT, chapterShades, contrast, mix } from '../src/colour.ts';
+import { pieces } from '../src/scene/portrait.ts';
 import { journey } from '../src/theme.ts';
 
 const dist = path.resolve(import.meta.dirname, '../dist'), problems = [];
@@ -30,8 +31,12 @@ for (const keep of ['CNAME', 'img/portrait-still.webp', 'img/portrait-ink.webp',
 for (const taken of ['covid19-dashboard-lk', 'snake-game-js', 'hand-controlled-pdf-reader']) if (fs.existsSync(path.join(dist, taken))) problems.push(`/${taken} belongs to another project on nishanc.com`);
 
 /* the corridor has one doorway per role */
-const roles = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../src/content/experience.json'), 'utf8')).length, doors = Number(fs.readFileSync(path.resolve(import.meta.dirname, '../src/scene/shapes.ts'), 'utf8').match(/ROLES = (\d+)/)[1]);
+const roles = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../src/content/experience.json'), 'utf8')).length, shapes = fs.readFileSync(path.resolve(import.meta.dirname, '../src/scene/shapes.ts'), 'utf8'), doors = Number(shapes.match(/ROLES = (\d+)/)[1]);
 if (roles !== doors) problems.push(`experience.json has ${roles} roles but ROLES in src/scene/shapes.ts is ${doors}`);
+
+/* the portrait has to fit into the tiles there are, together with the 119 that float around it */
+const grid = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../src/generated/portrait.json'), 'utf8')), tilesThere = Number(shapes.match(/N = (\d+)/)[1]);
+for (const kind of ['lit', 'ink']) { const n = pieces(grid[kind], grid).length + 119; console.log(`Portrait (${kind}): ${n} of ${tilesThere} tiles`); if (n > tilesThere) problems.push(`The portrait (${kind}) needs ${n} tiles but N in src/scene/shapes.ts is ${tilesThere}`); }
 
 /* size, as sent over the network */
 const size = f => (/\.(html|js|css|json)$/.test(f) ? gzipSync(fs.readFileSync(f)).length : fs.statSync(f).size) / 1024;

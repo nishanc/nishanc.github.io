@@ -4,6 +4,7 @@
 import sharp from 'sharp';
 import fs from 'node:fs';
 import path from 'node:path';
+import { pieces } from '../src/scene/portrait.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
 const media = path.join(root, 'media'), out = path.join(root, 'public/img'), data = path.join(root, 'src/generated');
@@ -42,42 +43,55 @@ const atlas = async () => {
 /* ---------- the portrait as a grid of tiles: `lit` for dark colours, `ink` for light ones ---------- */
 // media/portrait.webp is a photo with its background removed. BOX is the part of it to show, in pixels.
 const BOX = { left: 150, top: 22, width: 917, height: 850 }, COLS = 74, LEVELS = 35;
+// Two outlines, in cells of the grid. FACE gets more contrast and a clean edge; on the glasses, nose and mouth (FRONT) every cell is split into 2 x 2 smaller ones.
+const FACE = [[36.5, 9], [50, 8.5], [57, 17], [64, 20], [64, 31], [61.5, 45], [50, 46], [38, 40], [36.5, 26]];
+const FRONT = [[35, 23], [47, 16.2], [53, 15.8], [57.5, 18.5], [63.5, 20], [63.5, 30], [61.5, 37.5], [52, 37.5], [51.5, 29.5], [47, 28], [44.5, 23], [36, 25.7]];
+const within = (shape, x, y) => shape.reduce((yes, [a, b], i) => { const [c, d] = shape.at(i - 1); return (b > y) !== (d > y) && x < (c - a) * (y - b) / (d - b) + a ? !yes : yes; }, false);
 const portrait = async () => {
   const file = path.join(data, 'portrait.json'), stills = { lit: path.join(out, 'portrait-still.webp'), ink: path.join(out, 'portrait-ink.webp') }, from = src('portrait');
-  if ([file, ...Object.values(stills)].every(f => fresh(f, [from]))) return;
-  const cols = COLS, rows = Math.round(cols * BOX.height / BOX.width), n = cols * rows;
-  const px = await sharp(from).ensureAlpha().extract(BOX).resize(cols, rows, { fit: 'fill', kernel: 'lanczos3' }).raw().toBuffer();
-  const lum = new Float32Array(n), alpha = new Float32Array(n);
-  for (let i = 0; i < n; i++) { alpha[i] = px[i * 4 + 3] / 255; lum[i] = (0.34 * px[i * 4] + 0.52 * px[i * 4 + 1] + 0.14 * px[i * 4 + 2]) / 255; }
-  const at = (a, x, y) => x < 0 || y < 0 || x >= cols || y >= rows ? 0 : a[y * cols + x];
+  if ([file, ...Object.values(stills)].every(f => fresh(f, [from, path.join(root, 'src/scene/portrait.ts')]))) return;
+  const cols = COLS, rows = Math.round(cols * BOX.height / BOX.width);
   const limit = x => Math.min(1, Math.max(0, x)), smooth = (a, b, x) => { x = limit((x - a) / (b - a)); return x * x * (3 - 2 * x); };
-  const list = { lit: [], ink: [] }, cells = { lit: '', ink: '' };
+  const read = async k => { // the photo with k x k points per cell
+    const w = cols * k, h = rows * k, px = await sharp(from).ensureAlpha().extract(BOX).resize(w, h, { fit: 'fill', kernel: 'lanczos3' }).raw().toBuffer(), lum = new Float32Array(w * h);
+    for (let i = 0; i < w * h; i++) { const [r, g, b] = [0, 1, 2].map(c => px[i * 4 + c] / 255), l = 0.34 * r + 0.52 * g + 0.14 * b; lum[i] = k > 1 ? l + Math.max(0, b - l) * 1.5 : l; } // blue counts for more in the close-up: the glasses are dark blue
+    const there = (x, y) => x >= 0 && y >= 0 && x < w && y < h && px[(y * w + x) * 4 + 3] > 127;
+    const local = (x, y, r) => { let sum = 0, n = 0; for (let b = y - r; b <= y + r; b++) for (let a = x - r; a <= x + r; a++) if (there(a, b)) { sum += lum[b * w + a]; n++; } return lum[y * w + x] - sum / n; }; // brighter or darker than its surroundings
+    return { there, local, at: (x, y) => lum[y * w + x] };
+  };
+  const [whole, half] = await Promise.all([read(1), read(2)]), cells = { lit: '', ink: '' };
+  const level = v => Math.round(limit(v) * LEVELS).toString(36);
   for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-    const i = y * cols + x, fy = y / rows;
-    const keep = 1 - smooth(0.8, 1.02, fy) * 0.95, dice = ((x * 73856093 ^ y * 19349663) >>> 0) % 1000 / 1000; // shoulders dissolve instead of ending in a line
-    if (alpha[i] < 0.5 || dice > keep + 0.05) { cells.lit += '.'; cells.ink += '.'; continue; }
-    let sum = 0, count = 0;
-    for (let dy = -5; dy <= 5; dy++) for (let dx = -5; dx <= 5; dx++) if (at(alpha, x + dx, y + dy) > 0.5) { sum += at(lum, x + dx, y + dy); count++; }
-    let edge = 9;
-    for (let r = 1; r <= 2 && edge === 9; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if (y + dy < rows && x + dx < cols && at(alpha, x + dx, y + dy) < 0.5) edge = Math.min(edge, r);
-    const body = smooth(0.6, 0.72, fy), local = lum[i] - sum / count; // local: brighter or darker than its surroundings
-    const rim = (edge === 1 ? 0.3 : edge === 2 ? 0.11 : 0) * (1 - 0.35 * body) * (1 - smooth(0.35, 0.7, lum[i])); // edge light, so dark hair stays visible on a dark page
-    const lit = limit(Math.max(0.07, (lum[i] ** 0.8 * 1.06 + local * 1.25 + 0.05) * (1 - 0.25 * body) + rim)) * (0.55 + 0.45 * keep);
-    const ink = limit(Math.max(0.07, 1 - lum[i] ** 0.8 * 1.06 - local * 1.25)) * (0.4 + 0.6 * keep);
-    for (const [kind, value] of [['lit', lit], ['ink', ink]]) {
-      const q = Math.max(1, Math.round(value * LEVELS));
-      cells[kind] += q.toString(36); list[kind].push([x, y, q / LEVELS]);
+    const fy = y / rows, keep = 1 - smooth(0.8, 1.02, fy) * 0.95, dice = ((x * 73856093 ^ y * 19349663) >>> 0) % 1000 / 1000; // shoulders dissolve instead of ending in a line
+    const plain = { lit: '.', ink: '.' };
+    let dim = false;
+    if (whole.there(x, y) && dice <= keep + 0.05) {
+      const l = whole.at(x, y) ** 0.8 * 1.06, local = whole.local(x, y, 5) * 1.25, lit = Math.max(0.07, (l + local + 0.05) * (1 - 0.25 * smooth(0.6, 0.72, fy)));
+      plain.lit = level(Math.max(1 / LEVELS, limit(lit) * (0.55 + 0.45 * keep))); plain.ink = level(Math.max(1 / LEVELS, limit(Math.max(0.07, 1 - l - local)) * (0.4 + 0.6 * keep)));
+      dim = lit < 0.24 && [-2, 0, 2].every(b => [-2, 0, 2].every(a => whole.there(x + a, y + b))); // dark, and not at the edge
     }
+    const onFace = within(FACE, x + 0.5, y + 0.5), front = within(FRONT, x + 0.5, y + 0.5), rim = [-1, 0, 1].some(b => [-1, 0, 1].some(a => !whole.there(x + a, y + b)));
+    const k = front || rim ? 2 : 1, near = k === 2 ? half : whole;
+    let small = { lit: '', ink: '' };
+    for (let j = 0; j < k * k; j++) { // more contrast than the rest, so that thin lines show
+      const a = x * k + j % k, b = y * k + Math.floor(j / k);
+      if (!near.there(a, b)) { small.lit += '.'; small.ink += '.'; continue; }
+      const v = near.at(a, b) * 1.06 + near.local(a, b, 5 * k) * 0.95 + near.local(a, b, Math.round(1.3 * k)) * 1.5, shown = n => n < 0.085 ? '0' : level(n);
+      small.lit += shown(v); small.ink += shown(1.08 - v);
+    }
+    const face = (onFace || front) && !/^\.*$/.test(small.lit), beard = dim && !front; // hair and beard are as bright as on the rest of the head
+    for (const kind of ['lit', 'ink']) cells[kind] += !face ? plain[kind] : beard ? '!' + plain[kind] : (k === 2 ? ':' : '!') + small[kind];
   }
-  fs.writeFileSync(file, JSON.stringify({ cols, rows, levels: LEVELS, count: list.lit.length, ...cells }));
+  const grid = { cols, rows, levels: LEVELS };
+  fs.writeFileSync(file, JSON.stringify({ ...grid, ...cells }));
   // flat versions for browsers without 3D: white tiles on transparent, coloured by the page
   const S = 12, W = cols * S, H = rows * S;
   for (const [kind, still] of Object.entries(stills)) {
     const rgba = Buffer.alloc(W * H * 4, 255);
     for (let i = 3; i < rgba.length; i += 4) rgba[i] = 0;
-    for (const [x, y, v] of list[kind]) {
-      const s = Math.max(2, Math.round(S * (0.2 + 0.76 * v ** 0.75))), o = (S - s) >> 1;
-      for (let b = 0; b < s; b++) for (let a = 0; a < s; a++) rgba[((y * S + o + b) * W + x * S + o + a) * 4 + 3] = 60 + v * 195;
+    for (const [x, y, size, light] of pieces(cells[kind], grid)) {
+      const s = Math.max(2, Math.round(S * size)), left = Math.round((x + 0.5) * S - s / 2), top = Math.round((y + 0.5) * S - s / 2);
+      for (let b = top; b < top + s; b++) for (let a = left; a < left + s; a++) if (a >= 0 && b >= 0 && a < W && b < H) rgba[(b * W + a) * 4 + 3] = 60 + light * 195;
     }
     await sharp(rgba, { raw: { width: W, height: H, channels: 4 } }).webp({ quality: 50, alphaQuality: 60 }).toFile(still);
   }

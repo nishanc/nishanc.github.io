@@ -11,7 +11,7 @@ const VS = `#version 300 es
 precision highp float;
 in vec2 q, st; // corner; random seed and photo number
 in vec3 p0; in vec2 r0, s0; in vec3 p1; in vec2 r1, s1; // place, turn, size+light in shapes A and B
-uniform mat4 VP; uniform vec2 shift, ptr, land, pic; uniform vec4 site; uniform float T, chaos, aspect, ptrAmt, born, travel, clock, stir, pics, form[${FORMS}];
+uniform mat4 VP; uniform vec2 shift, ptr, land, pic; uniform vec4 site, rim; uniform float T, chaos, aspect, ptrAmt, born, travel, clock, stir, pics, form[${FORMS}];
 out vec2 uv; out float lum, dep, flatness, hot, real; flat out float tile; flat out vec2 cell;
 const float PI = 3.14159265, LEN = ${(LAND_ROWS * GRID).toFixed(3)};
 vec3 h3(float n){ return fract(sin(vec3(n, n + 1.7, n + 3.1) * vec3(91.3, 47.9, 73.7)) * 43758.5) - .5; }
@@ -49,11 +49,22 @@ void main(){
   vec2 r = mix(r0, r1, t) + arc * h.xy * 7.;
   float s = mix(s0.x, s1.x, t);
   lum = mix(l.x, l.y, t);
-  // first load: every tile starts somewhere else, turned, and spirals home
-  float in1 = clamp((born - st.x * .45) / .55, 0., 1.), away = pow(1. - in1, 3.);
-  vec3 off = h * vec3(26., 17., 15.); float sw = away * 1.6, cs = cos(sw), sn = sin(sw);
-  p += away * vec3(off.x * cs - off.y * sn, off.x * sn + off.y * cs, off.z); r += away * h.yz * 11.;
-  s = mix(max(s, .085 * step(.001, s)), s, 1. - away); // tiles without a size stay hidden
+  // first load: most tiles come in from the left and the right, each along its own sine wave;
+  // one in five comes from above or below and circles home
+  float go = clamp((born - st.x * .42) / .58, 0., 1.), away = pow(1. - go, 2.);
+  vec3 k = h3(st.x * 100. + 9.) + .5, home = clamp(p, -6., 6.), off;
+  if (k.x > .2) {
+    float turns = mix(1.4, 3.4, k.y), high = mix(.45, 1.9, k.z), wave = h.x * 6.283 + away * turns * 6.283, calmer = 1. - exp(-away * 9.); // how many waves, how high, where they start; flat at the end
+    float side = h.x > 0. ? rim.y + 1.5 + k.y * 6. : rim.x - 1.5 - k.y * 6.;
+    off = vec3((side - home.x) * away, high * sin(wave) * calmer + h.y * 5. * away, high * .7 * cos(wave) * calmer + h.z * 5. * away);
+  } else {
+    float sw = (1. - away) * (h.z > 0. ? 1.6 : -1.6), cs = cos(sw), sn = sin(sw);
+    vec2 from = vec2(h.x * 16., (h.y > 0. ? rim.w + 1.5 + k.y * 5. : rim.z - 1.5 - k.y * 5.) - home.y);
+    off = away * vec3(from.x * cs - from.y * sn, from.x * sn + from.y * cs, h.z * 12.);
+  }
+  p += off; r += away * h.yz * 11.;
+  lum = mix(lum, min(lum, .42), smoothstep(.02, .3, away)); // dimmed on the way, so the text they pass stays readable; they light up as they arrive
+  s = mix(max(s, .085 * step(.001, s)), s, 1. - away) * smoothstep(0., .05, go); // tiles without a size stay hidden, and so does a tile that hasn't left yet
   // the pointer: tiles near it grow and light up; on the ground they rise, with rings running outwards; on the photo they come loose
   vec4 c = VP * vec4(p, 1.); c.xy += shift * c.w;
   vec2 e = (c.xy / c.w - ptr) * vec2(aspect, 1.);
@@ -222,6 +233,8 @@ export async function createScene(canvas: HTMLCanvasElement, atlasSrc: string, l
       gl.uniformMatrix4fv(U(P, 'VP'), false, VP);
       gl.uniform2fv(U(P, 'shift'), offset); gl.uniform2fv(U(P, 'ptr'), pointer); gl.uniform2fv(U(P, 'fog'), c.fog);
       gl.uniform1f(U(P, 'T'), t); gl.uniform1f(U(P, 'chaos'), chaos); gl.uniform1f(U(P, 'aspect'), aspect); gl.uniform1f(U(P, 'ptrAmt'), reach); gl.uniform1f(U(P, 'born'), born);
+      const start = shapes.camera(INTRO, 0, aspect, spot), high = start.p[2] * TAN, wide = high * aspect; // the edges of the window around the portrait: tiles fly in from beyond them
+      gl.uniform4f(U(P, 'rim'), (-1 - start.shift[0]) * wide, (1 - start.shift[0]) * wide, (-1 - start.shift[1]) * high, (1 - start.shift[1]) * high);
       gl.uniform2f(U(P, 'land'), +(a === LAND), +(b === LAND)); gl.uniform2f(U(P, 'pic'), +(a === PHOTO), +(b === PHOTO)); gl.uniform4f(U(P, 'site'), shapes.exit.x, shapes.exit.z, Math.cos(shapes.exit.h), Math.sin(shapes.exit.h));
       gl.uniform1f(U(P, 'travel'), travel); gl.uniform1f(U(P, 'clock'), clock); gl.uniform1f(U(P, 'stir'), stir); gl.uniform1f(U(P, 'pics'), pics); gl.uniform1fv(U(P, 'form'), forms); gl.uniform2fv(U(P, 'open'), open);
       gl.bindVertexArray(vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, N);

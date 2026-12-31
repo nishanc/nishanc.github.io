@@ -1,6 +1,7 @@
 // Where every tile stands in each 3D chapter, and where the camera stands to look at it.
 // One tile = 7 numbers: x y z | yaw pitch | size, brightness. A brightness above 1 glows in the accent colour.
 import portrait from '../generated/portrait.json';
+import { pieces } from './portrait.ts';
 
 export const N = 5700, STRIDE = 7;
 export const INTRO = 0, ABOUT = 1, EXPERIENCE = 2, LAND = 3, PHOTO = 4;
@@ -34,15 +35,14 @@ const make = (fn: (put: Put, left: () => number) => void) => {
 export function createShapes(narrow: boolean, pale: boolean) {
   /* ---------- intro: the portrait ---------- */
   const face = () => make((put, left) => {
-    const C = 9.25 / portrait.cols, DUST = 119, map = pale ? portrait.ink : portrait.lit, cells: [number, number, number][] = [];
-    for (let y = 0; y < portrait.rows; y++) for (let x = 0; x < portrait.cols; x++) { const ch = map[y * portrait.cols + x]; if (ch !== '.') cells.push([x, y, parseInt(ch, 36) / portrait.levels]); }
-    cells.sort((a, b) => hash(a[0] * 91 + a[1]) - hash(b[0] * 91 + b[1]));
-    for (const [x, y, v] of cells) { const u = x / portrait.cols - 0.56;
-      put((x - portrait.cols / 2) * C, (portrait.rows / 2 - y) * C, (1 - (u / 0.62) ** 2) * 1.5 + v * 0.4, 0, 0, C * (0.2 + 0.76 * v ** 0.75), v); }
+    const C = 9.25 / portrait.cols, DUST = 119, all = pieces(pale ? portrait.ink : portrait.lit, portrait), place = (x: number, y: number) => [(x - portrait.cols / 2) * C, (portrait.rows / 2 - y) * C] as const;
+    all.sort((a, b) => hash(a[0] * 91 + a[1]) - hash(b[0] * 91 + b[1]));
+    for (const [x, y, size, light, lift] of all) { const u = x / portrait.cols - 0.56; put(...place(x, y), (1 - (u / 0.62) ** 2) * 1.5 + lift * 0.4, 0, 0, C * size, light); }
     for (let i = 0; i < DUST; i++) { const x = (hash(i) - 0.5) * 20; let y = (hash(i + 50) - 0.5) * 11, z = (hash(i + 90) - 0.6) * 8;
       if (x > 1 && Math.abs(y) < 4.3) { y = Math.sign(y || 1) * (4.4 + hash(i + 3) * 1.6); z = Math.min(z, 0); } // keep clear of the text
+      else if (x > -1.8 && y > -3 && y < 4.2) z = -1 - Math.abs(z); // and out of the face
       put(x, y, z, 0, 0, 0.03 + hash(i + 7) * 0.05, 0.5); }
-    for (let i = 0; left() > 0; i++) { const [x, y] = cells[i % cells.length]; put((x - portrait.cols / 2) * C, (portrait.rows / 2 - y) * C, 0, 0, 0, 0, 0.5); } // the rest wait inside, unseen
+    for (let i = 0; left() > 0; i++) { const [x, y] = all[i % all.length]; put(...place(x, y), 0, 0, 0, 0, 0.5); } // the rest wait inside, unseen
   });
 
   /* ---------- about: a loose globe of photos, each tile facing outwards ---------- */

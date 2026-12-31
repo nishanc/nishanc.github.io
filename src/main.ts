@@ -22,6 +22,16 @@ for (const b of all<HTMLButtonElement>('[data-copy]')) b.onclick = async () => {
 setupPanels();
 setupSkills(calm);
 
+/* ---------- the logo at the start of a visit (index.html decides, style.css moves it): anything the visitor does ends it early ---------- */
+const logo = $('#logo'), leave = logo.getAnimations()[0], shown = leave ? Number(leave.effect!.getTiming().delay) : 0;
+const logoLeft = new Promise<void>(left => { // the tiles wait for this
+  if (!leave) return left();
+  const done = () => { clearTimeout(timer); for (const e of doing) removeEventListener(e, done); if (Number(leave.currentTime) < shown) leave.currentTime = shown; left(); };
+  const doing = ['pointerdown', 'wheel', 'touchstart', 'keydown'], timer = setTimeout(done, Math.max(0, shown - Number(leave.currentTime)));
+  for (const e of doing) addEventListener(e, done, { passive: true });
+  leave.finished.then(() => logo.remove());
+});
+
 /* ---------- where each chapter is on the page ---------- */
 const sections = CHAPTERS.map(([id]) => ({ id, el: document.getElementById(id)!, top: 0, height: 1 }));
 const page = $('.page'), me = $('.me');
@@ -137,7 +147,7 @@ function stage() {
   const toStep = (i: number, j: number, behavior: ScrollBehavior) => { const c = chapters[i], n = c.steps.length - 1; scrollTo({ top: i ? c.at.top + 1 + (n ? room(c) * j / n : 0) : 0, behavior }); };
 
   const canvas = $<HTMLCanvasElement>('#scene'), tag = $('#tag');
-  let scene: Scene | null = null, now = read(), goal = now, frameId = 0, last = 0, born = 0;
+  let scene: Scene | null = null, now = read(), goal = now, frameId = 0, last = 0, born = 0, ready = false;
   let flight: { from: number; to: number; t: number } | null = null;
   let pointer: [number, number] = [9, 9], tilt = [0, 0], tiltGoal = [0, 0], reach = 0, reachGoal = 0, stir = 0, clock = 0;
   let pics = 0, picsGoal = 0, asked = false, over = false; // the photo on the tiles, loaded when the visitor gets near it
@@ -190,7 +200,7 @@ function stage() {
     tilt = tilt.map((v, i) => ease(v, tiltGoal[i], k * 0.5)); reach = ease(reach, reachGoal);
     pointer = pointer.map((v, i) => ease(v, aim[i], a < LAND || pointer[0] > 8 ? 1 : k * 0.8)) as [number, number]; // on the ground the glow trails behind the pointer
     stir = stir < 0.01 ? 0 : stir * Math.exp(-dt * 1.7); if (stir) { moving = true; clock += dt; }
-    if (scene && born < 1) { born = calm.matches ? 1 : Math.min(1, born + dt / 2.6); moving = true; }
+    if (scene && ready && born < 1) { born = calm.matches ? 1 : Math.min(1, born + dt / 3.2); moving = true; }
     if (scene && !asked && goal.at > LAND - 0.5 && scrollY > photoTop - screen * 3.5) { asked = true; const img = $<HTMLImageElement>('.me img'); img.loading = 'eager'; img.decode().then(() => scene!.loadPhoto(img.currentSrc)).then(() => { picsGoal = 1; wake(); }, () => { asked = false; }); }
     pics = ease(pics, picsGoal, k * 0.6);
 
@@ -225,6 +235,7 @@ function stage() {
   });
 
   wake();
+  logoLeft.then(() => { ready = true; wake(); });
   createScene(canvas, '/img/tiles.webp', pale > 0.5).then(s => {
     if (!s) throw new Error('WebGL is not available');
     scene = s; root.classList.add('live'); now = goal = read(); wake();

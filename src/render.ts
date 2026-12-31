@@ -14,8 +14,8 @@ type Video = { id: string; title: string; seconds: number; label?: string };
 type Any = any; // the content files are plain JSON; `npm run check` looks for missing pieces
 
 export function render() {
-  const [site, about, roles, work, education, recognition, community, people, stats, island, articles, talks, skills, icons] =
-    ['site', 'about', 'experience', 'projects', 'education', 'recognition', 'community', 'recommendations', 'stats', 'island', 'articles', 'talks', 'skills', 'icons'].map(n => read(`./content/${n}.json`));
+  const [site, about, roles, work, education, recognition, community, people, stats, island, articles, talks, skills, icons, logo] =
+    ['site', 'about', 'experience', 'projects', 'education', 'recognition', 'community', 'recommendations', 'stats', 'island', 'articles', 'talks', 'skills', 'icons', 'logo'].map(n => read(`./content/${n}.json`));
   const sizes: Record<string, [number, number]> = read('./generated/images.json');
 
   /* ---------- small pieces ---------- */
@@ -196,7 +196,8 @@ export function render() {
     <ul class="links">${site.social.slice(1).map((l: Link) => `<li>${link(l)}</li>`).join('')}</ul><p>${link({ label: site.address, url: site.mapUrl })}</p><p class="when">© ${esc(site.copyright)}</p></div></section>`;
 
   const nav = `<nav id="nav" aria-label="Chapters"><ol>${CHAPTERS.map(([id, name]) => `<li><a href="#${id}"><i></i><span>${name}</span></a></li>`).join('')}</ol><button id="side" type="button" aria-pressed="false"><i></i><span>Light colours</span></button><button id="menu" type="button" aria-expanded="false"><span>Intro</span><em aria-hidden="true">${CHAPTERS.map(() => '<u></u>').join('')}</em></button></nav>`;
-  const body = `${nav}<main>${intro}${aboutHtml}${experience}<div class="page">${workHtml}${skillsHtml}${educationHtml}${recognitionHtml}${communityHtml}${words}${contact}</div></main>${panels.join('')}`;
+  const logoHtml = `<div id="logo" aria-hidden="true"><svg viewBox="0 0 ${logo.width} ${logo.height}">${logo.strokes.map((d: string, i: number) => `<path d="${d}" style="--i:${i}"/>`).join('')}</svg></div>`; // shown for a moment when a visit starts
+  const body = `${logoHtml}${nav}<main>${intro}${aboutHtml}${experience}<div class="page">${workHtml}${skillsHtml}${educationHtml}${recognitionHtml}${communityHtml}${words}${contact}</div></main>${panels.join('')}`;
 
   /* ---------- colours and head ---------- */
   const first = chapterShades('intro', 0);

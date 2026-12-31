@@ -15,6 +15,17 @@ ul{padding:0;list-style:none}
 img,video{max-width:100%;height:auto;display:block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
+/* ---------- the logo at the start of a visit: strokes are drawn one after another, then run out the same way ---------- */
+#logo{display:none}
+.first #logo{--out:1.55s;display:grid;place-items:center;position:fixed;z-index:20;inset:0;height:100lvh;background:var(--ground);animation:leave .45s var(--out) ease-out both}
+#logo svg{width:clamp(150px,15vw,250px);overflow:visible}
+#logo path{fill:var(--heading);stroke:none;animation:draw .48s calc(.06s + var(--i)*.075s) cubic-bezier(.4,.1,.15,1) both,undraw .28s calc(var(--out) - .36s + var(--i)*.02s) cubic-bezier(.6,0,.8,.4) forwards}
+#logo path:nth-child(2n){--in:inset(0 0 100% 0);--off:inset(100% 0 0 0)} /* the long strokes run downwards */
+#logo path:nth-child(2n+1){--in:inset(100% 0 0 0);--off:inset(0 0 100% 0)} /* the cut ones upwards */
+@keyframes draw{from{clip-path:var(--in);opacity:0}5%{opacity:1}to{clip-path:inset(0 0 0 0)}}
+@keyframes undraw{from{clip-path:inset(0 0 0 0)}95%{opacity:1}to{clip-path:var(--off);opacity:0}}
+@keyframes leave{to{opacity:0;visibility:hidden}}
+
 /* ---------- text ---------- */
 h2,h3{color:var(--heading);font-size:clamp(30px,2.75vw,42px);line-height:1.08;font-weight:600;letter-spacing:-.032em;text-wrap:balance}
 .when{color:var(--muted);font-size:16px}
@@ -234,7 +245,8 @@ html:not(.scenic) #intro .stage{grid-template-columns:minmax(0,1.1fr) minmax(0,1
 .fly article{display:grid;gap:18px;justify-items:start;max-width:620px}
 
 /* ---------- 3D chapters: a tall section with a stage that stays put ---------- */
-.scenic #scene{display:block;position:fixed;inset:0;width:100%;height:100vh;height:100lvh}
+.scenic #scene{display:block;visibility:hidden;position:fixed;inset:0;width:100%;height:100vh;height:100lvh}
+.live #scene{visibility:visible} /* not before its first picture: an empty canvas is black */
 .scenic main{position:relative}
 .scenic .fly{position:relative;background:none;height:calc(118svh + (var(--n) - 1)*78svh)}
 .scenic .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:block}

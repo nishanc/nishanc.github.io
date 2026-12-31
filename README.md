@@ -40,8 +40,12 @@ All text is in [src/content](src/content), one JSON file per chapter.
 
 There are two photos:
 
-- **Opening portrait:** the tiles are made from `media/portrait.webp`, a photo with its background removed. To use another one, replace the file and set `BOX` in [scripts/build-assets.mjs](scripts/build-assets.mjs) to the part with the face.
+- **Opening portrait:** the tiles are made from `media/portrait.webp`, a photo with its background removed. To use another one, replace the file and set `BOX` in [scripts/build-assets.mjs](scripts/build-assets.mjs) to the part with the face. `FACE` just below it outlines the face, and `FRONT` the glasses, nose and mouth, which get tiles of half the size. `npm run check` says if that needs more tiles than there are. How the pieces shrink towards the edge, and the loose ones around it, is in [src/scene/portrait.ts](src/scene/portrait.ts).
 - **Photo at the end and in the About panel:** `media/nishan.jpeg`. If a new one has another shape, also set `PHOTO_COLS` and `PHOTO_ROWS` in [src/scene/shapes.ts](src/scene/shapes.ts) to match it.
+
+## Change the logo
+
+The "NW" logo plays once when a visit starts; reloading the page doesn't repeat it, and a click, key or scroll ends it early. To see it again, open the site in a new tab. Its shapes are in `src/content/logo.json`, one path per stroke in the order they are drawn. The timing is under `#logo` in [src/style.css](src/style.css).
 
 ## Articles, GitHub and Stack Overflow
 
