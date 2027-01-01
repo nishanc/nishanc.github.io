@@ -1,6 +1,7 @@
 // Turns the files in src/content into the page's HTML while the site is being built, so the
 // text is there before any script runs, for search engines and for visitors without JavaScript.
 import { readFileSync } from 'node:fs';
+import { marked, type Token } from 'marked';
 import { CHAPTERS } from './chapters.ts';
 import { chapterShades, cssVars, toHex } from './colour.ts';
 import { startWith, type ChapterId } from './theme.ts';
@@ -47,6 +48,23 @@ export function render() {
 
   /** Paragraphs, and lists where the content file has a list inside the list. */
   const prose = (body: (string | string[])[]) => body.map(b => typeof b === 'string' ? p(b) : `<ul class="points">${b.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`).join('');
+  /** A Markdown file as a panel: the title and opening words, then every "## " part, folded until the visitor opens it. */
+  const caseStudies = (file: string, back: ChapterId) => {
+    const parts: Token[][] = [[]];
+    for (const t of marked.lexer(readFileSync(new URL(`./content/${file}.md`, import.meta.url), 'utf8'))) {
+      if (t.type === 'hr' || t.type === 'space') continue;
+      if (t.type === 'heading' && t.depth === 2) parts.push([]);
+      if (t.type === 'heading') t.depth++; // the panel's title is the h2
+      parts.at(-1)!.push(t);
+    }
+    const inline = (t: Any) => marked.Parser.parseInline(t.tokens), only = (t: Any, kind: string) => t?.type === 'paragraph' && t.tokens.length === 1 && t.tokens[0].type === kind;
+    const [[title, ...opening], ...studies] = parts, by = only(opening[0], 'strong') ? (opening.shift() as Any).tokens[0].text : '';
+    const list = studies.filter(s => (s[0] as Any).text !== 'Contents').map(([name, ...rest]) => { // the folded list is the table of contents
+      const dates = only(rest[0], 'em') ? `<p class="when">${inline((rest.shift() as Any).tokens[0])}</p>` : '', short = rest[0]?.type === 'blockquote' ? `<span>${inline((rest.shift() as Any).tokens[0])}</span>` : '';
+      return `<li><details><summary><h3>${inline(name)}</h3>${short}</summary><div class="prose">${dates}${marked.parser(rest)}</div></details></li>`;
+    });
+    panel(file, back, (title as Any).text, `<div class="prose">${marked.parser(opening)}</div><ul class="cases">${list.join('')}</ul>`, { org: by });
+  };
   /** The story and photos of a session. The first photo goes on top when it is wide. */
   const session = (id: string, title: string, s: Any, pages: Link[] = []) => {
     const photos: Pic[] = s.photos ?? [], wide = photos[0] && sizes[photos[0].src]?.[0] > sizes[photos[0].src]?.[1];
@@ -70,8 +88,10 @@ export function render() {
   ], 'About');
 
   const experience = stage('experience', roles.map((r: Any) => {
-    panel(r.id, 'experience', r.title, r.body.map((s: string) => p(s)).join('') + links(r.links) + r.images.slice(1).map((i: Pic) => figure(i)).join(''), { when: r.when, org: r.org, top: img(r.images[0], '640px') });
-    return step(`${p(r.when, 'when')}<h3>${esc(r.title)}</h3>${p(r.org, 'org')}${p(r.lead)}${open(r.id, `Read about this role<span class="sr">: ${esc(r.title)}, ${esc(r.org)}</span>`)}`, ` data-door="${esc(r.door)}" data-name="${esc(r.title)}"`);
+    const cases = r.cases ? open(r.cases.file, esc(r.cases.label)) : '';
+    panel(r.id, 'experience', r.title, r.body.map((s: string) => p(s)).join('') + (cases && `<p class="row">${cases}</p>`) + links(r.links) + r.images.slice(1).map((i: Pic) => figure(i)).join(''), { when: r.when, org: r.org, top: img(r.images[0], '640px') });
+    if (cases) caseStudies(r.cases.file, 'experience');
+    return step(`${p(r.when, 'when')}<h3>${esc(r.title)}</h3>${p(r.org, 'org')}${p(r.lead)}<div class="row">${open(r.id, `Read about this role<span class="sr">: ${esc(r.title)}, ${esc(r.org)}</span>`)}${cases}</div>`, ` data-door="${esc(r.door)}" data-name="${esc(r.title)}"`);
   }), 'Experience', `<ol class="years" aria-label="Roles by year">${roles.map((r: Any, i: number) => `<li><button type="button" data-step="${i}"><b>${esc(r.door)}</b><span>${esc(r.title)}</span></button></li>`).join('')}</ol>`);
 
   /* ---------- the plain chapters: an ordinary page to browse ---------- */

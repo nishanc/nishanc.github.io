@@ -3,6 +3,10 @@
     "id": "xeynergy",
     "when": "October 2023 to present",
     "door": "2023",
+    "cases": {
+      "file": "tcms-case-studies",
+      "label": "TCMS case studies"
+    },
     "title": "Associate Technical Lead",
     "org": "Xeynergy LLC.",
     "lead": "Mainly worked on e-commerce applications, and also in the logistics domain with TCMS.",

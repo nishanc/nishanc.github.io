@@ -28,6 +28,7 @@ Two files keep their own copy of the colours: `public/404.html` and the social p
 All text is in [src/content](src/content), one JSON file per chapter.
 
 - **New job:** add it at the top of `experience.json`, then set `ROLES` in [src/scene/shapes.ts](src/scene/shapes.ts) to the new number of roles.
+- **Case studies:** the ones for TCMS are in `tcms-case-studies.md`. To update them, replace that file. The first `#` line becomes the panel's title and every `##` part becomes one that folds open; a "Contents" part is left out, because the folded list does its job. Another role gets a button of its own with a `cases` entry in `experience.json` that names its file and the button's text.
 - **New project:** add it to `projects.json`, newest first. With a `client` it gets a large screenshot under its year; without one it goes in the short list and needs a one-line `short`.
 - **New talk:** add it at the top of `talks.json`. With `videos` it gets a "Watch" link and needs a picture called `media/video-<YouTube id>`; with only slides it needs `media/talk-<id>`. With `photos` (and a `body` text) it also gets a "Photos and details" panel. `shown` is how many talks stay visible before "Show earlier talks".
 - **New volunteering entry:** add it at the top of `volunteering` in `community.json`, either with a `url` and `image`, or with `photos` and a `body` text for a panel of its own.

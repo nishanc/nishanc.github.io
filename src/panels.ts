@@ -2,8 +2,7 @@
 // Opening one adds a history entry, so the phone's Back button closes the panel, not the site.
 export function setupPanels() {
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const isOpen = () => document.querySelector<HTMLDialogElement>('dialog[open]');
-  let from: { link: HTMLElement; y: number } | null = null; // the link that opened the panel, and where the page was
+  const from = new Map<string, { link: HTMLElement; y: number }>(); // for each panel, the link that opened it and where the page was
   // going back makes the browser jump to the chapter's top; undo that before anything else on the page reacts to the scroll
   let place = -1;
   const stay = () => { if (place >= 0 && Math.abs(scrollY - place) > 1) scrollTo({ top: place, behavior: 'instant' }); };
@@ -25,9 +24,10 @@ export function setupPanels() {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     if (opener) {
       e.preventDefault();
-      from = { link: opener, y: scrollY };
-      history.pushState({ panel: opener.hash.slice(1) }, '');
-      show(opener.hash.slice(1));
+      const id = opener.hash.slice(1);
+      from.set(id, { link: opener, y: scrollY });
+      history.pushState({ panel: id }, '');
+      show(id); // from inside another panel, it lies on top of that one
       if ('play' in opener.dataset) document.querySelector<HTMLElement>('dialog[open] [data-youtube]')?.click(); // "Watch" was the press on play
     }
     if (closer || target instanceof HTMLDialogElement) { e.preventDefault(); history.back(); }
@@ -42,11 +42,11 @@ export function setupPanels() {
   document.addEventListener('cancel', e => { if (e.target instanceof HTMLDialogElement) { e.preventDefault(); history.back(); } }, true); // Escape key
   document.addEventListener('close', e => { if (e.target instanceof HTMLDialogElement && history.state?.panel === e.target.id) history.back(); }, true); // closed some other way
   addEventListener('popstate', () => {
-    const panel = isOpen(), wanted: string | undefined = history.state?.panel;
-    if (panel && panel.id !== wanted) {
+    const wanted: string | undefined = history.state?.panel;
+    for (const panel of document.querySelectorAll<HTMLDialogElement>('dialog[open]')) if (panel.id !== wanted) {
       shut(panel);
       // it also clears the focus once this event is over; then return it to the link that opened the panel
-      const was = from?.link.getAttribute('href') === `#${panel.id}` ? from : null, opener = was && !was.link.hasAttribute('tabindex') ? was.link : document.querySelector<HTMLElement>(`[data-open][href="#${panel.id}"]:not([tabindex])`);
+      const was = from.get(panel.id), opener = was && !was.link.hasAttribute('tabindex') ? was.link : document.querySelector<HTMLElement>(`[data-open][href="#${panel.id}"]:not([tabindex])`);
       if (was) place = was.y;
       setTimeout(() => { stay(); opener?.focus({ preventScroll: true }); setTimeout(() => { place = -1; }, 60); });
     }
