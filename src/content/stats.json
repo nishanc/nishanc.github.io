@@ -1,6 +1,6 @@
 {
   "github": {
-    "updated": "2026-12-31",
+    "updated": "2027-01-01",
     "url": "https://github.com/nishanc",
     "repositories": 123,
     "followers": 89,
@@ -48,7 +48,11 @@
       ],
       [
         2026,
-        261
+        273
+      ],
+      [
+        2027,
+        2
       ]
     ],
     "top": [
@@ -73,7 +77,7 @@
     ]
   },
   "stackoverflow": {
-    "updated": "2026-12-31",
+    "updated": "2027-01-01",
     "url": "https://stackoverflow.com/users/5260872/nishan",
     "reputation": 4599,
     "answers": 141,
