@@ -1,4 +1,9 @@
 {
+  "profile": {
+    "label": "Google Scholar profile",
+    "url": "https://scholar.google.com/citations?user=8SJUeAsAAAAJ&hl=en",
+    "icon": "googlescholar"
+  },
   "papers": [
     {
       "when": "2020",

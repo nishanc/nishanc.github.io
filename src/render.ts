@@ -178,7 +178,7 @@ export function render() {
   const award = (a: Any) => `<li>${img({ src: a.image, alt: `${a.title}, ${a.event}` }, a.top ? '26vw' : '20vw')}<b>${esc(a.title)}</b><span class="when">${esc(a.event)}</span>${a.text ? p(a.text) : ''}${a.video ? `<p>${film(`award-${a.image}`, 'recognition', a.video)}</p>` : ''}</li>`;
   const withPicture = (picture: Pic, body: string) => `<div class="entry pic">${img(picture, '20vw')}<div>${body}</div></div>`;
   const recognitionHtml = section('recognition', 'Recognition',
-    part('Publications', timeline(recognition.papers.map((r: Any) => ({ when: r.when, body: withPicture({ src: r.image, alt: '' }, `<h4>${esc(r.title)}</h4>${p(r.text)}<p class="row">${link({ label: 'Read the paper', url: r.url })}${r.video ? `<span>${film(`paper-${r.when}`, 'recognition', r.video)}</span>` : ''}</p>`) }))))
+    part('Publications', `<p class="row">${link(recognition.profile, 'btn ghost')}</p>` + timeline(recognition.papers.map((r: Any) => ({ when: r.when, body: withPicture({ src: r.image, alt: '' }, `<h4>${esc(r.title)}</h4>${p(r.text)}<p class="row">${link({ label: 'Read the paper', url: r.url })}${r.video ? `<span>${film(`paper-${r.when}`, 'recognition', r.video)}</span>` : ''}</p>`) }))))
     + part('Awards', `${banner(recognition.banner)}<ul class="grid three">${recognition.awards.filter((a: Any) => a.top).map(award).join('')}</ul><ul class="grid four">${recognition.awards.filter((a: Any) => !a.top).map(award).join('')}</ul>`, recognition.awardsLead));
 
   /* outreach: a flat map; choosing a place shows its photos. Works without JavaScript: the places are radio buttons */

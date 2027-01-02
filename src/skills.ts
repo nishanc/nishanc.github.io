@@ -1,6 +1,7 @@
 // The list of skills. Click one to see its work, or scroll: the list holds still while the page
 // goes through the skills one by one. Clicking moves the scroll position along, so the two always
 // agree. Without this script, and in windows too small for the tallest skill, clicking still works.
+// On phones each skill unfolds below its name instead, and the first one does so by itself.
 import { clamp } from './scene/shapes.ts';
 
 const EDGE = 24; // the least space above and below the list while it holds still
@@ -8,7 +9,7 @@ const EDGE = 24; // the least space above and below the list while it holds stil
 export function setupSkills(calm: MediaQueryList) {
   const track = document.querySelector<HTMLElement>('.track')!, pick = track.querySelector<HTMLElement>('.pick')!;
   const radios = [...pick.querySelectorAll<HTMLInputElement>('input')], labels = [...pick.querySelectorAll('label')], work = [...pick.querySelectorAll('.proofs')], last = radios.length - 1;
-  const upright = matchMedia('(max-width: 759px), (max-aspect-ratio: 17/20)'); // there each skill opens below its name
+  const folds = matchMedia('(max-width: 759px)'); // phones, as in style.css
   let at = -1, step = 0, top = 0, goal = -1; // the skill shown; scroll distance per skill (0: does not follow the scroll); where the list holds; where a click is taking us
 
   const load = (i: number) => work[i]?.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
@@ -23,13 +24,13 @@ export function setupSkills(calm: MediaQueryList) {
 
   const measure = () => {
     let tallest = 0;
-    if (!upright.matches) { pick.style.minHeight = ''; pick.classList.add('all'); tallest = pick.offsetHeight; pick.classList.remove('all'); }
+    if (!folds.matches) { pick.style.minHeight = ''; pick.classList.add('all'); tallest = pick.offsetHeight; pick.classList.remove('all'); }
     step = tallest && tallest + EDGE * 2 <= innerHeight ? Math.round(clamp(innerHeight * 0.3, 200, 320)) : 0;
     top = Math.round((innerHeight - tallest) / 2);
     track.classList.toggle('holds', !!step);
     track.style.height = step ? `${tallest + step * last}px` : '';
     pick.style.top = `${top}px`; pick.style.minHeight = tallest ? `${tallest}px` : ''; // one height for all, so nothing below jumps
-    if (upright.matches) { if (at < 0) radios.forEach(r => { r.checked = false; }); } // phones start with the eight names
+    if (folds.matches) { if (at < 0) radios.forEach(r => { r.checked = false; }); } // phones start with the eight names
     else if (!step) show(Math.max(0, radios.findIndex(r => r.checked)));
     follow();
   };
@@ -49,7 +50,8 @@ export function setupSkills(calm: MediaQueryList) {
     else scrollTo({ top: goal, behavior: holding || calm.matches ? 'instant' : 'smooth' });
   }; });
   labels.forEach((label, i) => { label.addEventListener('click', e => {
-    if (!upright.matches) return;
+    hinted = true;
+    if (!folds.matches) return;
     if (radios[i].checked) { e.preventDefault(); radios[i].checked = false; at = -1; return; } // a second tap closes it
     const before = label.getBoundingClientRect().top;
     if (before < 0 || before > innerHeight) return;
@@ -57,9 +59,19 @@ export function setupSkills(calm: MediaQueryList) {
     setTimeout(() => scrollBy({ top: label.getBoundingClientRect().top - before, behavior: 'instant' }));
   }); });
 
-  addEventListener('scroll', follow, { passive: true });
+  // once the visitor stops at the list, the first skill unfolds: it shows what the rows do. Not on the way to
+  // another chapter, which would then be somewhere else, and not on the way up, where it would push the text away
+  let hinted = false, down = true, was = scrollY, resting = 0;
+  const hint = () => {
+    const y = labels[0].getBoundingClientRect().top;
+    if (hinted || !folds.matches || at >= 0 || !down || y < 0 || y > innerHeight * 0.7) return;
+    hinted = true; show(0);
+  };
+  const rest = () => { clearTimeout(resting); if (!hinted) resting = window.setTimeout(hint, 300); };
+
+  addEventListener('scroll', () => { follow(); if (scrollY !== was) down = scrollY > was; was = scrollY; rest(); }, { passive: true });
   addEventListener('scrollend', () => { if (goal >= 0) { goal = -1; follow(); } });
   addEventListener('resize', measure);
   document.fonts.ready.then(measure);
-  measure();
+  measure(); rest();
 }

@@ -34,6 +34,7 @@ All text is in [src/content](src/content), one JSON file per chapter.
 - **New volunteering entry:** add it at the top of `volunteering` in `community.json`, either with a `url` and `image`, or with `photos` and a `body` text for a panel of its own.
 - **Social links:** the list is in `site.json`. `icon` is the name of a shape in `icons.json`; leave it out for a link without an icon. Shapes for other services are at simpleicons.org.
 - **Skills:** each skill in `skills.json` points to projects, roles and talks by their `id`, so the build stops if one doesn't exist. Every article under `written` needs an `image` from `media/`; don't use the `article-` ones, because the monthly refresh deletes them when they are no longer new. The Stack Overflow counts come from `stats.json`.
+- **Publications:** the papers are in `recognition.json`, newest first. `profile` is the Google Scholar button above them.
 - **New place on the map:** add it to `places` in `community.json` with its latitude and longitude, top to bottom as the names should appear.
 - **New picture:** put a `.webp`, `.jpg` or `.png` file in `media/` and use its name without the ending. The build makes the smaller versions.
 
